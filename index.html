@@ -1301,6 +1301,17 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .bset{display:inline-flex;align-items:center;gap:6px;margin-left:10px;color:var(--dim);font-size:13px}
 .bset input{width:72px;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
  background:rgba(255,255,255,.06);color:#E9F4EF;font:600 15px/1 inherit;text-align:center}
+
+/* 總分那一條永遠只佔一行，不會長高去撞到下面的按鈕 */
+.rail .rtot{flex-wrap:nowrap;align-items:center}
+.rail .rtot span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .rtot b{flex:0 0 auto;white-space:nowrap}
+
+/* 關卡四「看一張」模式：整張圖要撐滿卡片，不要縮在左下角 */
+.mis.railed .qwrap > .card:has(.sp1){display:flex;flex-direction:column;min-height:0;padding:11px}
+.mis.railed .sp1{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+.mis.railed .sp1 > .bdlb{flex:0 0 auto}
+.mis.railed .sp1 > .board{flex:1 1 auto;min-height:0}
 </style>
 </head>
 <body>
@@ -1333,7 +1344,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 15:21</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 16:01</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -1371,7 +1382,7 @@ let CL={}, cur="601";
 let NG=6;                                  // 每班幾組
 const zg=()=>[0,0,0,0,0,0];
 const STOT=26;                             // 驗收章總數：碼頭 2 + 六站各 4
-const BLANK=()=>({h:0,p:0,st:0,b:0,nb:0,r100:0,g0:0,ng:5,g:zg()});
+const BLANK=()=>({h:0,p:0,st:0,b:0,nb:0,ng:5,g:zg()});
 // h=碼頭完成 p=已點亮站數(0-6) st=驗收章(0-26) b=闖關獎勵分 g=各組分數 nb=不要起跑分
 // 班級積分 = 起跑分數 + 各組分數總和 + 闖關獎勵
 CLASSES.forEach(c=>CL[c]=BLANK());
@@ -1383,7 +1394,7 @@ function load(){try{const r=JSON.parse(localStorage.getItem("mrtisland")||"null"
   const gt=gg.reduce((a,c)=>a+c,0);
   CL[c]={h:o.h!==undefined?o.h:(o.p>0?1:0),p:o.p||0,g:gg,
    st:(o.st!==undefined?o.st:(o.p||0)*4)+(o.hs!==undefined?0:(o.h?2:0)),
-   b:o.b!==undefined?o.b:Math.max(0,(o.s||0)-gt), nb:o.nb?1:0, r100:o.r100?1:0, g0:+o.g0||0,
+   b:o.b!==undefined?o.b:Math.max(0,(o.s||0)-gt), nb:o.nb?1:0,
    ng:(o.ng>=2&&o.ng<=6)?o.ng:(r.NG||5)}}});
   if(r.cur)cur=r.cur; NG=(CL[cur]&&CL[cur].ng)||r.NG||5}}catch(e){}}
 load();
@@ -1393,11 +1404,13 @@ const stars=()=>Math.min(STOT,me().st||0);
 const gsum=o=>((o||me()).g||[]).reduce((a,c)=>a+c,0);
 const ngOf=o=>{const n=(o||me()).ng; return (n>=2&&n<=6)?n:(NG||5)};
 const gavg=o=>Math.round(gsum(o)/ngOf(o));        // 各組平均：4 組 5 組都公平
-const BASE0=100;                                   // 登島完成後的起跑分數
-const baseOf=o=>{o=o||me(); return o.nb?0:(o.r100?BASE0:0)}; // 進了指標村才從 100 起跑
-// 各組分數永遠保留、照常累加；班級積分只算「進指標村之後」新拿到的分
-const gavgN=o=>{o=o||me(); return gavg(o)-Math.round((o.g0||0)/ngOf(o))};
-const score=o=>baseOf(o)+gavgN(o)+((o||me()).b||0); // 起跑 + 進站後的各組平均 + 獎勵
+const BASE0=100;                                   // 進指標村後的起跑分數
+/* 雲端後端只存 h / p / st / b / g 五個欄位，所以「起跑 100」不另開欄位，
+   直接折進 b 裡面：進指標村時把 b 設成 100 − 各組平均，班級積分就剛好是 100，
+   之後各組再加的分、闖關獎勵都照常累加上去。各組分數永遠保留不動。 */
+const score=o=>gavg(o)+((o||me()).b||0);           // 班級積分 ＝ 各組平均 ＋ 調整分
+const autoB=o=>{o=o||me(); return (o.h?50:0)+(o.p||0)*100}; // 理論上的闖關獎勵
+const setScore=(o,t)=>{o=o||me(); o.b=Math.round(t)-gavg(o)}; // 直接把班級積分設成 t
 const stBase=i=>i===0?0:2+(i-1)*4;               // 該站第一枚章的編號-1
 function nextOf(o){return o.h?Math.min(o.p+1,6):0}      // 下一站
 function nextN(){return nextOf(me())}
@@ -1610,7 +1623,7 @@ function mapView(){
      <div class="track g"><i style="width:${stars()/STOT*100}%"></i></div>
 
      <div class="barrow" style="margin-top:12px"><span>本班積分</span><span class="v">${score()}<i> 分</i></span></div>
-     <div class="barrow" style="margin-top:3px;font-size:.92em"><span style="color:var(--dim)">${baseOf()?"起跑 "+baseOf()+" ＋ ":""}各組平均 ${gavgN()}（${ngOf()} 組，畫面上共 ${gsum()}）＋ 闖關獎勵 ${me().b||0}</span></div>
+     <div class="barrow" style="margin-top:3px;font-size:.92em"><span style="color:var(--dim)">各組平均 ${gavg()}（${ngOf()} 組共 ${gsum()}）＋ 起跑與獎勵 ${me().b||0}</span></div>
     </div>
    </div>
    <div class="card">
@@ -1905,8 +1918,8 @@ function w0(){return `<div class="card">
  ${prop("打開信封","設施卡盤　6 個設施","把三段訊號對到卡盤上正確的那一格。")}
  <div class="clues big3">
   <div class="clue"><span class="k">A</span><span class="v">我能幫旅客<b>問路、求助</b>。</span></div>
-  <div class="clue"><span class="k">B</span><span class="v">通過我，才算<b>完成進站驗票</b>。</span></div>
-  <div class="clue"><span class="k">C</span><span class="v"><b>不用爬樓梯</b>，就能上下樓層。</span></div>
+  <div class="clue"><span class="k">B</span><span class="v">旅客要<b>穿過我這道門</b>才算進站；輪椅和嬰兒車走<b>寬的那一道</b>。</span></div>
+  <div class="clue"><span class="k">C</span><span class="v"><b>不用爬樓梯、也不踩任何一階</b>，推輪椅、推嬰兒車都能上下樓。</span></div>
  </div></div>
  ${stamp(0)}`}
 function w1(){const m=D.map,p=D.pick,[hi,lo]=D.hide;
@@ -1939,12 +1952,12 @@ function w1(){const m=D.map,p=D.pick,[hi,lo]=D.hide;
  ${stamp(1)}`}
 /* 站內動線圖：節點與通道 */
 const ND={
- in:   [120, 64, "入口", "B1"],
- hall: [360, 64, "大廳", "B1"],
- info: [600, 64, "詢問處", "B1"],
- stair:[120,252, "樓梯", "B1→B2"],
- plat: [360,252, "月台", "B2"],
- lift: [600,252, "無障礙", "電梯"]
+ in:   [120,126, "入口", "B1"],
+ hall: [360,126, "大廳", "B1"],
+ info: [600,126, "詢問處", "B1"],
+ stair:[120,376, "樓梯", "B1→B2"],
+ plat: [360,376, "月台", "B2"],
+ lift: [600,376, "無障礙", "電梯"]
 };
 const ED=[
  ["in","hall",0], ["hall","info",0], ["info","lift",0], ["lift","plat",0],
@@ -1952,32 +1965,37 @@ const ED=[
 ];
 function w2(){
  const g=ED.map(([a,b,bl])=>{const A=ND[a],B=ND[b];
-  return `<line x1="${A[0]}" y1="${A[1]+24}" x2="${B[0]}" y2="${B[1]+24}" stroke="${bl?"#A8434C":"#2E6B6F"}" stroke-width="${bl?9:13}" stroke-dasharray="${bl?"10 8":"0"}"/>`}).join("")
+  return `<line x1="${A[0]}" y1="${A[1]+24}" x2="${B[0]}" y2="${B[1]+24}" stroke="${bl?"#A8434C":"#2E6B6F"}" stroke-width="${bl?13:19}" stroke-dasharray="${bl?"10 8":"0"}"/>`}).join("")
  +ED.filter(e=>e[2]).map(([a,b])=>{const A=ND[a],B=ND[b];
-  return `<text x="${(A[0]+B[0])/2}" y="${(A[1]+B[1])/2+31}" text-anchor="middle" font-size="22" fill="#E8685A" font-weight="bold">✕</text>`}).join("")
- +Object.entries(ND).map(([id,n])=>`<g><circle cx="${n[0]}" cy="${n[1]+24}" r="42" fill="#0B1F22" stroke="#4E8A8E" stroke-width="2.6"/>
-  <text x="${n[0]}" y="${n[1]+20}" text-anchor="middle" fill="#E3F2F2" font-size="19" font-weight="bold">${n[2]}</text>
-  <text x="${n[0]}" y="${n[1]+41}" text-anchor="middle" fill="#7FA9AC" font-size="12">${n[3]}</text></g>`).join("");
+  return `<text x="${(A[0]+B[0])/2}" y="${(A[1]+B[1])/2+31}" text-anchor="middle" font-size="34" fill="#E8685A" font-weight="bold">✕</text>`}).join("")
+ +Object.entries(ND).map(([id,n])=>`<g><circle cx="${n[0]}" cy="${n[1]+24}" r="63" fill="#0B1F22" stroke="#4E8A8E" stroke-width="3.4"/>
+  <text x="${n[0]}" y="${n[1]+18}" text-anchor="middle" fill="#E3F2F2" font-size="28" font-weight="bold">${n[2]}</text>
+  <text x="${n[0]}" y="${n[1]+47}" text-anchor="middle" fill="#7FA9AC" font-size="18">${n[3]}</text></g>`).join("");
  return `<div class="two"><div class="card" style="padding:12px"><div class="board">
-  <svg viewBox="0 0 720 390" role="img" aria-label="站內動線圖"><rect width="720" height="390" fill="#07161A"/>
-  <text x="360" y="34" text-anchor="middle" fill="#CFE6E4" font-size="21" font-weight="bold">站內動線圖</text>${g}
-  <text x="360" y="372" text-anchor="middle" fill="#E8685A" font-size="15">紅色虛線 ✕ ＝ 通道封鎖，不能走</text></svg></div></div>
+  <svg viewBox="0 0 720 576" role="img" aria-label="站內動線圖"><rect width="720" height="576" fill="#07161A"/>
+  <text x="360" y="46" text-anchor="middle" fill="#CFE6E4" font-size="30" font-weight="bold">站內動線圖</text>${g}
+  <text x="360" y="548" text-anchor="middle" fill="#E8685A" font-size="22">紅色虛線 ✕ ＝ 通道封鎖，不能走</text></svg></div></div>
  <div class="card"><div class="eyebrow">指標村 / 03 ・ 路線迷宮</div><h2 class="t">封鎖的通道</h2>
   <div class="ask" style="margin-top:12px">從「入口」走到「月台」。<br>不能走樓梯，不能走封鎖的通道。<br>把完整路線寫在筆記本上。</div>
   ${rev?`<div class="warn" style="margin-top:13px">直接往月台的那條被封鎖，走樓梯那條不能用 —— 只剩這一條。</div>`:""}
   ${stamp(2)}</div></div>`}
-function dg(bad,cols){
+function stairIcon(cx,cy,sz){
+ const w=sz*0.62, st=sz*0.30, hh=sz*0.46;
+ return `<path d="M${cx-w} ${cy+hh} V${cy+hh-st} H${cx-w/3} V${cy+hh-st*2} H${cx+w/3} V${cy+hh-st*3} H${cx+w}"
+   fill="none" stroke="#CFE6E4" stroke-width="${(sz*0.115).toFixed(1)}"
+   stroke-linejoin="round" stroke-linecap="round"/>`}
+function dg(bad,cols,big){
  const it=[
   ["↕","無障礙電梯","↕","無障礙電梯"],
   ["ℹ","詢問處","ℹ","詢問處"],
   ["➜","出口","⬅","出口"],
   ["▥","驗票閘門","▥","驗票閘門"],
   ["♿","無障礙廁所","♿","廁所"],
-  ["≋","樓梯","↕","樓梯"],
+  ["\u00A7stair","樓梯","\u2195","樓梯"],
   ["⇅","手扶梯","⇅","手扶梯"],
   ["▤","置物櫃","▤","置物箱"],
   ["\u{1F931}","哺集乳室","\u{1F964}","販賣機"]];
- const CW=206,CH=112,PX=9,PY=9;
+ const CW=206,CH=big?158:112,PX=9,PY=9;
  const CO=cols||3, RO=Math.ceil(it.length/CO);
  const W=PX*2+CW*CO, H=PY*2+CH*RO;
  const off=r=>{const n=Math.min(CO,it.length-r*CO); return (CO-n)*CW/2};
@@ -1988,8 +2006,9 @@ function dg(bad,cols){
    const ro=(k/CO)|0, x=PX+off(ro)+(k%CO)*CW, y=PY+ro*CH;
    return `<g><rect x="${x+5}" y="${y+5}" width="${CW-10}" height="${CH-10}" rx="12"
      fill="#0D262A" stroke="#38666D" stroke-width="2.6"/>
-   <text x="${x+CW/2}" y="${y+CH/2+8}" text-anchor="middle" font-size="55" font-weight="bold" fill="#CFE6E4">${ic}</text>
-   <text x="${x+CW/2}" y="${y+CH-19}" text-anchor="middle" font-size="24" fill="#9CC2C2">${lb}</text></g>`}).join("")}
+   ${ic==="\u00A7stair"?stairIcon(x+CW/2, y+CH/2-(big?22:14), big?80:55)
+     :`<text x="${x+CW/2}" y="${y+CH/2+(big?4:8)}" text-anchor="middle" font-size="${big?80:55}" font-weight="bold" fill="#CFE6E4">${ic}</text>`}
+   <text x="${x+CW/2}" y="${y+CH-(big?24:19)}" text-anchor="middle" font-size="${big?31:24}" fill="#9CC2C2">${lb}</text></g>`}).join("")}
  </svg>`}
 function w3(){
  const Q=[`先把這張<b>正常版本</b>看清楚、記起來。等一下換一張被改過的，<b style="color:var(--gold)">哪裡不一樣</b>要寫在筆記本。`,
@@ -2000,7 +2019,7 @@ function w3(){
  const one=w3v!==2;
  const body=one
   ? `<div class="sp1"><div class="bdlb ${w3v?"ng":"ok"}">${w3v?"⚠ 被改掉的版本":"✓ 正常版本"}</div>
-     <div class="board">${dg(!!w3v,5)}</div></div>`
+     <div class="board">${dg(!!w3v,5,1)}</div></div>`
   : `<div class="sp2">
      <div><div class="bdlb ok">✓ 正常版本</div><div class="board">${dg(false)}</div></div>
      <div><div class="bdlb ng">⚠ 被改掉的版本</div><div class="board">${dg(true)}</div></div>
@@ -2706,7 +2725,7 @@ async function cloudLoad(quiet) {
         const o = j.state.CL[c]; if (!o) return;
         CL[c] = {
           h: +o.h || 0, p: +o.p || 0, st: +o.st || 0, b: +o.b || 0,
-          nb: o.nb ? 1 : 0, r100: o.r100 ? 1 : 0, g0: +o.g0 || 0,
+          nb: o.nb ? 1 : 0,
           ng: (+o.ng >= 2 && +o.ng <= 6) ? +o.ng : ((CL[c] && CL[c].ng) || 5),
           g: (Array.isArray(o.g) && o.g.length === 6) ? o.g.map(Number) : zg()
         };
@@ -2937,8 +2956,12 @@ function pages(){return si===0?PRE:si===1?L1:si===2?L2:si<=6?lvl(si):[{n:S[si].t
 /* 登島的分數照常顯示；一踏進 01 指標村，班級積分歸零、改從 100 起跑 */
 function startLine(){
  const o=CL[cur];
- if(!o||o.r100||view!=="st"||si<1||!o.h||o.p>0)return;   // 已經點亮過站的班不動，避免洗掉分數
- o.g0=gsum(o); o.b=0; o.r100=1; save();   // 各組分數留著不動，只把班級積分的起算點移到這裡
+ if(!o||view!=="st"||si<1||!o.h||o.p>0||(o.st||0)>2)return;  // 已經拿過關卡驗收章的班不動
+ let f={}; try{f=JSON.parse(localStorage.getItem("mrt100")||"{}")}catch(e){}
+ if(f[cur])return;
+ setScore(o,BASE0);                       // 各組分數不動，只把班級積分設成 100
+ f[cur]=1; try{localStorage.setItem("mrt100",JSON.stringify(f))}catch(e){}
+ save();
 }
 function render(){
  const map=view==="map"||view==="wall";
@@ -3126,10 +3149,10 @@ function chkBar(){
  </div>`;
 }
 function stOn(){return rev||stampOn}
-function sync(){   // 依 h/p 重算驗收章與闖關獎勵
+function sync(prevB){   // 依 h/p 重算驗收章，闖關獎勵只補差額（不洗掉起跑分）
  const o=CL[cur];
  o.st = o.p>0 ? stBase(o.p)+4 : (o.h?2:0);
- o.b  = (o.h?50:0) + o.p*100;
+ o.b  = Math.max(0,(o.b||0) + (autoB(o) - (prevB||0)));
 }
 function stageDone(i,k){
  if(i===0)return k===1?me().st>=1:k===2?me().st>=2:k===4?me().h>0:false;
@@ -3166,7 +3189,7 @@ function gscore(){
     <button class="radd" data-tadj="60">＋1 分</button>
     <button id="rgo" class="rgo">開始</button></div></div>
   <div class="rlbl">各組加分在下面的「教師控制臺」</div>
-  <div class="rtot"><span>${baseOf()?"起跑 "+baseOf()+" ＋ ":""}各組平均 ${gavgN()} ＋ 獎勵 ${me().b||0}</span><b>${score()} 分</b></div>
+  <div class="rtot"><span>各組平均 ${gavg()} ＋ 起跑與獎勵 ${me().b||0}</span><b>${score()} 分</b></div>
   <div class="rsp"></div></div>`}
 function tp(){
  $("#tpb").innerHTML=`<div class="tpg"><div class="tpglb">各組加分　・　全對 ＋5　・　對一半 ＋3　・　有寫但大多錯 ＋1　・　按錯用 −1　・　也可以直接點數字改</div>
@@ -3182,7 +3205,7 @@ function tp(){
    <div class="tpgr2"><button class="tgc${done?" on":""}${PHerr[si+"-"+g]?" bad":""}"
      data-shot="${si}|${g}" ${busy?"disabled":""}
      >${busy?"上傳中…":PHerr[si+"-"+g]?("✗ "+esc(PHerr[si+"-"+g])):done?"✓ 已拍":"◉ 拍成果（選用）"}</button></div></div>`}).join("")}</div>
- <div class="tptot">本班 <b>${score()}</b> 分　（${baseOf()?"起跑 "+baseOf()+" ＋ ":""}各組平均 ${gavgN()}〔${ngOf()} 組，畫面上共 ${gsum()}〕＋ 獎勵 ${me().b||0}）</div></div>
+ <div class="tptot">本班 <b>${score()}</b> 分　（各組平均 ${gavg()}〔${ngOf()} 組共 ${gsum()}〕＋ 起跑與獎勵 ${me().b||0}）</div></div>
  <button id="ansT" class="${showAns?"pri":""}">${showAns?"隱藏答案":"顯示答案"}</button>
  <div class="ans" ${showAns?"":"hidden"}><b>${cur} 班專屬題目</b>
   <p style="margin:6px 0 0;color:#C9E6D8">登島密碼　<b>${D.hcode}</b>（旅客 ${D.hdg[0]}　符號 ${D.hdg[1]}）</p>
@@ -3201,13 +3224,12 @@ function tp(){
  <p style="margin-top:12px"><b style="color:#E9F4EF">起跑分數　100</b>
   <span style="color:var(--dim);font-weight:400">（<b>一按進 01 指標村就自動從 100 起跑</b>，不用按任何鍵。各組分數完全保留、繼續累加）</span></p>
  <div style="color:var(--dim);font-size:12px;margin:2px 0 4px">
-  ${esc(cur)}：${me().h?(me().nb?"已關閉起跑分":"起跑 100"):"尚未登島 → 還沒有起跑分"}　・　
-  目前班級 ${score()} ＝ 起跑 ${baseOf()} ＋ 進站後各組平均 ${gavgN()} ＋ 獎勵 ${me().b||0}　・　
-  全校 ${CLASSES.filter(c=>baseOf(CL[c])>0).length} / 16 班已起跑</div>
+  目前班級 ${score()} ＝ 各組平均 ${gavg()} ＋ 起跑與獎勵 ${me().b||0}　・　
+  全校 ${CLASSES.filter(c=>(CL[c].st||0)>2).length} / 16 班已進關卡</div>
  <div class="gset">
   <button id="bgo">${cur} 班現在從 100 重來（各組分數保留）</button>
   <button id="b0" ${me().nb?'class="pri"':""}>${me().nb?"這一班已關閉　（按一下恢復 100）":"這一班不要起跑分"}</button>
-  <span class="bset">登島試玩分（不計入班級積分） <input id="g0num" type="number" inputmode="numeric" min="0" max="9999" value="${me().g0||0}"></span>
+  <span class="bset">班級積分直接設定 <input id="snum" type="number" inputmode="numeric" min="0" max="9999" value="${score()}"></span>
  </div>
  <p style="margin-top:12px"><b style="color:#E9F4EF">${cur} ・ 重置關卡進度</b>
   <span style="color:var(--dim);font-weight:400">（只把「點亮／驗收章」退回那一站之前，分數完全不動）</span></p>
@@ -3226,10 +3248,10 @@ function tp(){
  <p style="margin-top:11px"><b style="color:#E9F4EF">${cur} ・ 已點亮幾站</b></p>
  <div>${[0,1,2,3,4,5,6].map(n=>`<button data-u="${n}" ${n===me().p?'class="pri"':""}>${n}</button>`).join("")}</div>
  <p style="margin-top:11px"><b style="color:#E9F4EF">${cur} ・ 闖關獎勵 ${me().b||0} 分</b>
-  <span style="color:var(--dim);font-weight:400">（班級 ${score()} ＝ 起跑 ${baseOf()} ＋ 進站後各組平均 ${gavgN()} ＋ 獎勵 ${me().b||0}）</span></p>
+  <span style="color:var(--dim);font-weight:400">（班級 ${score()} ＝ 各組平均 ${gavg()} ＋ 起跑與獎勵 ${me().b||0}）</span></p>
  <div>${[-5,5,10,20].map(n=>`<button data-s="${n}">${n>0?"+":""}${n}</button>`).join("")}
   <button data-s="reset">歸零</button>
-  <span class="bset">直接設定 <input id="bnum" type="number" inputmode="numeric" min="0" max="9999" value="${me().b||0}"></span></div>
+</div>
  <p style="margin-top:12px"><b style="color:#E9F4EF">鈴聲</b>
   <span style="color:var(--dim);font-weight:400">上課前先試一次，順便把大屏幕音量調好。預設已經是「大」</span></p>
  <div class="volrow"><button id="btest">試聽鈴聲</button>
@@ -3278,8 +3300,8 @@ function tp(){
  {const b0=$("#b0"); if(b0)b0.onclick=()=>{
    CL[cur].nb=CL[cur].nb?0:1; save(); render()};
   const bg=$("#bgo"); if(bg)bg.onclick=()=>{
-   if(!confirm(cur+" 班：班級積分從現在起從 100 重新算（各組分數照舊保留，獎勵歸零）。確定？"))return;
-   const o=CL[cur]; o.g0=gsum(o); o.b=0; o.r100=1; save(); render()};}
+   if(!confirm(cur+" 班：班級積分現在設成 100（各組分數完全不動）。確定？"))return;
+   setScore(CL[cur],BASE0); save(); render()};}
  $("#tpb").querySelectorAll("[data-g3]").forEach(b=>b.onclick=()=>{
   const k=+b.dataset.g3; CL[cur].g[k]=(+CL[cur].g[k]||0)+3; save(); render()});
  $("#tpb").querySelectorAll("[data-g10]").forEach(b=>b.onclick=()=>{
@@ -3296,16 +3318,13 @@ function tp(){
   const [k,d]=b.dataset.gd.split("|").map(Number);
   CL[cur].g[k]=Math.max(0,CL[cur].g[k]+d); save(); render()});
  $("#gzero").onclick=()=>{CL[cur].g=zg(); save(); render()};
- {const gn=$("#g0num"); if(gn)gn.onchange=()=>{
-   const v=Math.max(0,Math.min(9999,Math.round(+gn.value||0)));
-   CL[cur].g0=v; CL[cur].r100=1; save(); render()};}
- {const bn=$("#bnum"); if(bn)bn.onchange=()=>{
-   const v=Math.max(0,Math.min(9999,Math.round(+bn.value||0)));
-   CL[cur].b=v; save(); render()};}
+ {const sn=$("#snum"); if(sn)sn.onchange=()=>{
+   const v=Math.max(0,Math.min(9999,Math.round(+sn.value||0)));
+   setScore(CL[cur],v); save(); render()};}
  $("#tpb").querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{
-  CL[cur].h=+b.dataset.h; if(!CL[cur].h)CL[cur].p=0; sync(); save(); render()});
+  const pb=autoB(CL[cur]); CL[cur].h=+b.dataset.h; if(!CL[cur].h)CL[cur].p=0; sync(pb); save(); render()});
  $("#tpb").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{
-  CL[cur].p=+b.dataset.u; if(CL[cur].p>0)CL[cur].h=1; sync(); save(); render()});
+  const pb=autoB(CL[cur]); CL[cur].p=+b.dataset.u; if(CL[cur].p>0)CL[cur].h=1; sync(pb); save(); render()});
  $("#tpb").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{
   const v=b.dataset.s; CL[cur].b = v==="reset"?0:Math.max(0,(CL[cur].b||0)+(+v)); save(); render()});
  const ask=(msg,fn)=>{
