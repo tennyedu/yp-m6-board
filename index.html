@@ -1201,7 +1201,9 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .mis.railed .card.w1row .clue .v{font-size:clamp(15px,1.85vw,29px);line-height:1.32;font-weight:600}
 @media(max-width:1000px){.mis.railed .card.w1row{grid-template-columns:1fr 1fr}}
 /* FINAL：四項動線排成兩欄 */
-.mis.railed .ord2 .clues{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mis.railed .ord2 .clues{display:grid;grid-template-columns:1fr;gap:6px}
+.mis.railed .ord2 .clue{padding:8px 14px}
+.mis.railed .ord2 .clue .v{font-size:clamp(14px,1.65vw,26px);line-height:1.25}
 
 /* 01 關卡二：指標殘影放大（那三個就是答案的來源）*/
 .mis.railed .w1b{display:grid;grid-template-columns:.92fr 1.08fr;gap:12px;
@@ -1279,9 +1281,8 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .chk .cg button{padding:7px 8px}
 #ball100{border-color:#7A5A20!important;color:#F2C14E!important}
 /* FINAL 動線四項：用 1234 當編號，方便學生講「3→1→4→2」 */
-.mis.railed .ord2 .clue .k.num{flex:0 0 auto;width:1.75em;height:1.75em;line-height:1.75em;
- text-align:center;border-radius:50%;background:#143327;color:#9BF0C4;
- font-size:clamp(13px,1.5vw,22px);font-weight:900}
+.mis.railed .ord2 .clue .k.dot{flex:0 0 auto;width:auto;color:#4E8A72;
+ font-size:clamp(14px,1.5vw,22px);line-height:1}
 .mis.railed .ord2 .clue{display:flex;align-items:center;gap:11px}
 .mis.railed .ord2 > .warn{display:block;margin-top:9px;padding:8px 13px;
  font-size:clamp(11.5px,1.3vw,17px);line-height:1.35}
@@ -1291,6 +1292,12 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .tp .vtag{color:#F2C14E;font-weight:800;font-size:12px;letter-spacing:.08em;
  margin:0 0 6px;padding:4px 9px;border:1px solid #5A4A1E;border-radius:8px;
  background:#1A1408;display:inline-block}
+/* FINAL 左欄：壓縮高度，動線四列才放得大 */
+.mis.railed .card.f5l{padding:11px 14px}
+.mis.railed .card.f5l > .qline{margin:0 0 8px}
+.mis.railed .card.f5l .warn{margin-top:8px!important;padding:7px 12px;
+ font-size:clamp(11.5px,1.28vw,17px);line-height:1.32}
+.mis.railed .card.f5l .stamps{margin-top:0}
 </style>
 </head>
 <body>
@@ -1323,7 +1330,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 09:39</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 10:17</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -1361,8 +1368,8 @@ let CL={}, cur="601";
 let NG=6;                                  // 每班幾組
 const zg=()=>[0,0,0,0,0,0];
 const STOT=26;                             // 驗收章總數：碼頭 2 + 六站各 4
-const BLANK=()=>({h:0,p:0,st:0,b:0,base:0,g:zg()});
-// h=碼頭完成 p=已點亮站數(0-6) st=驗收章(0-26) b=闖關獎勵分 g=各組分數 base=起跑分數
+const BLANK=()=>({h:0,p:0,st:0,b:0,nb:0,g:zg()});
+// h=碼頭完成 p=已點亮站數(0-6) st=驗收章(0-26) b=闖關獎勵分 g=各組分數 nb=不要起跑分
 // 班級積分 = 起跑分數 + 各組分數總和 + 闖關獎勵
 CLASSES.forEach(c=>CL[c]=BLANK());
 function save(){try{localStorage.setItem("mrtisland",JSON.stringify({CL,cur,NG}))}catch(e){}
@@ -1373,14 +1380,16 @@ function load(){try{const r=JSON.parse(localStorage.getItem("mrtisland")||"null"
   const gt=gg.reduce((a,c)=>a+c,0);
   CL[c]={h:o.h!==undefined?o.h:(o.p>0?1:0),p:o.p||0,g:gg,
    st:(o.st!==undefined?o.st:(o.p||0)*4)+(o.hs!==undefined?0:(o.h?2:0)),
-   b:o.b!==undefined?o.b:Math.max(0,(o.s||0)-gt), base:o.base||0}}});
+   b:o.b!==undefined?o.b:Math.max(0,(o.s||0)-gt), nb:o.nb?1:0}}});
   if(r.cur)cur=r.cur; if(r.NG)NG=r.NG}}catch(e){}}
 load();
 const me=()=>CL[cur]||BLANK();
 const lit=()=>Math.min(6,me().p);
 const stars=()=>Math.min(STOT,me().st||0);
 const gsum=o=>((o||me()).g||[]).reduce((a,c)=>a+c,0);
-const score=o=>((o||me()).base||0)+gsum(o)+((o||me()).b||0);   // 起跑 + 各組 + 獎勵
+const BASE0=100;                                   // 登島完成後的起跑分數
+const baseOf=o=>{o=o||me(); return o.nb?0:(o.h?BASE0:0)};  // 登島過了就自動 100
+const score=o=>baseOf(o)+gsum(o)+((o||me()).b||0);  // 起跑 + 各組 + 獎勵
 const stBase=i=>i===0?0:2+(i-1)*4;               // 該站第一枚章的編號-1
 function nextOf(o){return o.h?Math.min(o.p+1,6):0}      // 下一站
 function nextN(){return nextOf(me())}
@@ -1593,7 +1602,7 @@ function mapView(){
      <div class="track g"><i style="width:${stars()/STOT*100}%"></i></div>
 
      <div class="barrow" style="margin-top:12px"><span>本班積分</span><span class="v">${score()}<i> 分</i></span></div>
-     <div class="barrow" style="margin-top:3px;font-size:.92em"><span style="color:var(--dim)">${me().base?"起跑 "+me().base+" ＋ ":""}各組 ${gsum()} ＋ 闖關獎勵 ${me().b||0}</span></div>
+     <div class="barrow" style="margin-top:3px;font-size:.92em"><span style="color:var(--dim)">${baseOf()?"起跑 "+baseOf()+" ＋ ":""}各組 ${gsum()} ＋ 闖關獎勵 ${me().b||0}</span></div>
     </div>
    </div>
    <div class="card">
@@ -1682,9 +1691,9 @@ function stampRow(tags, i) {
   <div class="ask">有一枚章被磨掉了。線索：<b>四枚章的數字相加等於 ${sum}</b>。四個數字都不一樣。</div>`;
 }
 function orderList(items, i) {
-  return `<div class="clues" style="margin-top:13px">${shufBy(items, "o" + setI + "-" + i).map((t, k) =>
-    `<div class="clue"><span class="k num">${k + 1}</span><span class="v">${t}</span></div>`).join("")}</div>
-  <div class="warn" style="margin-top:10px">1234 只是編號、<b>不是順序</b>。排好動線（例：<b>3→1→4→2</b>）再寫成四位數。</div>`;
+  return `<div class="clues" style="margin-top:13px">${shufBy(items, "o" + setI + "-" + i).map(t =>
+    `<div class="clue"><span class="k dot">•</span><span class="v">${t}</span></div>`).join("")}</div>
+  <div class="warn" style="margin-top:10px">這四項是<b>打散的</b>。先排出旅客走的順序，再把對應的數字寫成四位數。</div>`;
 }
 
 /* ===== 各組評分：三個勾，各 +1 ===== */
@@ -1994,8 +2003,8 @@ function w3(){
  <div class="card" style="padding:13px">${body}</div>
  ${stamp(3)}`}
 function w4(){const sw=D.tags.slice().sort((a,b)=>a.level-b.level);
- return `<div class="two"><div class="card"><div class="eyebrow">指標村 ・ FINAL</div><h2 class="t">驗收中心
- <span class="tsub">照旅客<b>從進站到上車</b>的順序排，不是照拿到章的先後。</span></h2>
+ return `<div class="two"><div class="card f5l">
+ <div class="qline">照旅客<b>從進站到上車</b>的順序排，不是照拿到章的先後。</div>
  ${stampRow(sw,1)}
  <div class="ord2">${orderList(FLOW.map(f=>esc(f[1])),1)}</div></div>
  <div class="card"><div class="eyebrow">點亮指標村</div>
@@ -3171,16 +3180,15 @@ function tp(){
   <p style="display:none">
   最後一關　<b>${D.boss}</b></p>
   <p style="margin:7px 0 0;color:#9FC4B4">驗收章：${D.tags.slice().sort((a,b)=>a.level-b.level).map(t=>`${t.level+1}關→<b>${esc(t.name)} ${t.digit}</b>`).join("　")}</p></div>
- <p style="margin-top:12px"><b style="color:#E9F4EF">起跑分數</b>
-  <span style="color:var(--dim);font-weight:400">（前往指標村之後，班級積分從 100 起算。<b>各組分數不會被動到</b>）</span></p>
+ <p style="margin-top:12px"><b style="color:#E9F4EF">起跑分數　100</b>
+  <span style="color:var(--dim);font-weight:400">（<b>登島完成的班級自動 ＋100</b>，不用按任何鍵。各組分數不會被動到）</span></p>
+ <div style="color:var(--dim);font-size:12px;margin:2px 0 4px">
+  ${esc(cur)}：${me().h?(me().nb?"已關閉起跑分":"起跑 100"):"尚未登島 → 還沒有起跑分"}　・　
+  目前班級 ${score()} ＝ 起跑 ${baseOf()} ＋ 各組 ${gsum()} ＋ 獎勵 ${me().b||0}　・　
+  全校 ${CLASSES.filter(c=>baseOf(CL[c])>0).length} / 16 班已起跑</div>
  <div class="gset">
-  <button id="b100" ${me().base===100?'class="pri"':""}>${cur} 班從 100 分起算</button>
-  <button id="ball100">全部 16 班從 100 分起算</button>
-  <button id="b0">${cur} 班取消（回 0）</button>
+  <button id="b0" ${me().nb?'class="pri"':""}>${me().nb?"這一班已關閉　（按一下恢復 100）":"這一班不要起跑分"}</button>
  </div>
- <div style="color:var(--dim);font-size:12px;margin:-2px 0 2px">
-  目前起跑分數：${CLASSES.filter(c=>(CL[c].base||0)>0).length} / 16 班已設定　・　
-  ${esc(cur)} 目前 ${me().base||0} 分起跑</div>
  <p style="margin-top:12px"><b style="color:#E9F4EF">${cur} ・ 重置關卡進度</b>
   <span style="color:var(--dim);font-weight:400">（只把「點亮／驗收章」退回那一站之前，分數完全不動）</span></p>
  <div class="gset rsg">${S.map((x,i)=>
@@ -3245,16 +3253,8 @@ function tp(){
    const i=+b.dataset.rs, nm=(i===0?"00 ":String(i).padStart(2,"0")+" ")+S[i].t;
    if(!confirm(cur+" 班：把進度退回「"+nm+"」開始之前。\n點亮和驗收章會收回，分數不動。確定？"))return;
    rs(i); save(); render()});}
- {const f=c=>{CL[c].base=100};
-  const b1=$("#b100"); if(b1)b1.onclick=()=>{
-   if(!confirm(cur+" 班：班級積分從 100 分起算（各組分數不動）。確定？"))return;
-   f(cur); save(); render()};
-  const b0=$("#b0"); if(b0)b0.onclick=()=>{
-   if(!confirm(cur+" 班：取消 100 分起跑，班級積分回到只算各組分數。確定？"))return;
-   CL[cur].base=0; save(); render()};
-  const ba=$("#ball100"); if(ba)ba.onclick=()=>{
-   if(!confirm("全部 16 班：每班的班級積分都從 100 分起算。\n各組分數不會被動到。確定？"))return;
-   CLASSES.forEach(f); save(); render()};}
+ {const b0=$("#b0"); if(b0)b0.onclick=()=>{
+   CL[cur].nb=CL[cur].nb?0:1; save(); render()};}
  $("#tpb").querySelectorAll("[data-g3]").forEach(b=>b.onclick=()=>{
   const k=+b.dataset.g3; CL[cur].g[k]=(+CL[cur].g[k]||0)+3; save(); render()});
  $("#tpb").querySelectorAll("[data-g10]").forEach(b=>b.onclick=()=>{
