@@ -1333,7 +1333,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 15:12</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 15:21</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2706,10 +2706,13 @@ async function cloudLoad(quiet) {
         const o = j.state.CL[c]; if (!o) return;
         CL[c] = {
           h: +o.h || 0, p: +o.p || 0, st: +o.st || 0, b: +o.b || 0,
+          nb: o.nb ? 1 : 0, r100: o.r100 ? 1 : 0, g0: +o.g0 || 0,
+          ng: (+o.ng >= 2 && +o.ng <= 6) ? +o.ng : ((CL[c] && CL[c].ng) || 5),
           g: (Array.isArray(o.g) && o.g.length === 6) ? o.g.map(Number) : zg()
         };
       });
       if (j.state.NG) NG = +j.state.NG;
+      if (CL[cur] && CL[cur].ng) NG = CL[cur].ng;
     }
     PH = j.photos || [];
     try { localStorage.setItem("mrtisland", JSON.stringify({ CL, cur, NG })) } catch (e) { }
