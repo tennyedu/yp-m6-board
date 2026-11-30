@@ -1330,7 +1330,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 10:17</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 10:28</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -1368,7 +1368,7 @@ let CL={}, cur="601";
 let NG=6;                                  // 每班幾組
 const zg=()=>[0,0,0,0,0,0];
 const STOT=26;                             // 驗收章總數：碼頭 2 + 六站各 4
-const BLANK=()=>({h:0,p:0,st:0,b:0,nb:0,g:zg()});
+const BLANK=()=>({h:0,p:0,st:0,b:0,nb:0,ng:5,g:zg()});
 // h=碼頭完成 p=已點亮站數(0-6) st=驗收章(0-26) b=闖關獎勵分 g=各組分數 nb=不要起跑分
 // 班級積分 = 起跑分數 + 各組分數總和 + 闖關獎勵
 CLASSES.forEach(c=>CL[c]=BLANK());
@@ -1380,16 +1380,19 @@ function load(){try{const r=JSON.parse(localStorage.getItem("mrtisland")||"null"
   const gt=gg.reduce((a,c)=>a+c,0);
   CL[c]={h:o.h!==undefined?o.h:(o.p>0?1:0),p:o.p||0,g:gg,
    st:(o.st!==undefined?o.st:(o.p||0)*4)+(o.hs!==undefined?0:(o.h?2:0)),
-   b:o.b!==undefined?o.b:Math.max(0,(o.s||0)-gt), nb:o.nb?1:0}}});
-  if(r.cur)cur=r.cur; if(r.NG)NG=r.NG}}catch(e){}}
+   b:o.b!==undefined?o.b:Math.max(0,(o.s||0)-gt), nb:o.nb?1:0,
+   ng:(o.ng>=2&&o.ng<=6)?o.ng:(r.NG||5)}}});
+  if(r.cur)cur=r.cur; NG=(CL[cur]&&CL[cur].ng)||r.NG||5}}catch(e){}}
 load();
 const me=()=>CL[cur]||BLANK();
 const lit=()=>Math.min(6,me().p);
 const stars=()=>Math.min(STOT,me().st||0);
 const gsum=o=>((o||me()).g||[]).reduce((a,c)=>a+c,0);
+const ngOf=o=>{const n=(o||me()).ng; return (n>=2&&n<=6)?n:(NG||5)};
+const gavg=o=>Math.round(gsum(o)/ngOf(o));        // 各組平均：4 組 5 組都公平
 const BASE0=100;                                   // 登島完成後的起跑分數
 const baseOf=o=>{o=o||me(); return o.nb?0:(o.h?BASE0:0)};  // 登島過了就自動 100
-const score=o=>baseOf(o)+gsum(o)+((o||me()).b||0);  // 起跑 + 各組 + 獎勵
+const score=o=>baseOf(o)+gavg(o)+((o||me()).b||0); // 起跑 + 各組平均 + 獎勵
 const stBase=i=>i===0?0:2+(i-1)*4;               // 該站第一枚章的編號-1
 function nextOf(o){return o.h?Math.min(o.p+1,6):0}      // 下一站
 function nextN(){return nextOf(me())}
@@ -1602,7 +1605,7 @@ function mapView(){
      <div class="track g"><i style="width:${stars()/STOT*100}%"></i></div>
 
      <div class="barrow" style="margin-top:12px"><span>本班積分</span><span class="v">${score()}<i> 分</i></span></div>
-     <div class="barrow" style="margin-top:3px;font-size:.92em"><span style="color:var(--dim)">${baseOf()?"起跑 "+baseOf()+" ＋ ":""}各組 ${gsum()} ＋ 闖關獎勵 ${me().b||0}</span></div>
+     <div class="barrow" style="margin-top:3px;font-size:.92em"><span style="color:var(--dim)">${baseOf()?"起跑 "+baseOf()+" ＋ ":""}各組平均 ${gavg()}（${ngOf()} 組共 ${gsum()}）＋ 闖關獎勵 ${me().b||0}</span></div>
     </div>
    </div>
    <div class="card">
@@ -3195,7 +3198,8 @@ function tp(){
    `<button data-rs="${i}">${i===0?"00":String(i).padStart(2,"0")} ${esc(x.t)}</button>`).join("")}</div>
  <div style="color:var(--dim);font-size:12px;margin:-2px 0 2px">
   現在：點亮 ${me().p} / 6　・　驗收章 ${me().st} / ${STOT}${me().h?"　・　已登島":"　・　尚未登島"}</div>
- <p style="margin-top:12px"><b style="color:#E9F4EF">${cur} ・ 分組設定</b></p>
+ <p style="margin-top:12px"><b style="color:#E9F4EF">${cur} ・ 這一班有幾組</b>
+  <span style="color:var(--dim);font-weight:400">（班級積分用<b>各組平均</b>，所以 4 組 5 組都公平）</span></p>
  <div class="gset">${[4,5,6].map(n=>`<button data-ng="${n}" ${n===NG?'class="pri"':""}>${n} 組</button>`).join("")}</div>
  <div><button id="gzero">各組歸零</button></div>
  <p style="margin-top:11px"><b style="color:#E9F4EF">${cur} ・ 00 登島碼頭</b></p>
@@ -3205,7 +3209,7 @@ function tp(){
  <p style="margin-top:11px"><b style="color:#E9F4EF">${cur} ・ 已點亮幾站</b></p>
  <div>${[0,1,2,3,4,5,6].map(n=>`<button data-u="${n}" ${n===me().p?'class="pri"':""}>${n}</button>`).join("")}</div>
  <p style="margin-top:11px"><b style="color:#E9F4EF">${cur} ・ 闖關獎勵 ${me().b||0} 分</b>
-  <span style="color:var(--dim);font-weight:400">（班級 ${score()} ＝ 各組 ${gsum()} ＋ 獎勵 ${me().b||0}）</span></p>
+  <span style="color:var(--dim);font-weight:400">（班級 ${score()} ＝ 起跑 ${baseOf()} ＋ 各組平均 ${gavg()} ＋ 獎勵 ${me().b||0}）</span></p>
  <div>${[-5,5,10,20].map(n=>`<button data-s="${n}">${n>0?"+":""}${n}</button>`).join("")}
   <button data-s="reset">歸零</button></div>
  <p style="margin-top:12px"><b style="color:#E9F4EF">鈴聲</b>
@@ -3266,7 +3270,7 @@ function tp(){
   el.onkeydown=e=>{if(e.key==="Enter")el.blur()};
   el.onfocus=()=>el.select()});
 
- $("#tpb").querySelectorAll("[data-ng]").forEach(b=>b.onclick=()=>{NG=+b.dataset.ng;save();render()});
+ $("#tpb").querySelectorAll("[data-ng]").forEach(b=>b.onclick=()=>{NG=+b.dataset.ng;CL[cur].ng=NG;save();render()});
  $("#tpb").querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>{
   const [k,d]=b.dataset.gd.split("|").map(Number);
   CL[cur].g[k]=Math.max(0,CL[cur].g[k]+d); save(); render()});
@@ -3455,7 +3459,7 @@ $("#fs").onclick=async()=>{try{
 }catch(e){$("#fs").textContent="請按 F11"}};
 CLASSES.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c+" 班";$("#cls").appendChild(o)});
 $("#cls").value=cur;
-$("#cls").onchange=e=>{cur=e.target.value;setI=CLASSES.indexOf(cur);D=build(setI);
+$("#cls").onchange=e=>{cur=e.target.value;setI=CLASSES.indexOf(cur);D=build(setI);NG=ngOf();
  PH=[];rev=false;code="";save();view="map";stop();render();window.scrollTo(0,0);
  if(API)cloudLoad()};
 setI=Math.max(0,CLASSES.indexOf(cur));D=build(setI);
