@@ -1298,6 +1298,9 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .mis.railed .card.f5l .warn{margin-top:8px!important;padding:7px 12px;
  font-size:clamp(11.5px,1.28vw,17px);line-height:1.32}
 .mis.railed .card.f5l .stamps{margin-top:0}
+.bset{display:inline-flex;align-items:center;gap:6px;margin-left:10px;color:var(--dim);font-size:13px}
+.bset input{width:72px;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
+ background:rgba(255,255,255,.06);color:#E9F4EF;font:600 15px/1 inherit;text-align:center}
 </style>
 </head>
 <body>
@@ -1330,7 +1333,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 12:17</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 15:03</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -3158,7 +3161,7 @@ function gscore(){
     <button class="radd" data-tadj="60">＋1 分</button>
     <button id="rgo" class="rgo">開始</button></div></div>
   <div class="rlbl">各組加分在下面的「教師控制臺」</div>
-  <div class="rtot"><span>各組 ${gsum()} ＋ 獎勵 ${me().b||0}</span><b>${score()} 分</b></div>
+  <div class="rtot"><span>${baseOf()?"起跑 "+baseOf()+" ＋ ":""}各組平均 ${gavg()} ＋ 獎勵 ${me().b||0}</span><b>${score()} 分</b></div>
   <div class="rsp"></div></div>`}
 function tp(){
  $("#tpb").innerHTML=`<div class="tpg"><div class="tpglb">各組加分　・　全對 ＋5　・　對一半 ＋3　・　有寫但大多錯 ＋1　・　按錯用 −1　・　也可以直接點數字改</div>
@@ -3174,7 +3177,7 @@ function tp(){
    <div class="tpgr2"><button class="tgc${done?" on":""}${PHerr[si+"-"+g]?" bad":""}"
      data-shot="${si}|${g}" ${busy?"disabled":""}
      >${busy?"上傳中…":PHerr[si+"-"+g]?("✗ "+esc(PHerr[si+"-"+g])):done?"✓ 已拍":"◉ 拍成果（選用）"}</button></div></div>`}).join("")}</div>
- <div class="tptot">本班 <b>${score()}</b> 分　（各組 ${gsum()} ＋ 獎勵 ${me().b||0}）</div></div>
+ <div class="tptot">本班 <b>${score()}</b> 分　（${baseOf()?"起跑 "+baseOf()+" ＋ ":""}各組平均 ${gavg()}〔${ngOf()} 組共 ${gsum()}〕＋ 獎勵 ${me().b||0}）</div></div>
  <button id="ansT" class="${showAns?"pri":""}">${showAns?"隱藏答案":"顯示答案"}</button>
  <div class="ans" ${showAns?"":"hidden"}><b>${cur} 班專屬題目</b>
   <p style="margin:6px 0 0;color:#C9E6D8">登島密碼　<b>${D.hcode}</b>（旅客 ${D.hdg[0]}　符號 ${D.hdg[1]}）</p>
@@ -3219,7 +3222,8 @@ function tp(){
  <p style="margin-top:11px"><b style="color:#E9F4EF">${cur} ・ 闖關獎勵 ${me().b||0} 分</b>
   <span style="color:var(--dim);font-weight:400">（班級 ${score()} ＝ 起跑 ${baseOf()} ＋ 各組平均 ${gavg()} ＋ 獎勵 ${me().b||0}）</span></p>
  <div>${[-5,5,10,20].map(n=>`<button data-s="${n}">${n>0?"+":""}${n}</button>`).join("")}
-  <button data-s="reset">歸零</button></div>
+  <button data-s="reset">歸零</button>
+  <span class="bset">直接設定 <input id="bnum" type="number" inputmode="numeric" min="0" max="9999" value="${me().b||0}"></span></div>
  <p style="margin-top:12px"><b style="color:#E9F4EF">鈴聲</b>
   <span style="color:var(--dim);font-weight:400">上課前先試一次，順便把大屏幕音量調好。預設已經是「大」</span></p>
  <div class="volrow"><button id="btest">試聽鈴聲</button>
@@ -3286,6 +3290,9 @@ function tp(){
   const [k,d]=b.dataset.gd.split("|").map(Number);
   CL[cur].g[k]=Math.max(0,CL[cur].g[k]+d); save(); render()});
  $("#gzero").onclick=()=>{CL[cur].g=zg(); save(); render()};
+ {const bn=$("#bnum"); if(bn)bn.onchange=()=>{
+   const v=Math.max(0,Math.min(9999,Math.round(+bn.value||0)));
+   CL[cur].b=v; save(); render()};}
  $("#tpb").querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{
   CL[cur].h=+b.dataset.h; if(!CL[cur].h)CL[cur].p=0; sync(); save(); render()});
  $("#tpb").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{
