@@ -1350,7 +1350,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 16:14</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 16:21</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -1991,22 +1991,73 @@ function w2(){
   <div class="ask" style="margin-top:12px">從「入口」走到「月台」。<br>不能走樓梯，不能走封鎖的通道。<br>把完整路線寫在筆記本上。</div>
   ${rev?`<div class="warn" style="margin-top:13px">直接往月台的那條被封鎖，走樓梯那條不能用 —— 只剩這一條。</div>`:""}
   ${stamp(2)}</div></div>`}
-function stairIcon(cx,cy,sz){
- const w=sz*0.62, st=sz*0.30, hh=sz*0.46;
- return `<path d="M${cx-w} ${cy+hh} V${cy+hh-st} H${cx-w/3} V${cy+hh-st*2} H${cx+w/3} V${cy+hh-st*3} H${cx+w}"
-   fill="none" stroke="#CFE6E4" stroke-width="${(sz*0.115).toFixed(1)}"
-   stroke-linejoin="round" stroke-linecap="round"/>`}
+/* ===== 車站指標圖示：全部用單色線條畫，跟真實捷運標示一樣 ===== */
+const ICO={
+ /* 無障礙電梯：轎廂 ＋ 上下箭頭 ＋ 人 */
+ lift:`<rect x="-36" y="-44" width="72" height="88" rx="7" fill="none" stroke="#CFE6E4" stroke-width="7"/>
+  <path d="M-17 -26 -7 -10 -27 -10Z" fill="#CFE6E4"/><path d="M-17 26 -7 10 -27 10Z" fill="#CFE6E4"/>
+  <circle cx="16" cy="-24" r="7.5" fill="#CFE6E4"/>
+  <path d="M16 -13V6M16 6-6 24M16 6 22 24M7 -7H25" fill="none" stroke="#CFE6E4" stroke-width="6.5" stroke-linecap="round"/>`,
+ /* 詢問處：圓圈裡一個 i */
+ info:`<circle cx="0" cy="0" r="42" fill="none" stroke="#CFE6E4" stroke-width="8"/>
+  <circle cx="0" cy="-19" r="6.5" fill="#CFE6E4"/>
+  <rect x="-5.5" y="-7" width="11" height="31" rx="5.5" fill="#CFE6E4"/>`,
+ /* 出口：箭頭 */
+ arrowR:`<path d="M-40 0H16" fill="none" stroke="#CFE6E4" stroke-width="12" stroke-linecap="round"/>
+  <path d="M10 -22 42 0 10 22Z" fill="#CFE6E4"/>`,
+ arrowL:`<path d="M40 0H-16" fill="none" stroke="#CFE6E4" stroke-width="12" stroke-linecap="round"/>
+  <path d="M-10 -22-42 0-10 22Z" fill="#CFE6E4"/>`,
+ /* 驗票閘門：兩道柱子中間穿過去 */
+ gate:`<rect x="-46" y="-32" width="24" height="64" rx="6" fill="none" stroke="#CFE6E4" stroke-width="7"/>
+  <rect x="22" y="-32" width="24" height="64" rx="6" fill="none" stroke="#CFE6E4" stroke-width="7"/>
+  <path d="M-14 0H4" fill="none" stroke="#CFE6E4" stroke-width="9" stroke-linecap="round"/>
+  <path d="M0 -14 18 0 0 14Z" fill="#CFE6E4"/>`,
+ /* 無障礙廁所：輪椅 */
+ wheel:`<circle cx="0" cy="14" r="27" fill="none" stroke="#CFE6E4" stroke-width="7"/>
+  <circle cx="-4" cy="-34" r="10" fill="#CFE6E4"/>
+  <path d="M-4 -22V-6H16L28 17H42" fill="none" stroke="#CFE6E4" stroke-width="8.5"
+   stroke-linecap="round" stroke-linejoin="round"/>`,
+ /* 樓梯：一階一階 */
+ stairs:`<path d="M-40 30V12H-13V-6H14V-24H41" fill="none" stroke="#CFE6E4" stroke-width="10"
+   stroke-linejoin="round" stroke-linecap="round"/>`,
+ /* 手扶梯：樓梯上面一支斜箭頭 */
+ esc:`<path d="M-42 34V18H-16V2H10V-14H36" fill="none" stroke="#CFE6E4" stroke-width="8.5"
+   stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M-30 -8 20 -36" fill="none" stroke="#CFE6E4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M12 -44 38 -40 26 -18Z" fill="#CFE6E4"/>`,
+ /* 置物櫃：六個小格子，每格一個把手 */
+ locker:`<rect x="-38" y="-44" width="76" height="88" rx="6" fill="none" stroke="#CFE6E4" stroke-width="7"/>
+  <path d="M0 -44V44M-38 -15H38M-38 14H38" fill="none" stroke="#CFE6E4" stroke-width="5.5"/>
+  <path d="M-8 -34V-26M-8 -5V3M-8 24V32M8 -34V-26M8 -5V3M8 24V32"
+   fill="none" stroke="#CFE6E4" stroke-width="5" stroke-linecap="round"/>`,
+ /* 哺集乳室：坐著抱寶寶（比照站內標示） */
+ nursing:`<circle cx="-20" cy="-31" r="13" fill="#CFE6E4"/>
+  <path d="M-33 -14C-44 6-36 32-10 34H16" fill="none" stroke="#CFE6E4" stroke-width="9"
+   stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="-12" r="10.5" fill="#CFE6E4"/>
+  <path d="M8 -1C20 2 28 10 29 21" fill="none" stroke="#CFE6E4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M-16 4C-4 -8 16 -6 26 8" fill="none" stroke="#CFE6E4" stroke-width="9" stroke-linecap="round"/>`,
+ /* 販賣機：有商品格跟取物口 */
+ vending:`<rect x="-32" y="-44" width="64" height="88" rx="7" fill="none" stroke="#CFE6E4" stroke-width="7"/>
+  <path d="M2 -44V10" fill="none" stroke="#CFE6E4" stroke-width="5.5"/>
+  <circle cx="-15" cy="-30" r="6" fill="#CFE6E4"/><circle cx="-15" cy="-10" r="6" fill="#CFE6E4"/>
+  <circle cx="-15" cy="10" r="6" fill="#CFE6E4"/>
+  <path d="M12 -34V-22M12 -12V0" fill="none" stroke="#CFE6E4" stroke-width="5" stroke-linecap="round"/>
+  <rect x="-22" y="22" width="44" height="14" rx="4" fill="none" stroke="#CFE6E4" stroke-width="5.5"/>`
+};
+function ico(nm,cx,cy,sz){const k=(sz/100).toFixed(3);
+ return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${k})">${ICO[nm]||""}</g>`}
 function dg(bad,cols,big){
  const it=[
-  ["↕","無障礙電梯","↕","無障礙電梯"],
-  ["ℹ","詢問處","ℹ","詢問處"],
-  ["➜","出口","⬅","出口"],
-  ["▥","驗票閘門","▥","驗票閘門"],
-  ["♿","無障礙廁所","♿","廁所"],
-  ["\u00A7stair","樓梯","\u2195","樓梯"],
-  ["⇅","手扶梯","⇅","手扶梯"],
-  ["▤","置物櫃","▤","置物箱"],
-  ["\u{1F931}","哺集乳室","\u{1F964}","販賣機"]];
+  ["lift","無障礙電梯","lift","無障礙電梯"],
+  ["info","詢問處","info","詢問處"],
+  ["arrowR","出口","arrowL","出口"],
+  ["gate","驗票閘門","gate","驗票閘門"],
+  ["wheel","無障礙廁所","wheel","廁所"],
+  ["stairs","樓梯","lift","樓梯"],
+  ["esc","手扶梯","esc","手扶梯"],
+  ["locker","置物櫃","locker","置物箱"],
+  ["nursing","哺集乳室","vending","販賣機"]];
  const CW=206,CH=big?205:112,PX=9,PY=9;
  const CO=cols||3, RO=Math.ceil(it.length/CO);
  const W=PX*2+CW*CO, H=PY*2+CH*RO;
@@ -2018,8 +2069,7 @@ function dg(bad,cols,big){
    const ro=(k/CO)|0, x=PX+off(ro)+(k%CO)*CW, y=PY+ro*CH;
    return `<g><rect x="${x+5}" y="${y+5}" width="${CW-10}" height="${CH-10}" rx="12"
      fill="#0D262A" stroke="#38666D" stroke-width="2.6"/>
-   ${ic==="\u00A7stair"?stairIcon(x+CW/2, big?y+CH*0.405:y+CH/2-14, big?115:55)
-     :`<text x="${x+CW/2}" y="${big?y+CH*0.60:y+CH/2+8}" text-anchor="middle" font-size="${big?115:55}" font-weight="bold" fill="#CFE6E4">${ic}</text>`}
+   ${ico(ic, x+CW/2, y+CH*(big?0.40:0.38), big?118:62)}
    <text x="${x+CW/2}" y="${y+CH-(big?18:19)}" text-anchor="middle" font-size="${big?37:24}" fill="#9CC2C2">${lb}</text></g>`}).join("")}
  </svg>`}
 function w3(){
