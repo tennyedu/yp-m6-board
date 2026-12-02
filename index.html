@@ -1318,6 +1318,46 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .mis.railed .qwrap:has(.sp1) > .clues.focus .clue.cur.one .v{font-size:clamp(15px,1.45vw,25px);line-height:1.3}
 .mis.railed .qwrap:has(.sp1) > .warn{padding:5px 14px;font-size:13px;line-height:1.35}
 .mis.railed .qwrap:has(.sp1) > .vtab{margin:6px 0 0}
+
+/* ===== 放大模式：把老師用的說明收起來，版面整個讓給題目（給後排看） ===== */
+.zoomup .mis .mhead{display:none}
+.zoomup .mis .prop{display:none}
+.zoomup .mis .qwrap > .warn{display:none}
+.zoomup .mis .strip{margin:2px 0 6px}
+.zoomup .mis .chk{padding:3px 0 0}
+.zoomup .mis .chk .chkh{display:none}
+.zoomup .mis .chkt{padding:6px 14px;font-size:14px}
+.zoomup .wrap.mis{padding-top:6px}
+/* 題目那一行留著，但壓薄一點 */
+.zoomup .mis .clues.focus .clue.cur.one{padding:7px 16px}
+.zoomup .mis .clues.focus .clue.cur.one .v{font-size:clamp(17px,1.6vw,28px)}
+/* 圖示上限整個拉高 */
+.zoomup .sg.big.huge .sy .ic{font-size:min(10vw,21vh,210px)}
+.zoomup .sg.big.named .sy .ic{font-size:min(8.6vw,17vh,172px)}
+.zoomup .sg.warn8.huge .sy .ic{font-size:min(11.6vw,20vh,230px)}
+.zoomup .sg.warn8.named .sy .ic{font-size:min(8.6vw,16vh,170px)}
+.zoomup .sg .sy .nm{font-size:clamp(18px,2.1vw,34px);font-weight:900;color:#CFE6D8}
+.zoomup .sg .sy .dg{font-size:clamp(30px,3.4vw,58px)}
+.zoomup .clue .v{font-size:clamp(20px,2vw,38px)}
+.zoomup .clue .k{font-size:clamp(17px,1.6vw,28px)}
+.zoomup .qline{font-size:clamp(19px,1.9vw,34px)}
+.zoomup #zup.on{background:rgba(111,220,160,.22);border-color:#6FDCA0;color:#DFF6E8}
+
+/* ===== 關卡二：六個符號本來留了一大塊空白沒用到，整組放大給後排看 ===== */
+.mis.railed .card.c6 .sg.big.six .sy .ic{font-size:min(11.2vw,27vh,226px)}
+.mis.railed .card.c6 .sg.big.six .sy .nm{font-size:clamp(16px,1.9vw,30px);font-weight:800;color:#BFE0CE}
+.mis.railed .card.c6 .sg.big.six .sy .no{font-size:clamp(40px,5vw,86px);margin-top:2px}
+.mis.railed .card.c6 .sg.big.six{gap:8px}
+.mis.railed .card.c6 .sg.big.six .sy{padding:8px 3px 7px}
+/* 兩個一起看：上下兩塊都壓縮邊距，空間讓給圖 */
+.mis.railed .qwrap:has(.w1b) .card.c6 .sg.big.six .sy .ic{font-size:min(9vw,17vh,150px)}
+.mis.railed .qwrap:has(.w1b) .card.c6{padding:8px}
+
+/* 放大模式再往上加一級 */
+.zoomup .mis.railed .card.c6 .sg.big.six .sy .ic{font-size:min(12.4vw,33vh,260px)}
+.zoomup .mis.railed .card.c6 .sg.big.six .sy .nm{font-size:clamp(19px,2.3vw,38px)}
+.zoomup .mis.railed .card.c6 .sg.big.six .sy .no{font-size:clamp(48px,6vw,104px)}
+.zoomup .mis.railed .qwrap:has(.w1b) .card.c6 .sg.big.six .sy .ic{font-size:min(10vw,21vh,186px)}
 </style>
 </head>
 <body>
@@ -1336,6 +1376,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  <span class="chip pts" id="pts"></span>
  <button id="wall">成果牆</button>
  <span class="chip sy off" id="syc">未連線</span>
+ <button id="zup">放大</button>
  <button id="fs">全螢幕</button>
 </div></div>
 <div class="nav" id="nav" hidden>
@@ -1350,7 +1391,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 11/30 16:21</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/02 08:44</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -3018,11 +3059,11 @@ function pages(){return si===0?PRE:si===1?L1:si===2?L2:si<=6?lvl(si):[{n:S[si].t
 /* 登島的分數照常顯示；一踏進 01 指標村，班級積分歸零、改從 100 起跑 */
 function startLine(){
  const o=CL[cur];
- if(!o||view!=="st"||si<1||!o.h||o.p>0||(o.st||0)>2)return;  // 已經拿過關卡驗收章的班不動
- let f={}; try{f=JSON.parse(localStorage.getItem("mrt100")||"{}")}catch(e){}
- if(f[cur])return;
+ /* 只在「登島完成、還沒進過關卡」時觸發。b 剛好等於登島獎勵 50 ＝ 還沒起跑過；
+    起跑後 b 變成 100−各組平均，不再是 50，所以不會重複歸零。
+    這個判斷存在雲端，換一台電腦、重開網頁都準。 */
+ if(!o||view!=="st"||si<1||!o.h||o.p>0||(o.st||0)>2||o.b!==50)return;
  setScore(o,BASE0);                       // 各組分數不動，只把班級積分設成 100
- f[cur]=1; try{localStorage.setItem("mrt100",JSON.stringify(f))}catch(e){}
  save();
 }
 function render(){
@@ -3080,6 +3121,9 @@ function render(){
     <button class="pri" id="qvb">打開題目</button></div></div>`
    :""}${chkBar()}</div></div>`;
   {const t=$("#chkt"); if(t)t.onclick=()=>{chk=!chk;render()}}
+  {const z=$("#zup"); if(z){z.textContent=ZUP?"縮小":"放大"; z.classList.toggle("on",!!ZUP);
+    z.onclick=()=>{ZUP=ZUP?0:1; document.body.classList.toggle("zoomup",!!ZUP);
+      try{localStorage.setItem("mrtzup",ZUP?"1":"")}catch(e){} render()};}}
   document.querySelectorAll("[data-g3]").forEach(b=>b.onclick=()=>{
    const k=+b.dataset.g3; CL[cur].g[k]=(+CL[cur].g[k]||0)+3; save(); render()});
   document.querySelectorAll("[data-w3]").forEach(b=>b.onclick=()=>{
@@ -3196,6 +3240,8 @@ function key(k){
  else if(code.length<LEN)code+=k;
  const l=$("#lk");if(l)l.textContent=mask(LEN)}
 let showAns=false, shown=false, qn=0, stampOn=false, w3v=0, w1v=0, chk=false;
+let ZUP=0; try{ZUP=localStorage.getItem("mrtzup")?1:0}catch(e){}
+if(ZUP)document.body.classList.add("zoomup");
 /* 核對列：每一關時間到，五組同時舉本子，老師掃一眼直接給分 */
 function chkBar(){
  if(view!=="st")return "";
