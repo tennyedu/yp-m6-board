@@ -1358,6 +1358,24 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .zoomup .mis.railed .card.c6 .sg.big.six .sy .nm{font-size:clamp(19px,2.3vw,38px)}
 .zoomup .mis.railed .card.c6 .sg.big.six .sy .no{font-size:clamp(48px,6vw,104px)}
 .zoomup .mis.railed .qwrap:has(.w1b) .card.c6 .sg.big.six .sy .ic{font-size:min(10vw,21vh,186px)}
+
+/* FINAL 小提示（老師手動開關） */
+.hintb{margin-top:12px;padding:11px 22px;border-radius:12px;cursor:pointer;
+ border:1px solid rgba(242,193,78,.45);background:rgba(242,193,78,.12);
+ color:#F2C14E;font:800 19px/1 inherit}
+.hintb:hover{background:rgba(242,193,78,.2)}
+.hintbox{margin-top:11px;padding:12px 14px;border-radius:13px;
+ border:1px solid rgba(242,193,78,.34);background:rgba(242,193,78,.07)}
+.hb-t{font-size:17px;font-weight:800;color:#F2C14E;margin-bottom:9px}
+.hb-g{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:6px 12px}
+.hb-r{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:9px;
+ background:rgba(255,255,255,.04)}
+.hb-r.p{background:rgba(242,193,78,.13)}
+.hb-n{flex:0 0 54px;text-align:center;font:800 23px/1 ui-monospace,Menlo,monospace;color:#E9D79B}
+.hb-m{font-size:19px;font-weight:700;color:#D8E8E0;white-space:nowrap}
+.hb-f{margin-top:10px;font-size:17px;color:#C2D6CC;line-height:1.5}
+.zoomup .hb-n{font-size:28px}.zoomup .hb-m{font-size:26px}.zoomup .hb-f{font-size:20px}
+.zoomup .hb-t{font-size:20px}.zoomup .hintb{font-size:22px}
 </style>
 </head>
 <body>
@@ -1391,7 +1409,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/02 08:44</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/03 09:02</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2223,6 +2241,14 @@ function jaSVG(hi, mark) {
   ${rows}${path}</svg>`;
 }
 
+/* FINAL 的小提示：只給樓層表，不給動線箭頭——順序還是要自己想 */
+function hintFloors() {
+  return `<div class="hintbox"><div class="hb-t">景安站樓層（由上往下）</div>
+  <div class="hb-g">${JA.map(f => `<div class="hb-r${/^(5F|B4|B6)$/.test(f[0]) ? " p" : ""}">
+    <span class="hb-n">${f[0]}</span><span class="hb-m">${esc(f[1])}</span></div>`).join("")}</div>
+  <div class="hb-f">乘客從 <b>南勢角</b> 來，要轉 <b>環狀線</b>。想想看他會經過哪幾層、往上還是往下。</div></div>`;
+}
+
 function fstamp(k) {
   const t = D.ftags[k];
   return stOn() ? `<div class="stamp astamp" style="margin-top:14px"><div class="n">驗收章 ・ ${esc(t.name)}</div>
@@ -2336,18 +2362,18 @@ function x3() {
 /* ---- FINAL 密碼門 ---- */
 function x4() {
   const sw = D.ftags.slice().sort((a, b) => a.level - b.level);
-  return `<div class="two"><div class="card"><div class="eyebrow">轉乘灣 ・ FINAL</div>
-  <h2 class="t">點亮轉乘灣</h2>
-  <p class="lead">四枚驗收章都拿到了，但系統把順序打亂。<br>
-   請依<b>那位乘客從南勢角來、要轉環狀線</b>實際經過的樓層順序重新排列。</p>
+  return `<div class="two"><div class="card f5l">
+  <div class="qline">四枚驗收章的順序被打亂了。請依<b>那位乘客從南勢角來、要轉環狀線</b>實際經過的樓層順序重排。</div>
   ${stampRow(sw, 2)}
-  ${orderList(JPATH.map(f => esc(f[1])), 2)}</div>
+  ${orderList(JPATH.map(f => esc(f[1])), 2)}
+  <button id="hintb" class="hintb">${hint ? "✕ 收起小提示" : "💡 小提示"}</button></div>
  <div class="card"><div class="eyebrow">輸入密碼</div>
   <div class="lk" id="lk">${mask(4)}</div>
   <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "清除", 0, "輸入"].map(k =>
     `<button data-k="${k}" ${k === "輸入" ? 'class="pri"' : ""}>${k}</button>`).join("")}</div>
   <div id="bm" class="warn" style="margin-top:12px;display:none"></div>
-  ${rev ? `<div class="rev"><div class="lab">答案</div><div class="v">${D.boss2}</div></div>` : ""}</div></div>`;
+  ${rev ? `<div class="rev"><div class="lab">答案</div><div class="v">${D.boss2}</div></div>` : ""}
+  ${hint ? hintFloors() : ""}</div></div>`;
 }
 /* ============ 03~06 共用零件 ============ */
 function tagsOf(i) { return i === 1 ? D.tags : i === 2 ? D.ftags : D.sets[i].tags; }
@@ -3121,6 +3147,7 @@ function render(){
     <button class="pri" id="qvb">打開題目</button></div></div>`
    :""}${chkBar()}</div></div>`;
   {const t=$("#chkt"); if(t)t.onclick=()=>{chk=!chk;render()}}
+  {const hb=$("#hintb"); if(hb)hb.onclick=()=>{hint=hint?0:1;render()}}
   {const z=$("#zup"); if(z){z.textContent=ZUP?"縮小":"放大"; z.classList.toggle("on",!!ZUP);
     z.onclick=()=>{ZUP=ZUP?0:1; document.body.classList.toggle("zoomup",!!ZUP);
       try{localStorage.setItem("mrtzup",ZUP?"1":"")}catch(e){} render()};}}
@@ -3225,7 +3252,7 @@ function fitQ(){
 let _fqt=0;
 addEventListener("resize",()=>{clearTimeout(_fqt);_fqt=setTimeout(()=>{if(view==="st")fitQ()},140)});
 function setT(){const P=pages();const m=(li<P.length)?(P[li].m||0):0;stop();T.set=Math.round(m*60);T.left=T.set;if(m)start()}
-function page(n){const P=pages();li=Math.max(0,Math.min(P.length,n));rev=false;stampOn=false;code="";shown=false;qn=0;w3v=0;w1v=0;setT();render();window.scrollTo(0,0)}
+function page(n){const P=pages();li=Math.max(0,Math.min(P.length,n));rev=false;stampOn=false;code="";shown=false;qn=0;w3v=0;w1v=0;hint=0;setT();render();window.scrollTo(0,0)}
 function key(k){
  const H=si===0, TGT=H?D.hcode:si===1?D.boss:si===2?D.boss2:D.sets[si].boss, LEN=H?2:4;
  if(k==="清除")code="";
@@ -3240,6 +3267,7 @@ function key(k){
  else if(code.length<LEN)code+=k;
  const l=$("#lk");if(l)l.textContent=mask(LEN)}
 let showAns=false, shown=false, qn=0, stampOn=false, w3v=0, w1v=0, chk=false;
+let hint=0;
 let ZUP=0; try{ZUP=localStorage.getItem("mrtzup")?1:0}catch(e){}
 if(ZUP)document.body.classList.add("zoomup");
 /* 核對列：每一關時間到，五組同時舉本子，老師掃一眼直接給分 */
