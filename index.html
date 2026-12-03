@@ -1376,6 +1376,69 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .hb-f{margin-top:10px;font-size:17px;color:#C2D6CC;line-height:1.5}
 .zoomup .hb-n{font-size:28px}.zoomup .hb-m{font-size:26px}.zoomup .hb-f{font-size:20px}
 .zoomup .hb-t{font-size:20px}.zoomup .hintb{font-size:22px}
+
+/* 轉乘灣：圖／題分頁時，單張要撐滿整個版面 */
+.mis.railed .qwrap > .sp1x{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.mis.railed .qwrap > .sp1x > .card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:12px}
+.mis.railed .sp1x > .card.xmap > .board{flex:1 1 auto;min-height:0}
+/* 單看題目時整組字放大 */
+.mis.railed .sp1x > .card.xq{flex:0 0 auto;min-height:auto;justify-content:flex-start;padding:16px 22px}
+.mis.railed .sp1x > .card.xq .clue .v{font-size:clamp(19px,2vw,34px);line-height:1.45}
+.mis.railed .sp1x > .card.xq .clue .k{font-size:clamp(18px,1.8vw,30px)}
+.mis.railed .sp1x > .card.xq .ask{font-size:clamp(19px,2vw,33px);line-height:1.45}
+.mis.railed .sp1x > .card.xq .qline{font-size:clamp(19px,2vw,33px)}
+.zoomup .mis.railed .sp1x > .card.xq .clue .v{font-size:clamp(22px,2.4vw,40px)}
+.zoomup .mis.railed .sp1x > .card.xq .ask{font-size:clamp(22px,2.3vw,38px)}
+
+/* ===== 轉乘灣 A/B/C 題卡 ===== */
+.qc{display:flex;gap:12px;margin-top:11px;padding:11px 13px;border-radius:13px;
+ border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.qc-n{flex:0 0 auto;font:900 clamp(15px,1.5vw,22px)/1.2 inherit;color:var(--gold);padding-top:2px}
+.qc-b{flex:1 1 auto;min-width:0}
+.qc-q{font-size:clamp(16px,1.75vw,27px);font-weight:800;color:#E6F3EE;line-height:1.4}
+.qc-q .ppl{display:block;margin-top:5px;font-size:.78em;font-weight:600;color:#9FBCB1}
+.qc-o{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.qc-r{display:flex;align-items:baseline;gap:10px;padding:6px 10px;border-radius:9px;
+ background:rgba(255,255,255,.045)}
+.qc-k{flex:0 0 26px;text-align:center;font:900 clamp(15px,1.5vw,23px)/1 inherit;color:var(--gold)}
+.qc-v{font-size:clamp(15px,1.6vw,24px);color:#D2E4DC;line-height:1.4}
+.qc-v i{font-style:normal;color:#7FB9A4;font-size:.9em;padding:0 3px}
+.qc-f{margin-top:6px;font-size:clamp(13px,1.3vw,18px);color:#9FBCB1}
+.codeline{font-size:clamp(20px,2.3vw,38px);font-weight:900;color:#E9F4EF;letter-spacing:.06em}
+.codeline b{color:var(--gold);font-size:1.35em;letter-spacing:.14em}
+.whylist{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.wl{font-size:clamp(14px,1.5vw,22px);color:#CFE2DA;line-height:1.5}
+/* 設備表 */
+.gearcard{justify-content:center}
+.gear{padding:6px 2px}
+.gear-t{font-size:clamp(20px,2.1vw,34px);font-weight:900;color:#CFE6DD;margin-bottom:10px}
+.gear-s{margin-left:10px;padding:3px 9px;border-radius:7px;font-size:.62em;font-weight:700;
+ color:#E9D79B;background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.32)}
+.gear-h,.gear-r{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:7px;align-items:center}
+.gear-h{margin-bottom:6px}
+.gear-h span{font-size:clamp(16px,1.7vw,27px);font-weight:800;color:#8FB0A6;text-align:center}
+.gear-r{margin-bottom:10px}
+.gear-nm{font-size:clamp(19px,2vw,32px);font-weight:900}
+.gear-c{text-align:center;padding:16px 4px;border-radius:11px;font:900 clamp(18px,2vw,32px)/1 inherit;
+ color:#DCEDE6;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1)}
+.gear-c.no{color:#527066;background:transparent;border-style:dashed;font-weight:700}
+.gear-c.bad{color:#E8685A;border-color:rgba(232,104,90,.6);background:rgba(232,104,90,.1);
+ text-decoration:line-through}
+.gear-f{margin-top:14px;font-size:clamp(17px,1.8vw,28px);color:#C2D6CC;line-height:1.5}
+.zoomup .qc-q{font-size:clamp(19px,2.1vw,32px)}
+.zoomup .qc-v{font-size:clamp(18px,1.9vw,29px)}
+.zoomup .gear-c{font-size:clamp(21px,2.3vw,38px)}
+/* 一題一頁：題卡放到最大 */
+.mis.railed .sp1x > .card.xq.one{justify-content:center}
+.mis.railed .sp1x > .card.xq.one .qc{margin-top:18px;padding:18px 22px;gap:18px}
+.mis.railed .sp1x > .card.xq.one .qc-q{font-size:clamp(22px,2.5vw,42px)}
+.mis.railed .sp1x > .card.xq.one .qc-v{font-size:clamp(20px,2.2vw,36px)}
+.mis.railed .sp1x > .card.xq.one .qc-k{font-size:clamp(21px,2.3vw,38px);flex-basis:40px}
+.mis.railed .sp1x > .card.xq.one .qc-n{font-size:clamp(21px,2.2vw,36px)}
+.mis.railed .sp1x > .card.xq.one .qc-r{padding:11px 16px}
+.mis.railed .sp1x > .card.xq.one .qc-f{font-size:clamp(16px,1.6vw,26px);margin-top:12px}
+.vt.gold{border-color:rgba(242,193,78,.5);color:#F2C14E}
+.vt.gold.on{background:rgba(242,193,78,.2);border-color:#F2C14E}
 </style>
 </head>
 <body>
@@ -1409,7 +1472,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/03 09:02</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/03 15:24</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2207,7 +2270,7 @@ function soon(i){const s=S[i];return `<div class="two"><div class="card">
 
 /* 景安站剖面圖（依官方車站資訊圖重畫，課堂投影用） */
 function jaSVG(hi, mark) {
-  const W = 760, TOP = 40, H = 56, GAP = 15;
+  const W = 760, TOP = 38, H = 44, GAP = 11;
   const y = i => TOP + i * (H + GAP);
   const COL = { "5F": "#F2C14E", "B4": "#F0A450", "B6": "#F0A450" };
   const rows = JA.map((f, i) => {
@@ -2219,13 +2282,13 @@ function jaSVG(hi, mark) {
    <rect x="96" y="${y(i)}" width="620" height="${H}" rx="9"
      fill="${on ? c + "26" : "#0C2119"}" stroke="${on ? c : "#24463C"}" stroke-width="${on ? 2.6 : 1.6}"/>
    ${isP ? `<rect x="96" y="${y(i) + H - 5}" width="620" height="5" rx="2.5" fill="${bg}"/>` : ""}
-   <rect x="22" y="${y(i) + 11}" width="62" height="34" rx="8"
+   <rect x="22" y="${y(i) + 6}" width="62" height="32" rx="8"
      fill="${on ? c + "22" : "#0C2119"}" stroke="${on ? c : "#2A4F43"}" stroke-width="1.8"/>
-   <text x="53" y="${y(i) + 35}" text-anchor="middle" font-size="20" font-weight="800"
+   <text x="53" y="${y(i) + 29}" text-anchor="middle" font-size="20" font-weight="800"
      fill="${on ? c : "#7FA093"}" font-family="ui-monospace,Menlo,monospace">${no}</text>
-   <text x="116" y="${y(i) + 26}" font-size="18.5" font-weight="800"
+   <text x="116" y="${y(i) + 29}" font-size="19" font-weight="800"
      fill="${on ? "#EAF6F0" : "#9FBCB1"}">${esc(nm)}</text>
-   <text x="116" y="${y(i) + 44}" font-size="14" fill="${on ? "#AECBC0" : "#688A7E"}">${esc(sub)}</text>
+   <text x="372" y="${y(i) + 29}" font-size="15" fill="${on ? "#AECBC0" : "#688A7E"}">${esc(sub)}</text>
   </g>`;
   }).join("");
   // 轉乘動線箭頭
@@ -2236,8 +2299,8 @@ function jaSVG(hi, mark) {
     transform="rotate(90 748 ${y(2) + 30})">轉乘動線</text>` : "";
   return `<svg viewBox="0 0 ${W} ${TOP + JA.length * (H + GAP) + 16}" role="img"
    aria-label="景安站剖面圖">
-  <text x="22" y="24" font-size="17" font-weight="800" fill="#CFE6DD">景安站　車站剖面圖</text>
-  <text x="212" y="24" font-size="13.5" fill="#6D8E82">Y11 環狀線　・　O02 中和新蘆線</text>
+  <text x="22" y="23" font-size="17" font-weight="800" fill="#CFE6DD">景安站　車站剖面圖</text>
+  <text x="212" y="23" font-size="13.5" fill="#6D8E82">Y11 環狀線　・　O02 中和新蘆線</text>
   ${rows}${path}</svg>`;
 }
 
@@ -2256,29 +2319,45 @@ function fstamp(k) {
     : `<div class="warn" style="margin-top:14px">核對、給完分之後，老師按「發驗收章」。答案最後一題一題對。</div>`;
 }
 
+/* 圖與題分頁顯示：一次只看一樣，字跟圖都放得大 */
+/* 一題一頁：① 圖／表　Q1　Q2　Q3　✓ 答案 */
+function xpage(map, qs, ans, maplabel) {
+  const v = Math.max(0, Math.min(4, xv));
+  const labels = [maplabel, "Q1", "Q2", "Q3", "✓ 答案"];
+  const tabs = labels.map((t, i) =>
+    `<button class="vt ${i === v ? "on" : ""}${i === 4 ? " gold" : ""}" data-xv="${i}">${t}</button>`).join("");
+  const body = v === 0 ? map : v === 4 ? ans : qs[v - 1];
+  return `<div class="vtab">${tabs}</div><div class="sp1x">${body}</div>`;
+}
+
+function xsplit(L, R, labels) {
+  const tb = `<div class="vtab">${labels.map((t, i) =>
+    `<button class="vt ${i === xv ? "on" : ""}" data-xv="${i}">${t}</button>`).join("")}</div>`;
+  return xv === 2 ? `${tb}<div class="two">${L}${R}</div>`
+                  : `${tb}<div class="sp1x">${xv ? R : L}</div>`;
+}
+
 /* ---- 關卡一 讀懂剖面圖 ---- */
 function x0() {
-  return `<div class="two"><div class="card" style="padding:12px">
-  <div class="board">${jaSVG(null, false)}</div></div>
- <div class="card"><div class="eyebrow">轉乘灣 / 01 ・ 讀圖</div><h2 class="t">景安站長什麼樣子</h2>
-  ${prop("打開信封","景安站剖面圖　A5","跟螢幕上同一張。放在桌上一起指。")}
-  <p class="lead">這是你們每天經過的景安站。兩條線在同一座站裡，但不在同一層。</p>
-  <div class="clues" style="margin-top:14px">
+  const L = `<div class="card xmap"><div class="board">${jaSVG(null, false)}</div></div>`;
+  const R = `<div class="card xq">
+  <div class="qline">這是你們每天經過的景安站。兩條線在同一座站裡，但<b>不在同一層</b>。</div>
+  <div class="clues" style="margin-top:12px">
    <div class="clue"><span class="k">A</span><span class="v">環狀線的月台在<b>幾樓</b>？</span></div>
    <div class="clue"><span class="k">B</span><span class="v">中和新蘆線的月台在<b>哪兩層</b>？各往哪個方向？</span></div></div>
-  <div class="ask" style="margin-top:13px">下面三句話，<b style="color:var(--gold)">有一句是假的</b>。找出來，
-   並寫出<b>圖上哪裡證明它是假的</b>。</div>
-  <div class="clues" style="margin-top:11px">
+  <div class="ask" style="margin-top:12px">下面三句話，<b style="color:var(--gold)">有一句是假的</b>。找出來，並寫出<b>圖上哪裡證明它是假的</b>。</div>
+  <div class="clues" style="margin-top:10px">
    <div class="clue"><span class="k">甲</span><span class="v">環狀線的月台在 5F，中和新蘆線的月台在 B4 和 B6。</span></div>
    <div class="clue"><span class="k">乙</span><span class="v">景安站有兩個出入口，一個在 1F 景平路，一個在 6F 天橋。</span></div>
    <div class="clue"><span class="k">丙</span><span class="v">從 B6 要到環狀線月台，中間會經過 1F 大廳層。</span></div></div>
-  ${rev ? `<div class="rev" style="margin-top:13px"><div class="lab">答案</div>
-   <div class="v" style="font-size:clamp(14.5px,1.7vw,20px);line-height:1.6">
+  ${rev ? `<div class="rev" style="margin-top:12px"><div class="lab">答案</div>
+   <div class="v" style="font-size:clamp(16px,1.9vw,26px);line-height:1.6">
    A　<b style="color:#F2C14E">5F</b> 環狀線月台層<br>
    B　<b style="color:#F0A450">B4</b>（1月台，往蘆洲・迴龍）、<b style="color:#F0A450">B6</b>（2月台，往南勢角）<br>
    假的是 <b style="color:#E8685A">乙</b>。6F 天橋是<b>連接環狀線兩座月台</b>用的，走上去到不了街上。<br>
    <b style="color:var(--mint)">全站只有 1F 景平路這一個出入口 —— 這是台北捷運唯一只有一個出口的轉乘站。</b></div></div>` : ""}
-  ${fstamp(0)}</div></div>`;
+  ${fstamp(0)}</div>`;
+  return xsplit(L, R, ["① 車站剖面圖", "② 題目", "兩個一起看"]);
 }
 
 /* ---- 關卡二 垂直的轉乘 ---- */
@@ -2300,63 +2379,99 @@ function x1() {
 }
 
 /* ---- 關卡三 最快 vs 走得到 ---- */
+/* 一題一張卡：A/B/C 三選一，三題答案串成三位數密碼（A=1 B=2 C=3） */
+function qcard(no, ask, opts, note) {
+  return `<div class="qc">
+  <div class="qc-n">${no}</div>
+  <div class="qc-b"><div class="qc-q">${ask}</div>
+   <div class="qc-o">${opts.map((t, i) => `<div class="qc-r"><span class="qc-k">${"ABC"[i]}</span>
+     <span class="qc-v">${t}</span></div>`).join("")}</div>
+   ${note ? `<div class="qc-f">${note}</div>` : ""}</div></div>`;
+}
+function codebox(code, why) {
+  return rev ? `<div class="rev astamp" style="margin-top:12px"><div class="lab">答案</div>
+   <div class="codeline">密碼　<b>${code}</b></div>
+   <div class="whylist">${why.map(w => `<div class="wl">${w}</div>`).join("")}</div></div>`
+    : `<div class="warn" style="margin-top:12px">三題答案串成<b>三位數</b>（<b>A＝1　B＝2　C＝3</b>）寫在紙上，
+    <b>整組一起舉起來</b>。三題全對才算過。</div>`;
+}
+
+/* 本關設定的設備表（樓層用真實資料，逐段設備為課堂情境） */
+function gearTable() {
+  const ROW = [["電梯", "#6FDCA0", [1, 1, 1]],
+  ["電扶梯", "#F2C14E", [1, 1, 0]],
+  ["樓梯", "#9FBCB1", [0, 1, 1]]];
+  return `<div class="gear">
+  <div class="gear-t">景安站　上下樓設備<span class="gear-s">本關設定</span></div>
+  <div class="gear-h"><span></span><span>B4 ↔ 1F</span><span>1F ↔ 3F</span><span>3F ↔ 5F</span></div>
+  ${ROW.map(([nm, c, cells]) => `<div class="gear-r">
+    <span class="gear-nm" style="color:${c}">${nm}</span>
+    ${cells.map(v => v ? `<span class="gear-c" style="color:${c};border-color:${c}55;background:${c}18">有</span>`
+                       : `<span class="gear-c no">沒有</span>`).join("")}
+   </div>`).join("")}
+  <div class="gear-f">推嬰兒車、坐輪椅的人<b>上不了電扶梯</b>，也<b>走不了樓梯</b>。</div></div>`;
+}
+
 function x2() {
-  const R = [["走樓梯和電扶梯", "#5FD6A0", ["B4 月台 搭電扶梯上樓", "1F 大廳 穿過閘門區", "3F 連通道 走樓梯",
-    "5F 環狀線月台"], "快", "全程有 2 段樓梯"],
-  ["全程搭無障礙電梯", "#5FA8E8", ["B4 → 1F 電梯", "1F → 3F 電梯", "3F → 5F 電梯",
-    "每一部都要等、都要找"], "慢", "一部維修，整條路就斷了"]];
-  return `<div class="two"><div class="card">
-  <div class="eyebrow">轉乘灣 / 03 ・ 兩難</div><h2 class="t">最快的路，他走不了</h2>
-  <div class="warn" style="margin-top:12px">同一位乘客 —— 這次他<b style="color:var(--gold)">推著嬰兒車</b>，懷裡還有一個三歲的。</div>
-  <div class="sp2" style="margin-top:14px">
-  ${R.map(([t, c, steps, tag, note]) => `<div class="card" style="border-left:4px solid ${c};padding:13px 15px">
-    <div style="color:${c};font-weight:900;font-size:clamp(14px,1.6vw,18px);margin-bottom:7px">
-     ${esc(t)}　<span style="opacity:.75">（${esc(tag)}）</span></div>
-    ${steps.map(s => `<div style="font-size:clamp(12.5px,1.45vw,16px);color:#BCD2CA;line-height:1.75">・${esc(s)}</div>`).join("")}
-    <div style="margin-top:7px;font-size:clamp(12px,1.4vw,15px);color:#E8685A">${esc(note)}</div></div>`).join("")}
-  </div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  <div class="clues" data-seq="1" style="margin-top:13px">
-   <div class="clue"><span class="k">1</span><span class="v">他<b>可以</b>選上面那條嗎？為什麼？</span></div>
-   <div class="clue"><span class="k">2</span><span class="v">如果 3F→5F 那部電梯今天在維修，他要怎麼辦？</span></div>
-   <div class="clue"><span class="k">3</span><span class="v">除了推嬰兒車的人，還有誰<b>也只能走電梯</b>？寫三種。</span></div></div>
-  <div class="ask" style="margin-top:14px">這一關沒有標準答案，但每一組都要寫出理由。</div>
-  ${rev ? `<div class="rev" style="margin-top:13px"><div class="lab">老師收尾</div>
-   <div class="v" style="font-size:clamp(14.5px,1.7vw,20px);line-height:1.7">
-   他沒得選。對我們是「比較慢的那條」，對他是<b style="color:var(--mint)">唯一的那條</b>。<br>
-   電梯壞一部，對我們是多走幾步；對他是<b style="color:#E8685A">今天到不了板橋</b>。</div></div>` : ""}
-  ${fstamp(2)}</div></div>`;
+  const map = `<div class="card xmap gearcard">${gearTable()}</div>`;
+  const lead = `<div class="qline">他<b>推著嬰兒車</b>，懷裡還有一個三歲的，要從 <b>B4</b> 到 <b>5F</b>。
+   答案寫 A／B／C，三題串成三位數。</div>`;
+  const qs = [
+    `<div class="card xq one">${lead}${qcard("Q1", "坐輪椅的乘客要從 B4 到 5F，下面三條路哪一條<b>走得通</b>？",
+      ["B4 <i>電扶梯</i> 1F <i>電梯</i> 3F <i>電梯</i> 5F",
+       "B4 <i>電梯</i> 1F <i>電梯</i> 3F <i>電梯</i> 5F",
+       "B4 <i>電梯</i> 1F <i>電梯</i> 3F <i>樓梯</i> 5F"], "對照「① 設備表」，一段一段檢查。")}</div>`,
+    `<div class="card xq one">${lead}${qcard("Q2", "今天 <b>3F↔5F 的電梯維修</b>。對他來說會發生什麼？",
+      ["改走樓梯，多花一點時間", "改搭電扶梯上去", "今天到不了 5F 月台"], "電梯停了，那一段還剩下什麼？回「① 設備表」看那一欄。")}</div>`,
+    `<div class="card xq one">${lead}${qcard("Q3", "同樣是電梯維修。下面四個人，<b>哪兩個到不了</b> 5F？<br><span class=\"ppl\">甲 提大行李箱　乙 推嬰兒車　丙 拄拐杖、可以慢慢走樓梯　丁 坐輪椅</span>",
+      ["乙 和 丁", "甲 和 乙", "丙 和 丁"], "一個一個問：他走得了樓梯嗎？")}</div>`];
+  const ans = `<div class="card xq">${codebox("231", [
+    "<b>Q1 ＝ B</b>　A 第一段就上不去，C 最後一段上不去。全程都要電梯才行。",
+    "<b>Q2 ＝ C</b>　查表：<b>電扶梯根本沒有 3F↔5F 這一段</b>，樓梯他也走不了。路斷了。",
+    "<b>Q3 ＝ A</b>　甲提行李、丙拄拐杖都還走得了樓梯；乙推嬰兒車、丁坐輪椅<b>完全不行</b>。",
+    "<span style=\"color:var(--mint)\">對我們是「比較慢的那條」，對他是<b>唯一的那條</b>。電梯壞一部，我們多走幾步，他今天到不了板橋。</span>"])}
+   ${fstamp(2)}</div>`;
+  return xpage(map, qs, ans, "① 設備表");
 }
 
 /* ---- 關卡四 只有一個出口 ---- */
+function exitSVG() {
+  return `<svg viewBox="0 0 700 300" role="img" aria-label="景安站出口示意">
+    <rect width="700" height="300" fill="#07161A" rx="10"/>
+    <rect x="40" y="170" width="620" height="20" fill="#2A4A42"/>
+    <text x="350" y="212" text-anchor="middle" font-size="19" fill="#8FB0A6">景平路</text>
+    <rect x="240" y="104" width="220" height="62" rx="9" fill="#123328" stroke="#6FDCA0" stroke-width="2.8"/>
+    <text x="350" y="145" text-anchor="middle" font-size="25" font-weight="800" fill="#6FDCA0">唯一出口</text>
+    <path d="M70 170 v-58 h150" stroke="#4E7A6C" stroke-width="3.4" fill="none" stroke-dasharray="8 7"/>
+    <text x="78" y="96" font-size="18" fill="#9FBCB1">從中興街那邊來</text>
+    <path d="M630 170 v-58 h-150" stroke="#4E7A6C" stroke-width="3.4" fill="none" stroke-dasharray="8 7"/>
+    <text x="622" y="96" font-size="18" text-anchor="end" fill="#9FBCB1">從安樂路那邊來</text>
+    <text x="350" y="46" text-anchor="middle" font-size="18" fill="#F2C14E">全站只有這一個出入口，開在景平路這一側</text>
+    <text x="350" y="262" text-anchor="middle" font-size="17" fill="#688A7E">住在路另一邊的人，進站之前要先繞過來</text>
+    <text x="350" y="288" text-anchor="middle" font-size="15" fill="#4E7A6C">景安站是台北捷運唯一只有一個出口的轉乘站</text>
+   </svg>`;
+}
 function x3() {
-  return `<div class="two"><div class="card">
-  <div class="eyebrow">轉乘灣 / 04 ・ 設計問題</div><h2 class="t">全站只有一個出口</h2>
-  <div class="board" style="padding:14px 10px;margin-top:12px">
-   <svg viewBox="0 0 700 260" role="img" aria-label="景安站出口示意">
-    <rect width="700" height="260" fill="#07161A" rx="10"/>
-    <rect x="40" y="150" width="620" height="18" fill="#2A4A42"/>
-    <text x="350" y="188" text-anchor="middle" font-size="16" fill="#8FB0A6">景平路</text>
-    <rect x="250" y="96" width="200" height="54" rx="8" fill="#123328" stroke="#6FDCA0" stroke-width="2.4"/>
-    <text x="350" y="130" text-anchor="middle" font-size="21" font-weight="800" fill="#6FDCA0">唯一出口</text>
-    <path d="M70 150 v-52 h150" stroke="#4E7A6C" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
-    <text x="78" y="84" font-size="15" fill="#9FBCB1">從中興街那邊來</text>
-    <path d="M630 150 v-52 h-150" stroke="#4E7A6C" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
-    <text x="622" y="84" font-size="15" text-anchor="end" fill="#9FBCB1">從安樂路那邊來</text>
-    <text x="350" y="42" text-anchor="middle" font-size="15" fill="#F2C14E">全站只有這一個出入口，開在景平路這一側</text>
-    <text x="350" y="228" text-anchor="middle" font-size="14.5" fill="#688A7E">住在路另一邊的人，進站之前要先繞過來</text>
-   </svg></div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  <p class="lead" style="margin-top:6px">景安站每天進出好幾萬人，但從街上進到站裡，只有 1F 景平路那一個口。</p>
-  <div class="clues" data-seq="1" style="margin-top:13px">
-   <div class="clue"><span class="k">1</span><span class="v">只有一個出口，對<b>哪三種人</b>最不方便？</span></div>
-   <div class="clue"><span class="k">2</span><span class="v">放學時間大家一起出站，會發生什麼事？</span></div>
-   <div class="clue"><span class="k">3</span><span class="v">如果你是設計師，<b>第二個出口</b>你會放在哪一邊？說出理由。</span></div></div>
-  ${rev ? `<div class="rev" style="margin-top:13px"><div class="lab">可以接受的答案</div>
-   <div class="v" style="font-size:clamp(14.5px,1.7vw,20px);line-height:1.7">
-   住在路另一側的人、行動不便的人、推車或提重物的人、趕時間的人、不熟路的人。<br>
-   <b style="color:var(--mint)">只要說得出「為什麼是這種人」，就算對。</b></div></div>` : ""}
-  ${fstamp(3)}</div></div>`;
+  const map = `<div class="card xmap"><div class="board">${exitSVG()}</div></div>`;
+  const lead = `<div class="qline">景安站每天進出好幾萬人，從街上進到站裡<b>只有 1F 景平路那一個口</b>。
+   答案寫 A／B／C，三題串成三位數。</div>`;
+  const qs = [
+    `<div class="card xq one">${lead}${qcard("Q1", "坐輪椅的人住在景平路<b>另一側</b>，要搭捷運。下面哪一句是<b>對的</b>？",
+      ["可以從 6F 天橋過馬路再進站", "可以從 B3 通道走到對面再上來", "必須先在地面過馬路，才能進站"],
+      "想一想關卡一：6F 天橋到底通到哪裡？")}</div>`,
+    `<div class="card xq one">${lead}${qcard("Q2", "放學時幾百人同時出站。下面哪一件事<b>不會</b>發生？",
+      ["有人改走另一個出口分流", "閘門前排隊，隊伍塞回樓梯和月台", "站外要進站的人卡在門口"],
+      "這一站到底有幾個出口？")}</div>`,
+    `<div class="card xq one">${lead}${qcard("Q3", "如果第二個出口開在景平路<b>對面</b>，誰受益<b>最大</b>？",
+      ["趕時間的上班族", "住對面、坐輪椅的人", "提大包小包的人"],
+      "分清楚：是「比較方便」還是「本來根本做不到」？")}</div>`];
+  const ans = `<div class="card xq">${codebox("312", [
+    "<b>Q1 ＝ C</b>　6F 天橋只連<b>環狀線的兩座月台</b>，走上去到不了街上；B3 是站內通道。關卡一講過了。",
+    "<b>Q2 ＝ A</b>　因為<b>根本沒有另一個出口</b>可以分流。B、C 都真的會發生。",
+    "<b>Q3 ＝ B</b>　對上班族和提東西的人是<b>省時間省力</b>；對坐輪椅的人是<b>從不可能變成可能</b>。",
+    "<span style=\"color:var(--mint)\">不方便 ≠ 做不到。設計的時候要先問：「誰會完全過不來？」</span>"])}
+   ${fstamp(3)}</div>`;
+  return xpage(map, qs, ans, "① 出口示意圖");
 }
 
 /* ---- FINAL 密碼門 ---- */
@@ -3155,6 +3270,8 @@ function render(){
    const k=+b.dataset.g3; CL[cur].g[k]=(+CL[cur].g[k]||0)+3; save(); render()});
   document.querySelectorAll("[data-w3]").forEach(b=>b.onclick=()=>{
    w3v=+b.dataset.w3; render()});
+  document.querySelectorAll("[data-xv]").forEach(b=>b.onclick=()=>{
+   xv=+b.dataset.xv; render()});
   document.querySelectorAll("[data-w1]").forEach(b=>b.onclick=()=>{
    w1v=+b.dataset.w1; render()});
   document.querySelectorAll(".strip [data-li]").forEach(b=>b.onclick=()=>{
@@ -3252,7 +3369,7 @@ function fitQ(){
 let _fqt=0;
 addEventListener("resize",()=>{clearTimeout(_fqt);_fqt=setTimeout(()=>{if(view==="st")fitQ()},140)});
 function setT(){const P=pages();const m=(li<P.length)?(P[li].m||0):0;stop();T.set=Math.round(m*60);T.left=T.set;if(m)start()}
-function page(n){const P=pages();li=Math.max(0,Math.min(P.length,n));rev=false;stampOn=false;code="";shown=false;qn=0;w3v=0;w1v=0;hint=0;setT();render();window.scrollTo(0,0)}
+function page(n){const P=pages();li=Math.max(0,Math.min(P.length,n));rev=false;stampOn=false;code="";shown=false;qn=0;w3v=0;w1v=0;hint=0;xv=0;setT();render();window.scrollTo(0,0)}
 function key(k){
  const H=si===0, TGT=H?D.hcode:si===1?D.boss:si===2?D.boss2:D.sets[si].boss, LEN=H?2:4;
  if(k==="清除")code="";
@@ -3267,7 +3384,7 @@ function key(k){
  else if(code.length<LEN)code+=k;
  const l=$("#lk");if(l)l.textContent=mask(LEN)}
 let showAns=false, shown=false, qn=0, stampOn=false, w3v=0, w1v=0, chk=false;
-let hint=0;
+let hint=0, xv=0;
 let ZUP=0; try{ZUP=localStorage.getItem("mrtzup")?1:0}catch(e){}
 if(ZUP)document.body.classList.add("zoomup");
 /* 核對列：每一關時間到，五組同時舉本子，老師掃一眼直接給分 */
@@ -3633,7 +3750,10 @@ function giveStamp(){
  if(si>=1&&li<=3)CL[cur].st=Math.max(me().st,stBase(si)+li+1);
  save();
 }
-$("#rev").onclick=()=>{rev=!rev; if(rev)giveStamp(); render()};
+$("#rev").onclick=()=>{rev=!rev; if(rev)giveStamp();
+ /* 轉乘灣關三、關四是一題一頁，公布答案時直接跳到答案頁 */
+ if(si===2&&(li===2||li===3)) xv=rev?4:1;
+ render()};
 $("#stb").onclick=()=>{stampOn=!stampOn; if(stampOn)giveStamp(); render()};
 $("#fs").onclick=async()=>{try{
  if(document.fullscreenElement){await document.exitFullscreen();$("#fs").textContent="全螢幕"}
