@@ -1439,6 +1439,25 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .mis.railed .sp1x > .card.xq.one .qc-f{font-size:clamp(16px,1.6vw,26px);margin-top:12px}
 .vt.gold{border-color:rgba(242,193,78,.5);color:#F2C14E}
 .vt.gold.on{background:rgba(242,193,78,.2);border-color:#F2C14E}
+
+/* ===== 關卡三 通行檢查表 ===== */
+.ct-card{justify-content:flex-start}
+.ct{margin-top:10px}
+.ct-rule{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;padding:10px 14px;
+ border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.ct-rl{display:flex;align-items:baseline;gap:8px;font-size:clamp(14px,1.45vw,22px)}
+.ct-rl b{color:var(--gold);font-weight:900}
+.ct-rl span{color:#B9D0C7}
+.ct-g{display:grid;gap:5px}
+.ct-h{text-align:center;padding:7px 4px;border-radius:9px;font:900 clamp(15px,1.6vw,25px)/1.25 inherit;
+ color:#CFE6DD;background:rgba(255,255,255,.06)}
+.ct-h i{display:block;font-style:normal;font-size:.68em;font-weight:700;color:#7FA396;margin-top:3px}
+.ct-h.bad{color:#E8685A;background:rgba(232,104,90,.1);border:1px solid rgba(232,104,90,.4)}
+.ct-p{display:flex;align-items:center;padding:9px 12px;border-radius:9px;
+ font:800 clamp(15px,1.6vw,25px)/1.2 inherit;color:#E0EFE8;background:rgba(255,255,255,.05)}
+.ct-c{border-radius:9px;border:1.5px dashed rgba(255,255,255,.22);min-height:clamp(34px,4.4vh,56px)}
+.zoomup .ct-p,.zoomup .ct-h{font-size:clamp(18px,1.9vw,30px)}
+.zoomup .ct-rl{font-size:clamp(16px,1.7vw,26px)}
 </style>
 </head>
 <body>
@@ -1472,7 +1491,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/03 15:24</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/06 20:15</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2323,7 +2342,7 @@ function fstamp(k) {
 /* 一題一頁：① 圖／表　Q1　Q2　Q3　✓ 答案 */
 function xpage(map, qs, ans, maplabel) {
   const v = Math.max(0, Math.min(4, xv));
-  const labels = [maplabel, "Q1", "Q2", "Q3", "✓ 答案"];
+  const labels = [maplabel, ...(/ct-card/.test(qs[0]) ? ["② 檢查表", "③ 電梯維修", "Q3"] : ["Q1", "Q2", "Q3"]), "✓ 答案"];
   const tabs = labels.map((t, i) =>
     `<button class="vt ${i === v ? "on" : ""}${i === 4 ? " gold" : ""}" data-xv="${i}">${t}</button>`).join("");
   const body = v === 0 ? map : v === 4 ? ans : qs[v - 1];
@@ -2412,24 +2431,65 @@ function gearTable() {
   <div class="gear-f">推嬰兒車、坐輪椅的人<b>上不了電扶梯</b>，也<b>走不了樓梯</b>。</div></div>`;
 }
 
+/* 誰能用哪些設備 —— 規則直接寫在螢幕上，不讓學生各說各話 */
+const RIDERS = [
+  ["坐輪椅的乘客", "lift"],
+  ["推嬰兒車的爸爸", "lift"],
+  ["推貨物推車的站務員", "lift"],
+  ["拄拐杖的老先生", "lift,stair"],
+  ["提大行李的旅客", "all"],
+  ["背書包的學生", "all"]
+];
+/* 三段路各有什麼設備；broken=true 時 3F→5F 的電梯停用 */
+const LEGS = [["B4 → 1F", ["lift", "esc"]], ["1F → 3F", ["lift", "esc", "stair"]], ["3F → 5F", ["lift", "stair"]]];
+function canUse(kind, gear) {
+  if (kind === "all") return gear.length > 0;
+  return kind.split(",").some(k => gear.includes(k));
+}
+function checkTable(broken) {
+  const legs = LEGS.map(([nm, g], i) =>
+    [nm, (broken && i === 2) ? g.filter(x => x !== "lift") : g]);
+  return `<div class="ct">
+  <div class="ct-rule">
+   <div class="ct-rl"><b>輪椅・嬰兒車・推車</b><span>只能搭電梯</span></div>
+   <div class="ct-rl"><b>拄拐杖</b><span>電梯、樓梯都可以，不能搭電扶梯</span></div>
+   <div class="ct-rl"><b>提行李・背書包</b><span>電梯、電扶梯、樓梯都可以</span></div>
+  </div>
+  <div class="ct-g" style="grid-template-columns:1.5fr repeat(3,1fr)">
+   <span class="ct-h"></span>
+   ${legs.map(([nm, g], i) => `<span class="ct-h${broken && i === 2 ? " bad" : ""}">${nm}
+     <i>${g.length ? g.map(k => ({ lift: "電梯", esc: "電扶梯", stair: "樓梯" })[k]).join("・") : "無"}</i></span>`).join("")}
+   ${RIDERS.map(([nm]) => `<span class="ct-p">${nm}</span>
+     ${legs.map(() => `<span class="ct-c"></span>`).join("")}`).join("")}
+  </div></div>`;
+}
+function countOK(broken) {
+  const legs = LEGS.map(([nm, g], i) => (broken && i === 2) ? g.filter(x => x !== "lift") : g);
+  return RIDERS.filter(([, k]) => legs.every(g => canUse(k, g))).length;
+}
+
 function x2() {
   const map = `<div class="card xmap gearcard">${gearTable()}</div>`;
-  const lead = `<div class="qline">他<b>推著嬰兒車</b>，懷裡還有一個三歲的，要從 <b>B4</b> 到 <b>5F</b>。
-   答案寫 A／B／C，三題串成三位數。</div>`;
+  const ask = n => `<div class="qline">每個人認領<b>一位乘客</b>，對照設備表在紙上打 ○ ✗。
+   <b style="color:var(--gold)">有幾位能從 B4 一路走到 5F？</b></div>`;
   const qs = [
-    `<div class="card xq one">${lead}${qcard("Q1", "坐輪椅的乘客要從 B4 到 5F，下面三條路哪一條<b>走得通</b>？",
-      ["B4 <i>電扶梯</i> 1F <i>電梯</i> 3F <i>電梯</i> 5F",
-       "B4 <i>電梯</i> 1F <i>電梯</i> 3F <i>電梯</i> 5F",
-       "B4 <i>電梯</i> 1F <i>電梯</i> 3F <i>樓梯</i> 5F"], "對照「① 設備表」，一段一段檢查。")}</div>`,
-    `<div class="card xq one">${lead}${qcard("Q2", "今天 <b>3F↔5F 的電梯維修</b>。對他來說會發生什麼？",
-      ["改走樓梯，多花一點時間", "改搭電扶梯上去", "今天到不了 5F 月台"], "電梯停了，那一段還剩下什麼？回「① 設備表」看那一欄。")}</div>`,
-    `<div class="card xq one">${lead}${qcard("Q3", "同樣是電梯維修。下面四個人，<b>哪兩個到不了</b> 5F？<br><span class=\"ppl\">甲 提大行李箱　乙 推嬰兒車　丙 拄拐杖、可以慢慢走樓梯　丁 坐輪椅</span>",
-      ["乙 和 丁", "甲 和 乙", "丙 和 丁"], "一個一個問：他走得了樓梯嗎？")}</div>`];
-  const ans = `<div class="card xq">${codebox("231", [
-    "<b>Q1 ＝ B</b>　A 第一段就上不去，C 最後一段上不去。全程都要電梯才行。",
-    "<b>Q2 ＝ C</b>　查表：<b>電扶梯根本沒有 3F↔5F 這一段</b>，樓梯他也走不了。路斷了。",
-    "<b>Q3 ＝ A</b>　甲提行李、丙拄拐杖都還走得了樓梯；乙推嬰兒車、丁坐輪椅<b>完全不行</b>。",
-    "<span style=\"color:var(--mint)\">對我們是「比較慢的那條」，對他是<b>唯一的那條</b>。電梯壞一部，我們多走幾步，他今天到不了板橋。</span>"])}
+    `<div class="card xq ct-card">${ask()}${checkTable(false)}</div>`,
+    `<div class="card xq ct-card"><div class="qline"><b style="color:#E8685A">今天 3F→5F 的電梯維修。</b>
+      同一張表<b>再數一次</b> —— 現在剩幾位到得了？</div>${checkTable(true)}</div>`,
+    `<div class="card xq one"><div class="qline">兩次的數字差在哪裡？</div>
+     ${qcard("Q3", "電梯停了一部，<b>消失的那幾位</b>有什麼共同點？",
+       ["他們都比較慢", "他們都<b>只能搭電梯</b>，沒有第二條路", "他們都提了很重的東西"],
+       "回頭看你剛剛畫掉的是哪幾個人。")}</div>`];
+  const ans = `<div class="card xq">
+   <div class="rev astamp"><div class="lab">答案</div>
+    <div class="codeline">電梯正常　<b>${countOK(false)}</b> 位　→　電梯維修　<b>${countOK(true)}</b> 位</div>
+    <div class="whylist">
+     <div class="wl"><b>正常時 6 位全部到得了</b>　三段都有電梯，所以每個人都有路。</div>
+     <div class="wl"><b>維修後只剩 3 位</b>　3F→5F 只剩樓梯 —— 拄拐杖的、提行李的、背書包的走得上去。</div>
+     <div class="wl"><b>到不了的 3 位：坐輪椅、推嬰兒車、推貨物推車。</b>他們<b>只能搭電梯</b>，電梯一停就沒有第二條路。</div>
+     <div class="wl"><b>Q3 ＝ B</b></div>
+     <div class="wl"><span style="color:var(--mint)">壞一部電梯，對我們是多走幾階；對一半的人是<b>今天到不了</b>。</span></div>
+    </div></div>
    ${fstamp(2)}</div>`;
   return xpage(map, qs, ans, "① 設備表");
 }
