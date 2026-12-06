@@ -1458,6 +1458,49 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .ct-c{border-radius:9px;border:1.5px dashed rgba(255,255,255,.22);min-height:clamp(34px,4.4vh,56px)}
 .zoomup .ct-p,.zoomup .ct-h{font-size:clamp(18px,1.9vw,30px)}
 .zoomup .ct-rl{font-size:clamp(16px,1.7vw,26px)}
+
+/* ===== 關卡一 線索頁 ===== */
+.cl-card{justify-content:center}
+.cl-g{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.cl-r{display:flex;align-items:baseline;gap:14px;padding:11px 16px;border-radius:11px;
+ background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.cl-k{flex:0 0 46px;text-align:center;white-space:nowrap;font:900 clamp(20px,2.1vw,34px)/1.1 inherit;color:var(--gold)}
+.cl-v{font-size:clamp(17px,1.9vw,31px);color:#E2F0EA;line-height:1.45}
+.ja-g{margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px 18px}
+.ja-r{display:flex;align-items:center;gap:12px;padding:7px 12px;border-radius:9px;
+ background:rgba(255,255,255,.05)}
+.ja-f{flex:0 0 46px;text-align:center;font:900 clamp(16px,1.7vw,26px)/1 ui-monospace,Menlo,monospace;color:var(--gold)}
+.ja-n{font-size:clamp(16px,1.7vw,26px);font-weight:700;color:#E2F0EA}
+.zoomup .cl-v{font-size:clamp(20px,2.2vw,36px)}
+
+/* ===== 關卡三 設備數獨 ===== */
+.sd{margin-top:12px}
+.sd-g{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr .8fr;gap:7px}
+.sd-h{text-align:center;padding:9px 4px;border-radius:9px;font:900 clamp(15px,1.7vw,27px)/1.2 inherit;
+ color:#CFE6DD;background:rgba(255,255,255,.06)}
+.sd-h.sum{color:var(--gold);background:rgba(242,193,78,.1)}
+.sd-p{display:flex;align-items:center;padding:9px 12px;border-radius:9px;
+ font:900 clamp(16px,1.8vw,28px)/1.2 inherit;color:#E0EFE8;background:rgba(255,255,255,.05)}
+.sd-c{display:flex;align-items:center;justify-content:center;min-height:clamp(42px,5.6vh,72px);
+ border-radius:9px;border:1.5px dashed rgba(255,255,255,.22);
+ font:900 clamp(22px,2.6vw,42px)/1 inherit;color:#DCEDE6}
+.sd-c.y{border-style:solid;border-color:rgba(111,220,160,.55);background:rgba(111,220,160,.12);color:#6FDCA0}
+.sd-c.n{border-style:solid;border-color:rgba(232,104,90,.45);background:rgba(232,104,90,.08);color:#E8685A}
+.sd-c.sum{border-color:rgba(242,193,78,.4);color:var(--gold)}
+.sd-c.sum.y{background:rgba(242,193,78,.14);border-color:rgba(242,193,78,.6)}
+
+/* ===== 關卡四 全站總覽（記憶前給看） ===== */
+.ovcard{justify-content:flex-start;padding:14px 18px}
+.ov-t{font-size:clamp(19px,2vw,32px);font-weight:900;color:#CFE6DD;margin-bottom:12px}
+.ov-s{margin-left:12px;padding:4px 11px;border-radius:8px;font-size:.6em;font-weight:700;
+ color:#E9D79B;background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.32)}
+.ov-w{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+.ov-h{font-size:clamp(15px,1.6vw,24px);font-weight:800;color:#8FB0A6;margin-bottom:7px}
+.ov-r{display:flex;align-items:center;gap:12px;padding:7px 11px;border-radius:9px;
+ background:rgba(255,255,255,.05);margin-bottom:5px}
+.ov-f{flex:0 0 62px;text-align:center;font:900 clamp(16px,1.7vw,27px)/1 ui-monospace,Menlo,monospace;color:var(--gold)}
+.ov-f.sm{flex:0 0 108px;font-size:clamp(14px,1.4vw,22px)}
+.ov-n{font-size:clamp(16px,1.7vw,26px);font-weight:700;color:#E2F0EA}
 </style>
 </head>
 <body>
@@ -1491,7 +1534,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/06 20:15</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 06:55</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2340,13 +2383,14 @@ function fstamp(k) {
 
 /* 圖與題分頁顯示：一次只看一樣，字跟圖都放得大 */
 /* 一題一頁：① 圖／表　Q1　Q2　Q3　✓ 答案 */
-function xpage(map, qs, ans, maplabel) {
-  const v = Math.max(0, Math.min(4, xv));
-  const labels = [maplabel, ...(/ct-card/.test(qs[0]) ? ["② 檢查表", "③ 電梯維修", "Q3"] : ["Q1", "Q2", "Q3"]), "✓ 答案"];
+function xpage(map, qs, ans, maplabel, names) {
+  const pages = [map, ...qs, ans];
+  const labels = [maplabel, ...(names || qs.map((_, i) => "Q" + (i + 1))), "✓ 答案"];
+  const last = pages.length - 1;
+  const v = xv >= last || xv === 4 ? last : Math.max(0, Math.min(last, xv));
   const tabs = labels.map((t, i) =>
-    `<button class="vt ${i === v ? "on" : ""}${i === 4 ? " gold" : ""}" data-xv="${i}">${t}</button>`).join("");
-  const body = v === 0 ? map : v === 4 ? ans : qs[v - 1];
-  return `<div class="vtab">${tabs}</div><div class="sp1x">${body}</div>`;
+    `<button class="vt ${i === v ? "on" : ""}${i === last ? " gold" : ""}" data-xv="${i === last ? 4 : i}">${t}</button>`).join("");
+  return `<div class="vtab">${tabs}</div><div class="sp1x">${pages[v]}</div>`;
 }
 
 function xsplit(L, R, labels) {
@@ -2356,27 +2400,41 @@ function xsplit(L, R, labels) {
                   : `${tb}<div class="sp1x">${xv ? R : L}</div>`;
 }
 
-/* ---- 關卡一 讀懂剖面圖 ---- */
+/* ---- 關卡一 這一層是什麼（線索推理，答案寫筆記本） ---- */
+const JA_CLUE = [
+  ["甲", "往<b>南勢角</b>的車，停在<b>全站最低</b>的那一層。"],
+  ["乙", "往<b>蘆洲、迴龍</b>的車，停在它<b>上面兩層</b>。"],
+  ["丙", "兩條線<b>接起來</b>的那一層在地上，而且它<b>上面還有兩層</b>。"],
+  ["丁", "有一層走上去只能到<b>另一座月台</b>，到不了街上 —— 它是<b>全站最高</b>的一層。"],
+  ["戊", "詢問處、閘門、<b>全站唯一的出入口</b>，都在同一層。"],
+  ["己", "剩下那一層在地下，是<b>站務室和站內通道</b>，旅客不會用到。"]
+];
+const JA_ANS = [["6F", "連通天橋"], ["5F", "環狀線月台"], ["3F", "連通道層"],
+["1F", "大廳層"], ["B3", "站務室・地下通道"], ["B4", "中和新蘆線 上層月台"],
+["B6", "中和新蘆線 下層月台"]];
+
+function clueList() {
+  return `<div class="card xq cl-card">
+   <div class="qline">景安站有七層。用下面的線索，推出<b>每一層分別是什麼</b>。</div>
+   <div class="cl-g">${JA_CLUE.map(([k, v]) =>
+    `<div class="cl-r"><span class="cl-k">${k}</span><span class="cl-v">${v}</span></div>`).join("")}</div>
+   <div class="warn" style="margin-top:12px">整組討論，由上往下寫在<b>筆記本</b>上。時間到<b>舉起來</b>。</div></div>`;
+}
+function jaAnswer() {
+  return `<div class="card xq"><div class="rev astamp">
+   <div class="lab">答案</div>
+   <div class="ja-g">${JA_ANS.map(([f, n]) =>
+    `<div class="ja-r"><span class="ja-f">${f}</span><span class="ja-n">${n}</span></div>`).join("")}</div>
+   <div class="whylist" style="margin-top:10px">
+    <div class="wl">從<b>甲</b>先定 B6，<b>乙</b>往上兩層定 B4，<b>丁</b>定最高的 6F。</div>
+    <div class="wl"><b>丙</b>說連通道層上面還有兩層 → 只能是 3F（上面有 5F、6F）。</div>
+    <div class="wl">剩下 1F 是大廳（<b>戊</b>），B3 是站務室（<b>己</b>）。</div>
+    <div class="wl"><span style="color:var(--mint)">這七層等一下關二、關三、關四都會用到，叫他們留著。</span></div>
+   </div></div>${fstamp(0)}</div>`;
+}
 function x0() {
-  const L = `<div class="card xmap"><div class="board">${jaSVG(null, false)}</div></div>`;
-  const R = `<div class="card xq">
-  <div class="qline">這是你們每天經過的景安站。兩條線在同一座站裡，但<b>不在同一層</b>。</div>
-  <div class="clues" style="margin-top:12px">
-   <div class="clue"><span class="k">A</span><span class="v">環狀線的月台在<b>幾樓</b>？</span></div>
-   <div class="clue"><span class="k">B</span><span class="v">中和新蘆線的月台在<b>哪兩層</b>？各往哪個方向？</span></div></div>
-  <div class="ask" style="margin-top:12px">下面三句話，<b style="color:var(--gold)">有一句是假的</b>。找出來，並寫出<b>圖上哪裡證明它是假的</b>。</div>
-  <div class="clues" style="margin-top:10px">
-   <div class="clue"><span class="k">甲</span><span class="v">環狀線的月台在 5F，中和新蘆線的月台在 B4 和 B6。</span></div>
-   <div class="clue"><span class="k">乙</span><span class="v">景安站有兩個出入口，一個在 1F 景平路，一個在 6F 天橋。</span></div>
-   <div class="clue"><span class="k">丙</span><span class="v">從 B6 要到環狀線月台，中間會經過 1F 大廳層。</span></div></div>
-  ${rev ? `<div class="rev" style="margin-top:12px"><div class="lab">答案</div>
-   <div class="v" style="font-size:clamp(16px,1.9vw,26px);line-height:1.6">
-   A　<b style="color:#F2C14E">5F</b> 環狀線月台層<br>
-   B　<b style="color:#F0A450">B4</b>（1月台，往蘆洲・迴龍）、<b style="color:#F0A450">B6</b>（2月台，往南勢角）<br>
-   假的是 <b style="color:#E8685A">乙</b>。6F 天橋是<b>連接環狀線兩座月台</b>用的，走上去到不了街上。<br>
-   <b style="color:var(--mint)">全站只有 1F 景平路這一個出入口 —— 這是台北捷運唯一只有一個出口的轉乘站。</b></div></div>` : ""}
-  ${fstamp(0)}</div>`;
-  return xsplit(L, R, ["① 車站剖面圖", "② 題目", "兩個一起看"]);
+  const map = `<div class="card xmap"><div class="board">${jaSVG(null, false)}</div></div>`;
+  return xpage(map, [clueList()], jaAnswer(), "① 剖面圖（對答案用）", ["② 線索"]);
 }
 
 /* ---- 關卡二 垂直的轉乘 ---- */
@@ -2431,69 +2489,69 @@ function gearTable() {
   <div class="gear-f">推嬰兒車、坐輪椅的人<b>上不了電扶梯</b>，也<b>走不了樓梯</b>。</div></div>`;
 }
 
-/* 誰能用哪些設備 —— 規則直接寫在螢幕上，不讓學生各說各話 */
-const RIDERS = [
-  ["坐輪椅的乘客", "lift"],
-  ["推嬰兒車的爸爸", "lift"],
-  ["推貨物推車的站務員", "lift"],
-  ["拄拐杖的老先生", "lift,stair"],
-  ["提大行李的旅客", "all"],
-  ["背書包的學生", "all"]
-];
-/* 三段路各有什麼設備；broken=true 時 3F→5F 的電梯停用 */
-const LEGS = [["B4 → 1F", ["lift", "esc"]], ["1F → 3F", ["lift", "esc", "stair"]], ["3F → 5F", ["lift", "stair"]]];
-function canUse(kind, gear) {
-  if (kind === "all") return gear.length > 0;
-  return kind.split(",").some(k => gear.includes(k));
-}
-function checkTable(broken) {
-  const legs = LEGS.map(([nm, g], i) =>
-    [nm, (broken && i === 2) ? g.filter(x => x !== "lift") : g]);
-  return `<div class="ct">
-  <div class="ct-rule">
-   <div class="ct-rl"><b>輪椅・嬰兒車・推車</b><span>只能搭電梯</span></div>
-   <div class="ct-rl"><b>拄拐杖</b><span>電梯、樓梯都可以，不能搭電扶梯</span></div>
-   <div class="ct-rl"><b>提行李・背書包</b><span>電梯、電扶梯、樓梯都可以</span></div>
-  </div>
-  <div class="ct-g" style="grid-template-columns:1.5fr repeat(3,1fr)">
-   <span class="ct-h"></span>
-   ${legs.map(([nm, g], i) => `<span class="ct-h${broken && i === 2 ? " bad" : ""}">${nm}
-     <i>${g.length ? g.map(k => ({ lift: "電梯", esc: "電扶梯", stair: "樓梯" })[k]).join("・") : "無"}</i></span>`).join("")}
-   ${RIDERS.map(([nm]) => `<span class="ct-p">${nm}</span>
-     ${legs.map(() => `<span class="ct-c"></span>`).join("")}`).join("")}
-  </div></div>`;
-}
-function countOK(broken) {
-  const legs = LEGS.map(([nm, g], i) => (broken && i === 2) ? g.filter(x => x !== "lift") : g);
-  return RIDERS.filter(([, k]) => legs.every(g => canUse(k, g))).length;
-}
+/* ---- 關卡三 設備數獨 ---- */
+const SEG = ["B4 → 1F", "1F → 3F", "3F → 5F"];
+const GEAR = ["電梯", "電扶梯", "樓梯"];
+const SOL = [[1, 1, 1], [1, 1, 0], [0, 1, 1]];   // 唯一解
 
+function sudoku(show) {
+  return `<div class="sd">
+   <div class="sd-g">
+    <span class="sd-h"></span>${SEG.map(t => `<span class="sd-h">${t}</span>`).join("")}<span class="sd-h sum">○ 幾個</span>
+    ${GEAR.map((g, r) => `<span class="sd-p">${g}</span>
+      ${SOL[r].map(v => `<span class="sd-c${show ? (v ? " y" : " n") : ""}">${show ? (v ? "○" : "✗") : ""}</span>`).join("")}
+      <span class="sd-c sum${show ? " y" : ""}">${show ? SOL[r].reduce((a, c) => a + c, 0) : ""}</span>`).join("")}
+   </div></div>`;
+}
 function x2() {
-  const map = `<div class="card xmap gearcard">${gearTable()}</div>`;
-  const ask = n => `<div class="qline">每個人認領<b>一位乘客</b>，對照設備表在紙上打 ○ ✗。
-   <b style="color:var(--gold)">有幾位能從 B4 一路走到 5F？</b></div>`;
-  const qs = [
-    `<div class="card xq ct-card">${ask()}${checkTable(false)}</div>`,
-    `<div class="card xq ct-card"><div class="qline"><b style="color:#E8685A">今天 3F→5F 的電梯維修。</b>
-      同一張表<b>再數一次</b> —— 現在剩幾位到得了？</div>${checkTable(true)}</div>`,
-    `<div class="card xq one"><div class="qline">兩次的數字差在哪裡？</div>
-     ${qcard("Q3", "電梯停了一部，<b>消失的那幾位</b>有什麼共同點？",
-       ["他們都比較慢", "他們都<b>只能搭電梯</b>，沒有第二條路", "他們都提了很重的東西"],
-       "回頭看你剛剛畫掉的是哪幾個人。")}</div>`];
-  const ans = `<div class="card xq">
-   <div class="rev astamp"><div class="lab">答案</div>
-    <div class="codeline">電梯正常　<b>${countOK(false)}</b> 位　→　電梯維修　<b>${countOK(true)}</b> 位</div>
-    <div class="whylist">
-     <div class="wl"><b>正常時 6 位全部到得了</b>　三段都有電梯，所以每個人都有路。</div>
-     <div class="wl"><b>維修後只剩 3 位</b>　3F→5F 只剩樓梯 —— 拄拐杖的、提行李的、背書包的走得上去。</div>
-     <div class="wl"><b>到不了的 3 位：坐輪椅、推嬰兒車、推貨物推車。</b>他們<b>只能搭電梯</b>，電梯一停就沒有第二條路。</div>
-     <div class="wl"><b>Q3 ＝ B</b></div>
-     <div class="wl"><span style="color:var(--mint)">壞一部電梯，對我們是多走幾階；對一半的人是<b>今天到不了</b>。</span></div>
-    </div></div>
-   ${fstamp(2)}</div>`;
-  return xpage(map, qs, ans, "① 設備表");
+  const map = `<div class="card xmap gearcard">${sudoku(false)}
+   <div class="gear-f">四個條件在「<b>② 四個條件</b>」那一頁。</div></div>`;
+  const rules = `<div class="card xq cl-card">
+   <div class="qline">景安站每一段路有哪些設備？用下面四個條件把表<b>填滿</b>（每格 ○ 或 ✗）。</div>
+   <div class="cl-g">
+    <div class="cl-r"><span class="cl-k">①</span><span class="cl-v"><b>電梯</b>三段都有。</span></div>
+    <div class="cl-r"><span class="cl-k">②</span><span class="cl-v"><b>電扶梯</b>只有兩段有，而且<b>最上面那一段沒有</b>。</span></div>
+    <div class="cl-r"><span class="cl-k">③</span><span class="cl-v"><b>樓梯</b>只有兩段有，而且<b>最下面那一段沒有</b>。</span></div>
+    <div class="cl-r"><span class="cl-k">④</span><span class="cl-v">每一段路<b>至少有兩種</b>設備。</span></div>
+   </div>
+   <div class="warn" style="margin-top:14px">表在「<b>① 空白表</b>」那一頁。
+    填完把每一列的 <b>○ 的個數</b>由上往下寫成<b>三位數</b>，寫在筆記本上。</div></div>`;
+  const q2 = `<div class="card xq cl-card">
+   <div class="qline">表填好了。現在把<b>四張乘客卡</b>攤出來，一張一張對著表看。</div>
+   <div class="cl-g">
+    <div class="cl-r"><span class="cl-k">①</span><span class="cl-v">三段路都正常的時候，<b>四位都到得了 5F 嗎</b>？</span></div>
+    <div class="cl-r"><span class="cl-k">②</span><span class="cl-v">今天 <b style="color:#E8685A">3F→5F 的電梯停用</b>。那一段只剩什麼？</span></div>
+    <div class="cl-r"><span class="cl-k">③</span><span class="cl-v">現在<b>哪幾位到不了</b> 5F？把代號寫下來。</span></div>
+   </div>
+   <div class="warn" style="margin-top:12px">把<b>到不了的代號</b>照甲乙丙丁的順序寫在筆記本上。</div></div>`;
+
+  const ans = `<div class="card xq"><div class="rev astamp">
+    <div class="lab">答案</div>
+    <div class="codeline">密碼　<b>322</b></div>
+    ${sudoku(true)}
+    <div class="whylist" style="margin-top:8px">
+     <div class="wl">條件 2 把電扶梯的 ✗ 釘在 <b>3F→5F</b>，條件 3 把樓梯的 ✗ 釘在 <b>B4→1F</b>，其餘全部是 ○。</div>
+     <div class="wl"><b>① 正常時四位都到得了</b>　三段都有電梯，甲乙靠電梯，丙丁還多兩條路。</div>
+     <div class="wl"><b>② 3F→5F 停電梯後只剩樓梯</b>（那一段本來就沒有電扶梯）。</div>
+     <div class="wl"><b>③ 到不了的是 <span style="color:#E8685A">甲、乙</span></b>　丙拄拐杖走得了樓梯，丁三種都行。</div>
+     <div class="wl"><span style="color:var(--mint)">另外兩段至少還有電扶梯，最上面這一段沒有 —— 所以它最脆弱。壞一部電梯，對我們是多走幾階，對甲乙是今天到不了。</span></div>
+    </div></div>${fstamp(2)}</div>`;
+  return xpage(map, [rules, q2], ans, "① 空白表", ["② 四個條件", "③ 拿出乘客卡"]);
 }
 
+/* ---- 關卡四 把圖翻過來（記憶） ---- */
+const MEM = [
+  ["①", "環狀線的月台在<b>哪一層</b>？", "5F"],
+  ["②", "往<b>南勢角</b>的車，停在哪一層？", "B6"],
+  ["③", "詢問處和閘門在<b>哪一層</b>？", "1F"],
+  ["④", "<b>3F → 5F</b> 這一段，有哪<b>兩種</b>設備？", "電梯、樓梯"],
+  ["⑤", "景安站全站有<b>幾個</b>出入口？", "1 個"]
+];
+function memList(show) {
+  return `<div class="cl-g">${MEM.map(([k, q, a]) =>
+    `<div class="cl-r"><span class="cl-k">${k}</span><span class="cl-v">${q}
+      ${show ? `<b style="color:var(--gold);margin-left:14px">${a}</b>` : ""}</span></div>`).join("")}</div>`;
+}
 /* ---- 關卡四 只有一個出口 ---- */
 function exitSVG() {
   return `<svg viewBox="0 0 700 300" role="img" aria-label="景安站出口示意">
@@ -2511,27 +2569,32 @@ function exitSVG() {
     <text x="350" y="288" text-anchor="middle" font-size="15" fill="#4E7A6C">景安站是台北捷運唯一只有一個出口的轉乘站</text>
    </svg>`;
 }
+function overview() {
+  return `<div class="card xmap ovcard">
+   <div class="ov-t">景安站　全站總覽<span class="ov-s">看 60 秒，等一下會收起來</span></div>
+   <div class="ov-w">
+    <div class="ov-c"><div class="ov-h">樓層</div>
+     ${JA_ANS.map(([f, n]) => `<div class="ov-r"><span class="ov-f">${f}</span><span class="ov-n">${n}</span></div>`).join("")}</div>
+    <div class="ov-c"><div class="ov-h">上下樓設備</div>
+     ${SEG.map((t, i) => `<div class="ov-r"><span class="ov-f sm">${t}</span>
+       <span class="ov-n">${GEAR.filter((_, r) => SOL[r][i]).join("・")}</span></div>`).join("")}
+     <div class="ov-h" style="margin-top:12px">出入口</div>
+     <div class="ov-r"><span class="ov-f sm">全站</span><span class="ov-n">只有 <b>1 個</b>，在 1F 景平路</span></div>
+    </div></div></div>`;
+}
 function x3() {
-  const map = `<div class="card xmap"><div class="board">${exitSVG()}</div></div>`;
-  const lead = `<div class="qline">景安站每天進出好幾萬人，從街上進到站裡<b>只有 1F 景平路那一個口</b>。
-   答案寫 A／B／C，三題串成三位數。</div>`;
-  const qs = [
-    `<div class="card xq one">${lead}${qcard("Q1", "坐輪椅的人住在景平路<b>另一側</b>，要搭捷運。下面哪一句是<b>對的</b>？",
-      ["可以從 6F 天橋過馬路再進站", "可以從 B3 通道走到對面再上來", "必須先在地面過馬路，才能進站"],
-      "想一想關卡一：6F 天橋到底通到哪裡？")}</div>`,
-    `<div class="card xq one">${lead}${qcard("Q2", "放學時幾百人同時出站。下面哪一件事<b>不會</b>發生？",
-      ["有人改走另一個出口分流", "閘門前排隊，隊伍塞回樓梯和月台", "站外要進站的人卡在門口"],
-      "這一站到底有幾個出口？")}</div>`,
-    `<div class="card xq one">${lead}${qcard("Q3", "如果第二個出口開在景平路<b>對面</b>，誰受益<b>最大</b>？",
-      ["趕時間的上班族", "住對面、坐輪椅的人", "提大包小包的人"],
-      "分清楚：是「比較方便」還是「本來根本做不到」？")}</div>`];
-  const ans = `<div class="card xq">${codebox("312", [
-    "<b>Q1 ＝ C</b>　6F 天橋只連<b>環狀線的兩座月台</b>，走上去到不了街上；B3 是站內通道。關卡一講過了。",
-    "<b>Q2 ＝ A</b>　因為<b>根本沒有另一個出口</b>可以分流。B、C 都真的會發生。",
-    "<b>Q3 ＝ B</b>　對上班族和提東西的人是<b>省時間省力</b>；對坐輪椅的人是<b>從不可能變成可能</b>。",
-    "<span style=\"color:var(--mint)\">不方便 ≠ 做不到。設計的時候要先問：「誰會完全過不來？」</span>"])}
-   ${fstamp(3)}</div>`;
-  return xpage(map, qs, ans, "① 出口示意圖");
+  const q = `<div class="card xq cl-card">
+   <div class="qline"><b style="color:var(--gold)">資料已經收起來了。</b>下面五題<b>憑記憶</b>寫在筆記本上。</div>
+   ${memList(false)}
+   <div class="warn" style="margin-top:12px">五題寫完一起舉起來。對幾題就加幾分。</div></div>`;
+  const ans = `<div class="card xq"><div class="rev astamp">
+    <div class="lab">答案</div>${memList(true)}
+    <div class="whylist" style="margin-top:10px">
+     <div class="wl">第 5 題是重點：<b>全站只有一個出入口</b>，在 1F 景平路。
+      景安站是台北捷運<b>唯一</b>只有一個出口的轉乘站。</div>
+     <div class="wl"><span style="color:var(--mint)">問他們：住在景平路<b>對面</b>、坐輪椅的人要搭捷運，他得先做什麼？</span></div>
+    </div></div>${fstamp(3)}</div>`;
+  return xpage(overview(), [q], ans, "① 全站總覽（給看 60 秒）", ["② 收起來考記憶"]);
 }
 
 /* ---- FINAL 密碼門 ---- */
