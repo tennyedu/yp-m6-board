@@ -1475,7 +1475,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 
 /* ===== 關卡三 設備數獨 ===== */
 .sd{margin-top:14px}
-.sd-g{display:grid;grid-template-columns:1fr 1fr 1fr 1fr .72fr;gap:9px}
+.sd-g{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
 .sd-h{text-align:center;padding:13px 6px;border-radius:10px;font-weight:900;font-size:clamp(20px,2.4vw,40px);line-height:1.2;
  color:#CFE6DD;background:rgba(255,255,255,.08)}
 .sd-h.sum{color:var(--gold);background:rgba(242,193,78,.1)}
@@ -1536,7 +1536,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 10:17</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 10:32</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2500,10 +2500,9 @@ const SOL = [[1, 1, 1], [1, 1, 0], [0, 1, 1]];   // 唯一解
 function sudoku(show) {
   return `<div class="sd">
    <div class="sd-g">
-    <span class="sd-h"></span>${SEG.map(t => `<span class="sd-h">${t}</span>`).join("")}<span class="sd-h sum">○ 幾個</span>
+    <span class="sd-h"></span>${SEG.map(t => `<span class="sd-h">${t}</span>`).join("")}
     ${GEAR.map((g, r) => `<span class="sd-p">${g}</span>
-      ${SOL[r].map(v => `<span class="sd-c${show ? (v ? " y" : " n") : ""}">${show ? (v ? "○" : "✗") : ""}</span>`).join("")}
-      <span class="sd-c sum${show ? " y" : ""}">${show ? SOL[r].reduce((a, c) => a + c, 0) : ""}</span>`).join("")}
+      ${SOL[r].map(v => `<span class="sd-c${show ? (v ? " y" : " n") : ""}">${show ? (v ? "○" : "✗") : ""}</span>`).join("")}`).join("")}
    </div></div>`;
 }
 function x2() {
@@ -2518,7 +2517,7 @@ function x2() {
     <div class="cl-r"><span class="cl-k">④</span><span class="cl-v">這三段，每一段<b>至少有兩種</b>設備。</span></div>
    </div>
    <div class="warn" style="margin-top:14px">表在「<b>① 空白表</b>」那一頁。
-    填完把每一列的 <b>○ 的個數</b>由上往下寫成<b>三位數</b>，寫在筆記本上。</div></div>`;
+    九格全部填完，把整張表畫在筆記本上，時間到<b>舉起來</b>。</div></div>`;
   const q2 = `<div class="card xq cl-card">
    <div class="qline">表填好了。現在把<b>四張乘客卡</b>攤出來，一張一張對著表看。</div>
    <div class="cl-g">
@@ -2530,7 +2529,6 @@ function x2() {
 
   const ans = `<div class="card xq"><div class="rev astamp">
     <div class="lab">答案</div>
-    <div class="codeline">每一列的 ○ 個數　<b>322</b></div>
     ${sudoku(true)}
     <div class="whylist" style="margin-top:8px">
      <div class="wl">條件 2 把電扶梯的 ✗ 釘在 <b>3F→5F</b>，條件 3 把樓梯的 ✗ 釘在 <b>B4→1F</b>，其餘全部是 ○。</div>
