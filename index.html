@@ -1503,6 +1503,44 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .ov-n{font-size:clamp(16px,1.7vw,26px);font-weight:700;color:#E2F0EA}
 .ja-k{flex:0 0 54px;text-align:center;padding:4px 0;border-radius:7px;
  font-weight:900;font-size:clamp(15px,1.6vw,25px);line-height:1.1;color:#0C1C18;background:var(--gold)}
+
+/* ===== 同進度排行 ＋ 地圖跟著捲動 ===== */
+.gbnote{font-size:12.5px;color:var(--dim);line-height:1.45;margin-bottom:11px}
+.gb-now{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:12px;
+ background:rgba(242,193,78,.1);border:1px solid rgba(242,193,78,.3);margin-bottom:10px}
+.gb-now i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.gb-now span{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:800;color:#E9D79B;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gb-now b{flex:0 0 auto;font-size:12.5px;color:var(--dim);font-weight:700}
+.gb-list{display:flex;flex-direction:column;gap:6px}
+.gb-r{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;
+ background:rgba(255,255,255,.04);border:1px solid transparent}
+.gb-r.me{background:rgba(242,193,78,.16);border-color:rgba(242,193,78,.5)}
+.gb-p{flex:0 0 30px;height:30px;display:flex;align-items:center;justify-content:center;
+ border-radius:9px;background:rgba(255,255,255,.07);
+ font-size:15px;font-weight:900;color:#9FBCB1}
+.gb-r.m1 .gb-p{background:linear-gradient(160deg,#F7D878,#D9A62E);color:#2A1E05}
+.gb-r.m2 .gb-p{background:linear-gradient(160deg,#DCE6E8,#9FB0B4);color:#1E2729}
+.gb-r.m3 .gb-p{background:linear-gradient(160deg,#E3A877,#B57640);color:#2A1708}
+.gb-c{flex:1 1 auto;font-size:19px;font-weight:900;color:#E6F3EE;letter-spacing:.02em}
+.gb-r.me .gb-c{color:var(--gold)}
+.gb-tag{flex:0 0 auto;padding:3px 8px;border-radius:7px;font-size:11px;font-weight:800;
+ color:#2A1E05;background:var(--gold)}
+.gb-s{flex:0 0 auto;font-size:19px;font-weight:900;color:#CFE6DD}
+.gb-r.m1 .gb-s{color:var(--gold)}
+.gb-other{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08)}
+.gb-o{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;font-size:12.5px}
+.gb-o i{width:8px;height:8px;border-radius:50%;flex:0 0 auto;transform:translateY(-1px)}
+.gb-o span{flex:0 0 auto;color:var(--dim);font-weight:700}
+.gb-o b{flex:1 1 auto;color:#AFC9BF;font-weight:800}
+/* 地圖固定在視窗裡，捲動排行榜時還看得到、點得到 */
+@media(min-width:1121px){
+ .shell > .mapbox{position:sticky;top:14px;max-height:calc(100vh - 28px);
+  display:flex;flex-direction:column}
+ .shell > .mapbox #scene3d{flex:1 1 auto;min-height:0}
+ .shell > .mapbox > svg{flex:1 1 auto;min-height:0;height:auto}
+ .shell > .mapbox .mapfoot{flex:0 0 auto}
+}
 </style>
 </head>
 <body>
@@ -1536,7 +1574,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 10:32</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 14:23</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -1776,6 +1814,46 @@ function mapSVG(){
  ${marks}</svg>`}
 
 /* ===== 地圖畫面 ===== */
+/* 同進度排行：只跟「走到同一座島」的班比，才公平 */
+function progLabel(k) {
+  if (k < 0) return ["還沒登島", "#4A6760"];
+  if (k === 0) return ["登島完成 ・ 指標村進行中", "#F2C14E"];
+  if (k >= 6) return ["六站全亮 ・ 已通車", "#6FDCA0"];
+  return ["已點亮 " + k + " 站 ・ 正在闖 " + S[k + 1].t, S[k + 1].c];
+}
+function groupBoard() {
+  const g = {};
+  CLASSES.forEach(c => { const o = CL[c]; const k = o.h ? (o.p || 0) : -1; (g[k] = g[k] || []).push(c); });
+  const myK = CL[cur].h ? (CL[cur].p || 0) : -1;
+  const keys = Object.keys(g).map(Number).sort((a, b) => b - a);
+  const [myLab, myCol] = progLabel(myK);
+  const mine = g[myK].map(c => ({ c, s: score(CL[c]) })).sort((a, b) => b.s - a.s || a.c.localeCompare(b.c));
+  let pos = [], last = null, n = 0;
+  mine.forEach((r, i) => { if (r.s !== last) { n = i + 1; last = r.s } pos.push(n) });
+  const top = mine.slice(0, 5), rest = mine.slice(5);
+  const myPos = pos[mine.findIndex(r => r.c === cur)];
+  return `<div class="card">
+   <div class="lbl" style="margin-bottom:4px">同進度排行 ・ 本班這一組</div>
+   <div class="gbnote">只跟走到同一座島的班比。進度不同不放在一起排。</div>
+   <div class="gb-now"><i style="background:${myCol}"></i><span>${myLab}</span><b>${mine.length} 班</b></div>
+   <div class="gb-list">${top.map((r, i) => `<div class="gb-r m${pos[i] <= 3 ? pos[i] : 0}${r.c === cur ? " me" : ""}">
+     <span class="gb-p">${myK < 0 ? "—" : pos[i]}</span>
+     <span class="gb-c">${r.c}</span>
+     ${r.c === cur ? `<span class="gb-tag">本班</span>` : ""}
+     <span class="gb-s mono">${r.s}</span></div>`).join("")}</div>
+   ${rest.length ? `<div class="restbox"><div class="rl">同進度其他 ${rest.length} 班</div>
+     <div class="rcs">${rest.map(r => `<span class="rc${r.c === cur ? " me" : ""}">${r.c}</span>`).join("")}</div>
+     ${myPos > 5 ? `<div class="rme">本班 ${cur} 目前這一組第 ${myPos} 名</div>` : ""}</div>` : ""}
+   ${keys.filter(k => k !== myK).length ? `<div class="gb-other">
+     <div class="rl" style="margin-bottom:6px">其他進度</div>
+     ${keys.filter(k => k !== myK).map(k => {
+      const [lab, col] = progLabel(k);
+      const rs = g[k].map(c => ({ c, s: score(CL[c]) })).sort((a, b) => b.s - a.s);
+      return `<div class="gb-o"><i style="background:${col}"></i><span>${lab}</span>
+       <b>${rs.map(r => r.c).join("、")}</b></div>`}).join("")}
+   </div>` : ""}
+  </div>`;
+}
 function board(){
  const rows=CLASSES.map(c=>({c,...CL[c]})).sort((a,b)=>score(b)-score(a)||b.st-a.st||b.p-a.p||a.c.localeCompare(b.c));
  const scored=rows.filter(r=>score(r)>0);            // 還沒得分的不進前五名
@@ -1787,7 +1865,8 @@ function board(){
  const myi=top.findIndex(r=>r.c===cur);
  const myAll=rows.findIndex(r=>r.c===cur);
  return `<div class="card">
-  <div class="lbl" style="margin-bottom:10px">班級榜 ・ 前五名</div>
+  <div class="lbl" style="margin-bottom:4px">總積分榜 ・ 前五名</div>
+  <div class="gbnote">不分進度，全校一起排。走得快的班自然分數高。</div>
   ${top.length?`<div class="rank">${top.map((r,i)=>`<div class="rk top${pos[i]} ${r.c===cur?"me":""}">
    <span class="pos">${pos[i]}</span>
    <span class="cn">${r.c}</span>
@@ -1863,6 +1942,7 @@ function mapView(){
        <span class="tag ${cls}">${lab}</span></button>`}).join("")}
     </div>
    </div>
+   ${groupBoard()}
    ${board()}
   </aside>
   <div class="mapbox">${use3d?`<div id="scene3d"></div><div id="ipanel"></div>`:mapSVG()}
