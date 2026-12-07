@@ -1466,9 +1466,9 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .cl-k{flex:0 0 46px;text-align:center;white-space:nowrap;font:900 clamp(20px,2.1vw,34px)/1.1 inherit;color:var(--gold)}
 .cl-v{font-size:clamp(17px,1.9vw,31px);color:#E2F0EA;line-height:1.45}
-.ja-g{margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px 18px}
-.ja-r{display:flex;align-items:center;gap:12px;padding:7px 12px;border-radius:9px;
- background:rgba(255,255,255,.05)}
+.ja-g{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.ja-r{display:flex;align-items:center;gap:14px;padding:7px 14px;border-radius:9px;
+ background:rgba(255,255,255,.05);white-space:nowrap}
 .ja-f{flex:0 0 46px;text-align:center;font:900 clamp(16px,1.7vw,26px)/1 ui-monospace,Menlo,monospace;color:var(--gold)}
 .ja-n{font-size:clamp(16px,1.7vw,26px);font-weight:700;color:#E2F0EA}
 .zoomup .cl-v{font-size:clamp(20px,2.2vw,36px)}
@@ -1501,6 +1501,8 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .ov-f{flex:0 0 62px;text-align:center;font:900 clamp(16px,1.7vw,27px)/1 ui-monospace,Menlo,monospace;color:var(--gold)}
 .ov-f.sm{flex:0 0 108px;font-size:clamp(14px,1.4vw,22px)}
 .ov-n{font-size:clamp(16px,1.7vw,26px);font-weight:700;color:#E2F0EA}
+.ja-k{flex:0 0 54px;text-align:center;padding:4px 0;border-radius:7px;
+ font:900 clamp(15px,1.6vw,25px)/1.1 inherit;color:#0C1C18;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -1534,7 +1536,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 06:55</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 09:30</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2409,9 +2411,9 @@ const JA_CLUE = [
   ["戊", "詢問處、閘門、<b>全站唯一的出入口</b>，都在同一層。"],
   ["己", "剩下那一層在地下，是<b>站務室和站內通道</b>，旅客不會用到。"]
 ];
-const JA_ANS = [["6F", "連通天橋"], ["5F", "環狀線月台"], ["3F", "連通道層"],
-["1F", "大廳層"], ["B3", "站務室・地下通道"], ["B4", "中和新蘆線 上層月台"],
-["B6", "中和新蘆線 下層月台"]];
+const JA_ANS = [["6F", "連通天橋", "丁"], ["5F", "環狀線月台", "剩下的"], ["3F", "連通道層", "丙"],
+["1F", "大廳層", "戊"], ["B3", "站務室・地下通道", "己"], ["B4", "中和新蘆線 上層月台", "乙"],
+["B6", "中和新蘆線 下層月台", "甲"]];
 
 function clueList() {
   return `<div class="card xq cl-card">
@@ -2423,12 +2425,12 @@ function clueList() {
 function jaAnswer() {
   return `<div class="card xq"><div class="rev astamp">
    <div class="lab">答案</div>
-   <div class="ja-g">${JA_ANS.map(([f, n]) =>
-    `<div class="ja-r"><span class="ja-f">${f}</span><span class="ja-n">${n}</span></div>`).join("")}</div>
+   <div class="ja-g">${JA_ANS.map(([f, n, k]) =>
+    `<div class="ja-r"><span class="ja-k">${k}</span><span class="ja-f">${f}</span>
+      <span class="ja-n">${n}</span></div>`).join("")}</div>
    <div class="whylist" style="margin-top:10px">
-    <div class="wl">從<b>甲</b>先定 B6，<b>乙</b>往上兩層定 B4，<b>丁</b>定最高的 6F。</div>
-    <div class="wl"><b>丙</b>說連通道層上面還有兩層 → 只能是 3F（上面有 5F、6F）。</div>
-    <div class="wl">剩下 1F 是大廳（<b>戊</b>），B3 是站務室（<b>己</b>）。</div>
+    <div class="wl"><b>講解順序</b>：甲 定最低的 B6 → 乙 往上兩層是 B4 → 丁 定最高的 6F
+     → 丙「上面還有兩層」只能是 3F → 戊 是 1F → 己 是 B3 → <b>剩下的就是 5F</b>。</div>
     <div class="wl"><span style="color:var(--mint)">這七層等一下關二、關三、關四都會用到，叫他們留著。</span></div>
    </div></div>${fstamp(0)}</div>`;
 }
@@ -2446,12 +2448,12 @@ function x1() {
   <div class="clues" style="margin-top:13px">
    <div class="clue"><span class="k">A</span><span class="v">他的車會停在 <b>B4 還是 B6</b>？為什麼？</span></div>
    <div class="clue"><span class="k">B</span><span class="v">從那一層到環狀線月台，中間會經過<b>哪些有名字的樓層</b>？照順序寫。</span></div>
-   <div class="clue"><span class="k">C</span><span class="v">這一段總共跨了<b>幾層樓</b>？</span></div></div>
+   <div class="clue"><span class="k">C</span><span class="v">這一段他要<b>搭幾段電梯</b>？（電梯不會一部直達）</span></div></div>
   ${rev ? `<div class="rev" style="margin-top:13px"><div class="lab">答案</div>
    <div class="v" style="font-size:clamp(15px,1.8vw,21px);line-height:1.65">
    A　停 <b style="color:#F0A450">B4</b>。B6 是<b>往</b>南勢角的月台，從南勢角來的車是往蘆洲方向，停 B4。<br>
    B　<b style="color:var(--mint)">B4 → 1F → 3F → 5F</b><br>
-   C　B4 到 5F，<b style="color:var(--gold)">跨 9 層樓</b>。</div></div>` : ""}
+   C　<b style="color:var(--gold)">3 段</b>：B4→1F、1F→3F、3F→5F。中間每一次都要出電梯、再找下一部。</div></div>` : ""}
   ${fstamp(1)}</div></div>`;
 }
 
