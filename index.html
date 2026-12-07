@@ -1300,7 +1300,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .mis.railed .card.f5l .stamps{margin-top:0}
 .bset{display:inline-flex;align-items:center;gap:6px;margin-left:10px;color:var(--dim);font-size:13px}
 .bset input{width:72px;padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.22);
- background:rgba(255,255,255,.06);color:#E9F4EF;font:600 15px/1 inherit;text-align:center}
+ background:rgba(255,255,255,.06);color:#E9F4EF;font-weight:600;font-size:15px;line-height:1;text-align:center}
 
 /* 總分那一條永遠只佔一行，不會長高去撞到下面的按鈕 */
 .rail .rtot{flex-wrap:nowrap;align-items:center}
@@ -1362,7 +1362,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 /* FINAL 小提示（老師手動開關） */
 .hintb{margin-top:12px;padding:11px 22px;border-radius:12px;cursor:pointer;
  border:1px solid rgba(242,193,78,.45);background:rgba(242,193,78,.12);
- color:#F2C14E;font:800 19px/1 inherit}
+ color:#F2C14E;font-weight:800;font-size:19px;line-height:1}
 .hintb:hover{background:rgba(242,193,78,.2)}
 .hintbox{margin-top:11px;padding:12px 14px;border-radius:13px;
  border:1px solid rgba(242,193,78,.34);background:rgba(242,193,78,.07)}
@@ -1393,14 +1393,14 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 /* ===== 轉乘灣 A/B/C 題卡 ===== */
 .qc{display:flex;gap:12px;margin-top:11px;padding:11px 13px;border-radius:13px;
  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
-.qc-n{flex:0 0 auto;font:900 clamp(15px,1.5vw,22px)/1.2 inherit;color:var(--gold);padding-top:2px}
+.qc-n{flex:0 0 auto;font-weight:900;font-size:clamp(15px,1.5vw,22px);line-height:1.2;color:var(--gold);padding-top:2px}
 .qc-b{flex:1 1 auto;min-width:0}
 .qc-q{font-size:clamp(16px,1.75vw,27px);font-weight:800;color:#E6F3EE;line-height:1.4}
 .qc-q .ppl{display:block;margin-top:5px;font-size:.78em;font-weight:600;color:#9FBCB1}
 .qc-o{margin-top:8px;display:flex;flex-direction:column;gap:6px}
 .qc-r{display:flex;align-items:baseline;gap:10px;padding:6px 10px;border-radius:9px;
  background:rgba(255,255,255,.045)}
-.qc-k{flex:0 0 26px;text-align:center;font:900 clamp(15px,1.5vw,23px)/1 inherit;color:var(--gold)}
+.qc-k{flex:0 0 26px;text-align:center;font-weight:900;font-size:clamp(15px,1.5vw,23px);line-height:1;color:var(--gold)}
 .qc-v{font-size:clamp(15px,1.6vw,24px);color:#D2E4DC;line-height:1.4}
 .qc-v i{font-style:normal;color:#7FB9A4;font-size:.9em;padding:0 3px}
 .qc-f{margin-top:6px;font-size:clamp(13px,1.3vw,18px);color:#9FBCB1}
@@ -1419,7 +1419,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .gear-h span{font-size:clamp(16px,1.7vw,27px);font-weight:800;color:#8FB0A6;text-align:center}
 .gear-r{margin-bottom:10px}
 .gear-nm{font-size:clamp(19px,2vw,32px);font-weight:900}
-.gear-c{text-align:center;padding:16px 4px;border-radius:11px;font:900 clamp(18px,2vw,32px)/1 inherit;
+.gear-c{text-align:center;padding:16px 4px;border-radius:11px;font-weight:900;font-size:clamp(18px,2vw,32px);line-height:1;
  color:#DCEDE6;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1)}
 .gear-c.no{color:#527066;background:transparent;border-style:dashed;font-weight:700}
 .gear-c.bad{color:#E8685A;border-color:rgba(232,104,90,.6);background:rgba(232,104,90,.1);
@@ -1449,12 +1449,12 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .ct-rl b{color:var(--gold);font-weight:900}
 .ct-rl span{color:#B9D0C7}
 .ct-g{display:grid;gap:5px}
-.ct-h{text-align:center;padding:7px 4px;border-radius:9px;font:900 clamp(15px,1.6vw,25px)/1.25 inherit;
+.ct-h{text-align:center;padding:7px 4px;border-radius:9px;font-weight:900;font-size:clamp(15px,1.6vw,25px);line-height:1.25;
  color:#CFE6DD;background:rgba(255,255,255,.06)}
 .ct-h i{display:block;font-style:normal;font-size:.68em;font-weight:700;color:#7FA396;margin-top:3px}
 .ct-h.bad{color:#E8685A;background:rgba(232,104,90,.1);border:1px solid rgba(232,104,90,.4)}
 .ct-p{display:flex;align-items:center;padding:9px 12px;border-radius:9px;
- font:800 clamp(15px,1.6vw,25px)/1.2 inherit;color:#E0EFE8;background:rgba(255,255,255,.05)}
+ font-weight:800;font-size:clamp(15px,1.6vw,25px);line-height:1.2;color:#E0EFE8;background:rgba(255,255,255,.05)}
 .ct-c{border-radius:9px;border:1.5px dashed rgba(255,255,255,.22);min-height:clamp(34px,4.4vh,56px)}
 .zoomup .ct-p,.zoomup .ct-h{font-size:clamp(18px,1.9vw,30px)}
 .zoomup .ct-rl{font-size:clamp(16px,1.7vw,26px)}
@@ -1464,7 +1464,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .cl-g{margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .cl-r{display:flex;align-items:baseline;gap:14px;padding:11px 16px;border-radius:11px;
  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.cl-k{flex:0 0 46px;text-align:center;white-space:nowrap;font:900 clamp(20px,2.1vw,34px)/1.1 inherit;color:var(--gold)}
+.cl-k{flex:0 0 46px;text-align:center;white-space:nowrap;font-weight:900;font-size:clamp(20px,2.1vw,34px);line-height:1.1;color:var(--gold)}
 .cl-v{font-size:clamp(17px,1.9vw,31px);color:#E2F0EA;line-height:1.45}
 .ja-g{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .ja-r{display:flex;align-items:center;gap:14px;padding:7px 14px;border-radius:9px;
@@ -1474,16 +1474,16 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .zoomup .cl-v{font-size:clamp(20px,2.2vw,36px)}
 
 /* ===== 關卡三 設備數獨 ===== */
-.sd{margin-top:12px}
-.sd-g{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr .8fr;gap:7px}
-.sd-h{text-align:center;padding:9px 4px;border-radius:9px;font:900 clamp(15px,1.7vw,27px)/1.2 inherit;
- color:#CFE6DD;background:rgba(255,255,255,.06)}
+.sd{margin-top:14px}
+.sd-g{display:grid;grid-template-columns:1fr 1fr 1fr 1fr .72fr;gap:9px}
+.sd-h{text-align:center;padding:13px 6px;border-radius:10px;font-weight:900;font-size:clamp(20px,2.4vw,40px);line-height:1.2;
+ color:#CFE6DD;background:rgba(255,255,255,.08)}
 .sd-h.sum{color:var(--gold);background:rgba(242,193,78,.1)}
-.sd-p{display:flex;align-items:center;padding:9px 12px;border-radius:9px;
- font:900 clamp(16px,1.8vw,28px)/1.2 inherit;color:#E0EFE8;background:rgba(255,255,255,.05)}
-.sd-c{display:flex;align-items:center;justify-content:center;min-height:clamp(42px,5.6vh,72px);
- border-radius:9px;border:1.5px dashed rgba(255,255,255,.22);
- font:900 clamp(22px,2.6vw,42px)/1 inherit;color:#DCEDE6}
+.sd-p{display:flex;align-items:center;justify-content:center;padding:13px 10px;border-radius:10px;
+ font-weight:900;font-size:clamp(21px,2.5vw,42px);line-height:1.2;color:#E0EFE8;background:rgba(255,255,255,.07)}
+.sd-c{display:flex;align-items:center;justify-content:center;min-height:clamp(46px,6.4vh,86px);
+ border-radius:10px;border:2px dashed rgba(255,255,255,.26);
+ font-weight:900;font-size:clamp(30px,3.6vw,62px);line-height:1;color:#DCEDE6}
 .sd-c.y{border-style:solid;border-color:rgba(111,220,160,.55);background:rgba(111,220,160,.12);color:#6FDCA0}
 .sd-c.n{border-style:solid;border-color:rgba(232,104,90,.45);background:rgba(232,104,90,.08);color:#E8685A}
 .sd-c.sum{border-color:rgba(242,193,78,.4);color:var(--gold)}
@@ -1502,7 +1502,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 .ov-f.sm{flex:0 0 108px;font-size:clamp(14px,1.4vw,22px)}
 .ov-n{font-size:clamp(16px,1.7vw,26px);font-weight:700;color:#E2F0EA}
 .ja-k{flex:0 0 54px;text-align:center;padding:4px 0;border-radius:7px;
- font:900 clamp(15px,1.6vw,25px)/1.1 inherit;color:#0C1C18;background:var(--gold)}
+ font-weight:900;font-size:clamp(15px,1.6vw,25px);line-height:1.1;color:#0C1C18;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -1536,7 +1536,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 09:30</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 10:17</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2444,21 +2444,22 @@ function x1() {
   return `<div class="two"><div class="card" style="padding:12px">
   <div class="board">${jaSVG(rev ? ["B4", "1F", "3F", "5F"] : null, rev)}</div></div>
  <div class="card"><div class="eyebrow">轉乘灣 / 02 ・ 動線推理</div><h2 class="t">垂直的轉乘</h2>
-  <div class="warn" style="margin-top:12px">一位乘客從<b style="color:var(--gold)">南勢角</b>上車，要在景安轉<b style="color:var(--gold)">環狀線</b>去板橋。</div>
+  <div class="warn" style="margin-top:12px">一位乘客從<b style="color:var(--gold)">南勢角</b>上車，要在景安轉<b style="color:var(--gold)">環狀線</b>去板橋。
+   他<b>推著嬰兒車，只能搭電梯</b>。<br><b style="color:var(--mint)">景安站沒有一部電梯能從 B4 直達 5F —— 每換一層樓就要換一部。</b></div>
   <div class="clues" style="margin-top:13px">
    <div class="clue"><span class="k">A</span><span class="v">他的車會停在 <b>B4 還是 B6</b>？為什麼？</span></div>
    <div class="clue"><span class="k">B</span><span class="v">從那一層到環狀線月台，中間會經過<b>哪些有名字的樓層</b>？照順序寫。</span></div>
-   <div class="clue"><span class="k">C</span><span class="v">這一段他要<b>搭幾段電梯</b>？（電梯不會一部直達）</span></div></div>
+   <div class="clue"><span class="k">C</span><span class="v">照 B 寫出來的路線，他一共要<b>搭幾段電梯</b>？</span></div></div>
   ${rev ? `<div class="rev" style="margin-top:13px"><div class="lab">答案</div>
    <div class="v" style="font-size:clamp(15px,1.8vw,21px);line-height:1.65">
    A　停 <b style="color:#F0A450">B4</b>。B6 是<b>往</b>南勢角的月台，從南勢角來的車是往蘆洲方向，停 B4。<br>
    B　<b style="color:var(--mint)">B4 → 1F → 3F → 5F</b><br>
-   C　<b style="color:var(--gold)">3 段</b>：B4→1F、1F→3F、3F→5F。中間每一次都要出電梯、再找下一部。</div></div>` : ""}
+   C　<b style="color:var(--gold)">3 段</b>：B4→1F、1F→3F、3F→5F。每一段結束都要走出電梯、再找下一部。</div></div>` : ""}
   ${fstamp(1)}</div></div>`;
 }
 
 /* ---- 關卡三 最快 vs 走得到 ---- */
-/* 一題一張卡：A/B/C 三選一，三題答案串成三位數密碼（A=1 B=2 C=3） */
+/* 一題一張卡：A/B/C 三選一（本島已不使用，留給日後需要時） */
 function qcard(no, ask, opts, note) {
   return `<div class="qc">
   <div class="qc-n">${no}</div>
@@ -2469,7 +2470,7 @@ function qcard(no, ask, opts, note) {
 }
 function codebox(code, why) {
   return rev ? `<div class="rev astamp" style="margin-top:12px"><div class="lab">答案</div>
-   <div class="codeline">密碼　<b>${code}</b></div>
+   <div class="codeline">每一列的 ○ 個數　<b>${code}</b></div>
    <div class="whylist">${why.map(w => `<div class="wl">${w}</div>`).join("")}</div></div>`
     : `<div class="warn" style="margin-top:12px">三題答案串成<b>三位數</b>（<b>A＝1　B＝2　C＝3</b>）寫在紙上，
     <b>整組一起舉起來</b>。三題全對才算過。</div>`;
@@ -2509,12 +2510,12 @@ function x2() {
   const map = `<div class="card xmap gearcard">${sudoku(false)}
    <div class="gear-f">四個條件在「<b>② 四個條件</b>」那一頁。</div></div>`;
   const rules = `<div class="card xq cl-card">
-   <div class="qline">景安站每一段路有哪些設備？用下面四個條件把表<b>填滿</b>（每格 ○ 或 ✗）。</div>
+   <div class="qline">B4→1F、1F→3F、3F→5F <b>這三段</b>，各有哪些設備？用下面四個條件把表<b>填滿</b>（每格 ○ 或 ✗）。</div>
    <div class="cl-g">
     <div class="cl-r"><span class="cl-k">①</span><span class="cl-v"><b>電梯</b>三段都有。</span></div>
-    <div class="cl-r"><span class="cl-k">②</span><span class="cl-v"><b>電扶梯</b>只有兩段有，而且<b>最上面那一段沒有</b>。</span></div>
-    <div class="cl-r"><span class="cl-k">③</span><span class="cl-v"><b>樓梯</b>只有兩段有，而且<b>最下面那一段沒有</b>。</span></div>
-    <div class="cl-r"><span class="cl-k">④</span><span class="cl-v">每一段路<b>至少有兩種</b>設備。</span></div>
+    <div class="cl-r"><span class="cl-k">②</span><span class="cl-v"><b>電扶梯</b>只有兩段有，而且<b>最上面那一段</b>沒有。</span></div>
+    <div class="cl-r"><span class="cl-k">③</span><span class="cl-v"><b>樓梯</b>只有兩段有，而且<b>最下面那一段</b>沒有。</span></div>
+    <div class="cl-r"><span class="cl-k">④</span><span class="cl-v">這三段，每一段<b>至少有兩種</b>設備。</span></div>
    </div>
    <div class="warn" style="margin-top:14px">表在「<b>① 空白表</b>」那一頁。
     填完把每一列的 <b>○ 的個數</b>由上往下寫成<b>三位數</b>，寫在筆記本上。</div></div>`;
@@ -2529,7 +2530,7 @@ function x2() {
 
   const ans = `<div class="card xq"><div class="rev astamp">
     <div class="lab">答案</div>
-    <div class="codeline">密碼　<b>322</b></div>
+    <div class="codeline">每一列的 ○ 個數　<b>322</b></div>
     ${sudoku(true)}
     <div class="whylist" style="margin-top:8px">
      <div class="wl">條件 2 把電扶梯的 ✗ 釘在 <b>3F→5F</b>，條件 3 把樓梯的 ✗ 釘在 <b>B4→1F</b>，其餘全部是 ○。</div>
