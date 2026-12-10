@@ -1620,6 +1620,13 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
  padding:13px 10px;text-align:center}
 .pl b{display:block;font-size:clamp(17px,2vw,30px);color:#CFE6DD;margin-bottom:6px}
 .pl span{display:block;color:#BCD2CA;line-height:1.5;font-size:clamp(13px,1.5vw,21px)}
+
+/* 關二的前提框：把規則講死，學生才不會吵 B3 */
+.prem{margin-top:13px;background:#0B1E22;border:2px solid #3E6460;border-radius:12px;padding:12px 14px}
+.prem-t{font-weight:900;color:var(--gold);margin-bottom:8px;font-size:clamp(14px,1.6vw,20px)}
+.prem-r{display:flex;gap:11px;align-items:baseline;padding:4px 0}
+.prem-k{flex:0 0 auto;min-width:72px;font-weight:900;color:#6FDCA0;font-size:clamp(13px,1.5vw,18px)}
+.prem-v{color:#CFE6DD;line-height:1.55;font-size:clamp(13px,1.5vw,18.5px)}
 </style>
 </head>
 <body>
@@ -1653,7 +1660,7 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/10 08:50</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/10 14:05</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -1755,7 +1762,7 @@ const JA=[                                   // 由上到下，景安站實際�
  ["5F","環狀線月台層","1月台 往新北產業園區　2月台 往大坪林　・　詢問處",1],
  ["3F","連通道層","洗手間（付費區內）",0],
  ["1F","大廳層","全站唯一出入口（景平路）・詢問處・售票機・驗票閘門",0],
- ["B3","通道層","地下通道",0],
+ ["B3","通道層","地下通道　・　只有樓梯，沒有電梯",0],
  ["B4","中和新蘆線上層月台層","1月台 往蘆洲・迴龍",1],
  ["B6","中和新蘆線下層月台層","2月台 往南勢角",1]];
 const JPATH=[["B4","從南勢角來的車停這裡（1月台，往蘆洲方向）"],
@@ -2568,10 +2575,10 @@ const JA_CLUE = [
   ["丙", "兩條線<b>接起來</b>的那一層在地上，而且它<b>上面還有兩層</b>。"],
   ["丁", "有一層走上去只能到<b>另一座月台</b>，到不了街上 —— 它是<b>全站最高</b>的一層。"],
   ["戊", "詢問處、閘門、<b>全站唯一的出入口</b>，都在同一層。"],
-  ["己", "剩下那一層在地下，是<b>站務室和站內通道</b>，旅客不會用到。"]
+  ["己", "剩下那一層在地下，是站內的<b>地下通道</b> —— <b>只有樓梯，沒有電梯</b>。"]
 ];
 const JA_ANS = [["6F", "連通天橋", "丁"], ["5F", "環狀線月台", "剩下的"], ["3F", "連通道層", "丙"],
-["1F", "大廳層", "戊"], ["B3", "站務室・地下通道", "己"], ["B4", "中和新蘆線 上層月台", "乙"],
+["1F", "大廳層", "戊"], ["B3", "地下通道（只有樓梯）", "己"], ["B4", "中和新蘆線 上層月台", "乙"],
 ["B6", "中和新蘆線 下層月台", "甲"]];
 
 function clueList() {
@@ -2604,16 +2611,21 @@ function x1() {
   <div class="board">${jaSVG(rev ? ["B4", "1F", "3F", "5F"] : null, rev)}</div></div>
  <div class="card"><div class="eyebrow">轉乘灣 / 02 ・ 動線推理</div><h2 class="t">垂直的轉乘</h2>
   <div class="warn" style="margin-top:12px">一位乘客從<b style="color:var(--gold)">南勢角</b>上車，要在景安轉<b style="color:var(--gold)">環狀線</b>去板橋。
-   他<b>推著嬰兒車，只能搭電梯</b>。<br><b style="color:var(--mint)">景安站沒有一部電梯能從 B4 直達 5F —— 每換一層樓就要換一部。</b></div>
+   他<b>推著嬰兒車，只能搭電梯</b>。</div>
+  <div class="prem"><div class="prem-t">景安站的電梯</div>
+   <div class="prem-r"><span class="prem-k">分三段</span><span class="prem-v">B4 ↔ 1F　／　1F ↔ 3F　／　3F ↔ 5F</span></div>
+   <div class="prem-r"><span class="prem-k">不跨段</span><span class="prem-v">沒有一部電梯跨超過一段，每一段都要換一部。</span></div>
+   <div class="prem-r"><span class="prem-k">B3</span><span class="prem-v"><b>只有樓梯，沒有電梯</b> —— 推嬰兒車的人到不了。</span></div></div>
   <div class="clues" style="margin-top:13px">
    <div class="clue"><span class="k">A</span><span class="v">他的車會停在 <b>B4 還是 B6</b>？為什麼？</span></div>
-   <div class="clue"><span class="k">B</span><span class="v">從那一層到環狀線月台，中間會經過<b>哪些有名字的樓層</b>？照順序寫。</span></div>
+   <div class="clue"><span class="k">B</span><span class="v">從那一層到環狀線月台，<b>電梯會停在哪些樓層</b>？照順序寫。</span></div>
    <div class="clue"><span class="k">C</span><span class="v">照 B 寫出來的路線，他一共要<b>搭幾段電梯</b>？</span></div></div>
   ${rev ? `<div class="rev" style="margin-top:13px"><div class="lab">答案</div>
    <div class="v" style="font-size:clamp(15px,1.8vw,21px);line-height:1.65">
    A　停 <b style="color:#F0A450">B4</b>。B6 是<b>往</b>南勢角的月台，從南勢角來的車是往蘆洲方向，停 B4。<br>
    B　<b style="color:var(--mint)">B4 → 1F → 3F → 5F</b><br>
-   C　<b style="color:var(--gold)">3 段</b>：B4→1F、1F→3F、3F→5F。每一段結束都要走出電梯、再找下一部。</div></div>` : ""}
+   C　<b style="color:var(--gold)">3 段</b>：B4→1F、1F→3F、3F→5F，每一段都要換一部電梯。<br>
+   <b style="color:#E8685A">B3 不算</b> —— 它夾在 B4 和 1F 中間，但<b>只有樓梯</b>，推嬰兒車的人到不了。</div></div>` : ""}
   ${fstamp(1)}</div></div>`;
 }
 
