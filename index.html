@@ -1627,6 +1627,44 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
 .prem-r{display:flex;gap:11px;align-items:baseline;padding:4px 0}
 .prem-k{flex:0 0 auto;min-width:72px;font-weight:900;color:#6FDCA0;font-size:clamp(13px,1.5vw,18px)}
 .prem-v{color:#CFE6DD;line-height:1.55;font-size:clamp(13px,1.5vw,18.5px)}
+
+/* 島三關一：六選三 */
+.pickt{margin-top:13px;font-weight:900;color:var(--gold);font-size:clamp(13px,1.5vw,19px)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pk{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.05);
+ border:1.6px solid #2E5852;border-radius:10px;padding:9px 11px}
+.pk-k{flex:0 0 auto;font-weight:900;color:var(--gold);font-size:clamp(15px,1.8vw,24px);line-height:1.25}
+.pk-v{color:#BCD2CA;line-height:1.45;font-size:clamp(11.5px,1.32vw,16.5px)}
+.pk-v b{color:#E9F4EF;font-size:clamp(13px,1.5vw,19px)}
+
+/* 島三關二：八個檢查點，編號跟設施寫在一起 */
+.hall{display:flex;flex-direction:column;height:100%}
+.hall-t{font-weight:900;color:#CFE6DD;font-size:clamp(17px,2.1vw,30px)}
+.hall-s{margin-top:7px;color:#9FBCB1;line-height:1.55;font-size:clamp(13px,1.5vw,20px)}
+.hall-s b{color:var(--gold)}
+.hall-g{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;align-content:start;margin-top:13px}
+.hs{display:flex;gap:11px;align-items:center;background:rgba(255,255,255,.05);
+ border:2px solid #2E5852;border-radius:12px;padding:11px 13px}
+.hs-n{flex:0 0 auto;width:clamp(34px,3.6vw,54px);height:clamp(34px,3.6vw,54px);border-radius:50%;
+ background:#F2C14E;color:#0A1512;font-weight:900;display:flex;align-items:center;
+ justify-content:center;font-size:clamp(18px,2.1vw,30px)}
+.hs-b{min-width:0}
+.hs-nm{font-weight:900;color:#E9F4EF;line-height:1.3;font-size:clamp(14px,1.65vw,24px)}
+.hs-sp{margin-top:3px;font-weight:900;color:var(--gold);line-height:1.3;font-size:clamp(13px,1.55vw,22px)}
+
+/* 島三關二 ② 驗收圖：滿版撐開 */
+.hallw{width:100%}
+.hallw svg{width:100%;height:auto;display:block}
+/* 島三關二 ① 驗收標準（滿版大字） */
+.std-t{font-weight:900;color:var(--gold);font-size:clamp(20px,2.5vw,38px)}
+.std-s{margin-top:8px;color:#9FBCB1;line-height:1.55;font-size:clamp(14px,1.65vw,24px)}
+.std-s b{color:#E9F4EF}
+.std-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.sd1{background:rgba(255,255,255,.05);border:2px solid #2E5852;border-radius:13px;padding:13px 16px}
+.sd1-k{font-weight:900;color:var(--gold);font-size:clamp(17px,2.1vw,32px)}
+.sd1-v{margin-top:4px;color:#E9F4EF;line-height:1.4;font-size:clamp(15px,1.85vw,28px)}
+.sd1-w{margin-top:4px;color:#8FB0A6;line-height:1.4;font-size:clamp(12.5px,1.5vw,21px)}
 </style>
 </head>
 <body>
@@ -1660,7 +1698,7 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/10 14:05</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/10 15:30</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2943,79 +2981,75 @@ function people(list) {
 
 /* ===== 島三 關二：驗收圖（入口 → 大廳，八個檢查點） ===== */
 function hallSVG() {
-  const dot = (n, x, y) => `<g><circle cx="${x}" cy="${y}" r="21" fill="#F2C14E"/>
-   <text x="${x}" y="${y + 9}" text-anchor="middle" font-size="26" font-weight="900" fill="#0A1512">${n}</text></g>`;
-  const tag = (x, y, w, t1, t2) => `<g><rect x="${x}" y="${y}" width="${w}" height="46" rx="7"
-    fill="#0D262A" stroke="#38666D" stroke-width="2"/>
-   <text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="16" font-weight="800" fill="#CFE6DD">${t1}</text>
-   <text x="${x + w / 2}" y="${y + 38}" text-anchor="middle" font-size="16" font-weight="900" fill="#F2C14E">${t2}</text></g>`;
-  return `<svg viewBox="0 0 980 520" role="img" aria-label="車站入口到大廳驗收圖">
-  <rect width="980" height="520" fill="#07161A" rx="10"/>
-  <text x="490" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#CFE6DD">永平站　入口 → 大廳　驗收圖</text>
-  <text x="490" y="54" text-anchor="middle" font-size="16" fill="#688A7E">八個地方都「有設施」。對照右邊的標準，哪幾個不合格？</text>
-  <!-- 地面與樓板 -->
-  <rect x="24" y="404" width="932" height="12" fill="#2A4A44"/>
-  <rect x="300" y="188" width="656" height="10" fill="#1C3A38"/>
-  <text x="150" y="438" text-anchor="middle" font-size="16" fill="#5E8A86">街上</text>
-  <text x="630" y="438" text-anchor="middle" font-size="16" fill="#5E8A86">大廳層</text>
-  <!-- ① 坡道：很陡 -->
-  <path d="M60 404 L250 300 L250 404 Z" fill="#163034" stroke="#3E7278" stroke-width="2"/>
-  ${dot("1", 96, 386)}
-  ${tag(44, 232, 176, "無障礙坡道", "坡度 1 : 4")}
-  <!-- ② 自動門 -->
-  <rect x="252" y="252" width="46" height="152" fill="#0D262A" stroke="#4E8C94" stroke-width="2.5"/>
-  ${dot("2", 275, 330)}
-  ${tag(228, 190, 150, "自動門", "淨寬 90 公分")}
-  <!-- ③ 導盲磚＋腳踏車 -->
-  <g>${[0, 1, 2, 3, 4, 5, 6, 7].map(k => `<rect x="${326 + k * 26}" y="392" width="19" height="10" rx="2" fill="#C9A227"/>`).join("")}</g>
-  <g stroke="#E8685A" stroke-width="3" fill="none">
-   <circle cx="372" cy="366" r="17"/><circle cx="416" cy="366" r="17"/>
-   <path d="M372 366 394 338 416 366M394 338h22"/>
-   <circle cx="452" cy="366" r="17"/><circle cx="496" cy="366" r="17"/>
-   <path d="M452 366 474 338 496 366M474 338h22"/></g>
-  ${dot("3", 340, 356)}
-  ${tag(356, 452, 240, "導盲磚上停了腳踏車", "整排擋住")}
-  <!-- ④ 詢問處櫃台 -->
-  <rect x="560" y="300" width="120" height="104" rx="5" fill="#123032" stroke="#4E8C94" stroke-width="2"/>
-  <rect x="548" y="292" width="144" height="13" rx="4" fill="#5FD6A0"/>
-  ${dot("4", 620, 352)}
-  ${tag(556, 222, 176, "詢問處　檯面", "高 120 公分")}
-  <!-- ⑤ 無障礙電梯 -->
-  <rect x="724" y="236" width="94" height="168" rx="6" fill="#0D262A" stroke="#5FA8E8" stroke-width="2.5"/>
-  <path d="M771 262v116M757 276l14-14 14 14M757 364l14 14 14-14" stroke="#5FA8E8" stroke-width="3" fill="none"/>
-  ${dot("5", 736, 254)}
-  ${tag(700, 452, 170, "無障礙電梯　門", "淨寬 90 公分")}
-  <!-- ⑥ 無障礙廁所：門口兩階 -->
-  <rect x="862" y="300" width="88" height="104" rx="5" fill="#123032" stroke="#4E8C94" stroke-width="2"/>
-  <path d="M848 404h14v-14h14v-14h-28z" fill="#E8685A"/>
-  ${dot("6", 906, 352)}
-  ${tag(788, 222, 184, "無障礙廁所　門口", "有 2 階")}
-  <!-- ⑦ 寬閘門 -->
-  <rect x="470" y="300" width="32" height="104" rx="4" fill="#0D262A" stroke="#4E8C94" stroke-width="2"/>
-  <rect x="534" y="300" width="32" height="104" rx="4" fill="#0D262A" stroke="#4E8C94" stroke-width="2"/>
-  ${dot("7", 518, 330)}
-  ${tag(430, 150, 176, "寬閘門　淨寬", "90 公分")}
-  <!-- ⑧ 樓層指標被廣告擋住 -->
-  <rect x="616" y="86" width="150" height="40" rx="5" fill="#0D262A" stroke="#5FD6A0" stroke-width="2"/>
-  <text x="628" y="112" font-size="16" fill="#5FD6A0">月台 ↓　出口 ↑</text>
-  <rect x="694" y="74" width="150" height="64" rx="5" fill="#8A3A33" stroke="#E8685A" stroke-width="2.5"/>
-  <text x="769" y="112" text-anchor="middle" font-size="17" font-weight="900" fill="#FFD9D4">廣告燈箱</text>
-  ${dot("8", 626, 150)}
+  const lab = (n, x, y, nm, sp, lx, ly) => `<g>
+   <line x1="${x + 150}" y1="${y + 44}" x2="${lx}" y2="${ly}"
+     stroke="#F2C14E" stroke-width="2.6" stroke-dasharray="8 6" opacity=".8"/>
+   <rect x="${x}" y="${y}" width="300" height="88" rx="13"
+     fill="#0E2429" stroke="#F2C14E" stroke-width="2.8"/>
+   <circle cx="${x + 36}" cy="${y + 44}" r="25" fill="#F2C14E"/>
+   <text x="${x + 36}" y="${y + 55}" text-anchor="middle" font-size="31" font-weight="900" fill="#0A1512">${n}</text>
+   <text x="${x + 72}" y="${y + 37}" font-size="25" font-weight="900" fill="#E9F4EF">${nm}</text>
+   <text x="${x + 72}" y="${y + 71}" font-size="25" font-weight="900" fill="#F2C14E">${sp}</text></g>`;
+  return `<svg viewBox="0 0 1600 584" role="img" aria-label="永平站入口到大廳驗收圖">
+  <rect width="1600" height="584" fill="#07161A" rx="12"/>
+
+  <!-- 大廳層 -->
+  <rect x="30" y="252" width="1540" height="12" fill="#2A4A44"/>
+  <text x="36" y="284" font-size="19" fill="#6E9289">大廳層</text>
+  <g><rect x="150" y="176" width="26" height="76" rx="4" fill="#0D262A" stroke="#4E8C94" stroke-width="2.6"/>
+   <rect x="224" y="176" width="26" height="76" rx="4" fill="#0D262A" stroke="#4E8C94" stroke-width="2.6"/>
+   <path d="M176 214h48" stroke="#5FD6A0" stroke-width="2.6" stroke-dasharray="6 4"/></g>
+  <g><rect x="552" y="186" width="118" height="66" rx="5" fill="#123032" stroke="#4E8C94" stroke-width="2.4"/>
+   <rect x="540" y="176" width="142" height="13" rx="5" fill="#5FD6A0"/></g>
+  <g><rect x="950" y="150" width="110" height="262" rx="8" fill="#0D262A" stroke="#5FA8E8" stroke-width="2.8"/>
+   <path d="M1005 186v190M989 204l16-16 16 16M989 358l16 16 16-16"
+     stroke="#5FA8E8" stroke-width="3.6" fill="none"/></g>
+  <g><rect x="1350" y="166" width="150" height="86" rx="6" fill="#123032" stroke="#4E8C94" stroke-width="2.4"/>
+   <path d="M1316 252h34v-21h22v-22h-56z" fill="#E8685A"/></g>
+
+  <!-- 街上 -->
+  <rect x="30" y="430" width="1540" height="12" fill="#2A4A44"/>
+  <text x="36" y="424" font-size="19" fill="#6E9289">街上</text>
+  <path d="M64 430 L220 352 L220 430 Z" fill="#163034" stroke="#3E7278" stroke-width="2.6"/>
+  <rect x="470" y="320" width="52" height="110" fill="#0D262A" stroke="#4E8C94" stroke-width="2.8"/>
+  <path d="M496 320v110" stroke="#4E8C94" stroke-width="2.2"/>
+  <g>${[0, 1, 2, 3, 4, 5, 6].map(k => `<rect x="${604 + k * 32}" y="414" width="24" height="13" rx="2.5" fill="#C9A227"/>`).join("")}</g>
+  <g stroke="#E8685A" stroke-width="3.6" fill="none">
+   <circle cx="646" cy="380" r="21"/><circle cx="700" cy="380" r="21"/>
+   <path d="M646 380 673 344 700 380M673 344h27"/>
+   <circle cx="750" cy="380" r="21"/><circle cx="804" cy="380" r="21"/>
+   <path d="M750 380 777 344 804 380M777 344h27"/></g>
+  <g><rect x="1150" y="306" width="174" height="48" rx="6" fill="#0D262A" stroke="#5FD6A0" stroke-width="2.6"/>
+   <text x="1162" y="338" font-size="21" fill="#5FD6A0">月台 ↓　出口 ↑</text>
+   <rect x="1242" y="298" width="176" height="64" rx="6" fill="#8A3A33" stroke="#E8685A" stroke-width="2.8"/>
+   <text x="1330" y="338" text-anchor="middle" font-size="22" font-weight="900" fill="#FFD9D4">廣告燈箱</text></g>
+
+  <!-- 標籤 -->
+  ${lab(5, 30, 30, "寬閘門", "淨寬 90 公分", 200, 176)}
+  ${lab(6, 440, 30, "詢問處　檯面", "高 120 公分", 611, 176)}
+  ${lab(7, 850, 30, "無障礙電梯　門", "淨寬 90 公分", 1005, 150)}
+  ${lab(8, 1260, 30, "無障礙廁所　門口", "有 2 階", 1425, 166)}
+  ${lab(1, 30, 468, "無障礙坡道", "坡度 1 : 4", 142, 392)}
+  ${lab(2, 400, 468, "自動門", "淨寬 90 公分", 496, 430)}
+  ${lab(3, 770, 468, "導盲磚", "停了整排腳踏車", 725, 420)}
+  ${lab(4, 1180, 468, "樓層指標", "被廣告燈箱擋住", 1330, 362)}
   </svg>`;
 }
 function hallStd() {
-  const r = (k, v) => `<div class="cl-r"><span class="cl-k">${k}</span><span class="cl-v">${v}</span></div>`;
-  return `<div class="card xq cl-card"><div class="qline">驗收標準（照這六條檢查）</div>
-   <div class="cl-g cl-2">
-    ${r("坡道", "坡度不可以比 <b>1:12</b> 陡（升高 1 公尺，要有 12 公尺長）")}
-    ${r("門・閘門", "淨寬至少 <b>80 公分</b>")}
-    ${r("櫃台", "坐輪椅的人能用的高度是 <b>75 ～ 85 公分</b>")}
-    ${r("導盲磚", "上面<b>不可以有任何東西</b>")}
-    ${r("無障礙路線", "從街上到大廳<b>全程不能有階梯</b>")}
-    ${r("指標", "<b>不可以被遮住</b>")}
-   </div></div>`;
+  const R = [["坡道", "坡度不可以比 <b>1:12</b> 陡", "升高 1 公尺，要有 12 公尺長"],
+  ["門・閘門", "淨寬至少 <b>80 公分</b>", "輪椅、嬰兒車才過得去"],
+  ["櫃台", "可及高度 <b>75 ～ 85 公分</b>", "坐輪椅的人看得到、寫得了字"],
+  ["導盲磚", "上面<b>不可以有任何東西</b>", "視障者沿著磚走"],
+  ["無障礙路線", "全程<b>不能有階梯</b>", "從街上一路到大廳"],
+  ["指標", "<b>不可以被遮住</b>", "第一次來的人要找得到"]];
+  return `<div class="std">
+   <div class="std-t">驗收標準　六條</div>
+   <div class="std-s">先一起唸一次、記下來。<b>等一下圖出來的時候，這一頁會收起來。</b></div>
+   <div class="std-g">${R.map(([k, v, w]) => `<div class="sd1">
+    <div class="sd1-k">${k}</div>
+    <div class="sd1-v">${v}</div>
+    <div class="sd1-w">${w}</div></div>`).join("")}</div></div>`;
 }
-
 /* ===== 島四 關二：月台監視器（播 20 秒，畫面自動關掉） ===== */
 let camS = 0, camTick = null;
 function camStop() { if (camTick) { clearInterval(camTick); camTick = null } }
@@ -3034,7 +3068,6 @@ function camSVG() {
    <path d="M${x - 7} 304 ${x - 11} 338M${x + 7} 304 ${x + 11} 338" stroke="${col}" stroke-width="7" stroke-linecap="round"/></g>`;
   return `<svg viewBox="0 0 980 520" role="img" aria-label="月台監視器畫面">
   <rect width="980" height="520" fill="#050E11" rx="10"/>
-  <!-- 牆面與設備 -->
   <rect x="24" y="60" width="932" height="130" fill="#0B1F24"/>
   <g><rect x="48" y="86" width="104" height="80" rx="7" fill="#17343A" stroke="#5FA8E8" stroke-width="3"/>
    <text x="100" y="118" text-anchor="middle" font-size="15" fill="#9CD2F2">緊急</text>
@@ -3043,28 +3076,23 @@ function camSVG() {
   <g><rect x="836" y="94" width="92" height="66" rx="7" fill="#2E1512" stroke="#E8685A" stroke-width="3"/>
    <circle cx="882" cy="118" r="13" fill="#E8685A"/>
    <text x="882" y="150" text-anchor="middle" font-size="14" fill="#FFC9C2">停車按鈕</text></g>
-  <!-- 月台地板與黃線 -->
   <rect x="24" y="344" width="932" height="96" fill="#12282C"/>
   <rect x="24" y="344" width="932" height="9" fill="#F2C14E"/>
   <rect x="24" y="440" width="932" height="34" fill="#070F12"/>
   <text x="490" y="464" text-anchor="middle" font-size="15" fill="#4E7470">軌道</text>
-  <!-- 候車位置 1-4 -->
   ${[1, 2, 3, 4].map((n, k) => `<g><rect x="${150 + k * 200}" y="296" width="92" height="44" rx="6"
     fill="none" stroke="#4E8C94" stroke-width="2" stroke-dasharray="7 5"/>
    <text x="${196 + k * 200}" y="326" text-anchor="middle" font-size="22" font-weight="900" fill="#7FB8B2">${n}</text></g>`).join("")}
-  <!-- 輪椅停在 3 號 -->
   <g class="camwc"><circle cx="596" cy="306" r="19" fill="none" stroke="#5FD6A0" stroke-width="4"/>
    <circle cx="596" cy="258" r="12" fill="#5FD6A0"/>
    <rect x="585" y="272" width="22" height="26" rx="6" fill="#5FD6A0"/>
    <path d="M607 290h16" stroke="#5FD6A0" stroke-width="5" stroke-linecap="round"/></g>
-  <!-- 六個站著的人：兩個越過黃線 -->
   ${man(230, "camw1", "#CFE6DD")}
   ${man(330, "camw2", "#CFE6DD")}
   ${man(760, "camw3", "#CFE6DD")}
   ${man(870, "camw1", "#CFE6DD")}
   <g transform="translate(0,74)">${man(440, "camw2", "#F0A450")}</g>
   <g transform="translate(0,74)">${man(680, "camw3", "#F0A450")}</g>
-  <!-- 進站列車 -->
   <g class="camtrain"><rect x="0" y="448" width="980" height="64" rx="8" fill="#15323A" stroke="#F0A450" stroke-width="3"/>
    ${[0, 1, 2, 3, 4].map(k => `<rect x="${60 + k * 190}" y="462" width="110" height="36" rx="4" fill="#0A1E24" stroke="#4E8C94" stroke-width="2"/>`).join("")}
    <rect x="0" y="448" width="980" height="7" fill="#F0A450"/></g>
@@ -3116,32 +3144,50 @@ const SG3 = [
   <div class="clues" style="margin-top:15px">
    <div class="clue"><span class="k">①</span><span class="v">車站有無障礙電梯，但在月台<b>最尾端</b>，從車廂走過去要三分鐘。</span></div>
    <div class="clue"><span class="k">②</span><span class="v">車站有無障礙電梯，<b>只有一部</b>，尖峰時間每次都滿。</span></div>
-   <div class="clue"><span class="k">③</span><span class="v">車站有無障礙電梯，今天<b>維修中</b>，公告貼在電梯門上。</span></div></div></div>
+   <div class="clue"><span class="k">③</span><span class="v">車站有無障礙電梯，今天<b>維修中</b>，公告貼在電梯門上。</span></div></div>
+  <div class="pickt">第三題的選項 ── 六個裡面挑三個</div>
+  <div class="pick">
+   <div class="pk"><span class="pk-k">A</span><span class="pk-v"><b>到得了</b><br>設施在走得到的距離內，不用繞一大圈</span></div>
+   <div class="pk"><span class="pk-k">B</span><span class="pk-v"><b>看起來好看</b><br>設計跟車站整體風格一致</span></div>
+   <div class="pk"><span class="pk-k">C</span><span class="pk-v"><b>用得到</b><br>需要的時候是能用的，不會壞掉或被佔住</span></div>
+   <div class="pk"><span class="pk-k">D</span><span class="pk-v"><b>數量夠多</b><br>每一層、每個方向都要有</span></div>
+   <div class="pk"><span class="pk-k">E</span><span class="pk-v"><b>事先知道</b><br>出發前就查得到能不能用</span></div>
+   <div class="pk"><span class="pk-k">F</span><span class="pk-v"><b>合乎法規</b><br>只要尺寸符合規定就算數</span></div>
+  </div></div>
  <div class="card"><div class="eyebrow">題目 ・ 全組討論，派一位說答案</div>
   ${asks(["①②③ 各<b>算不算</b>無障礙？三個都要回答。",
     "三個裡面，有一個連「<b>事先知道</b>」都做不到。是<b>哪一個</b>？",
-    "所以「真正的無障礙」要同時滿足<b>哪三個條件</b>？"])}
+    "左邊六個條件，<b>真正的無障礙</b>要同時滿足哪<b>三個</b>？寫出三個字母。"])}
   ${ansBox("答案", `三個都<b style="color:#E8685A">不算</b>，但卡住的地方不一樣：<br>
    ① 到得了，但太遠　② 到得了，但輪不到你　③ 連能不能用都事先不知道。<br>
    第二題答案是 <b style="color:var(--gold)">③</b> ——
    貼在電梯門上的維修公告，<b style="color:#E8685A">只有走到電梯前面的人看得到</b>，
    而那個人已經下不去了。<br>
-   三個條件：<b style="color:var(--mint)">到得了、用得到、事先知道</b>。`)}
+   第三題：<b style="color:var(--mint)">A、C、E</b>（到得了 ・ 用得到 ・ 事先知道）——
+   剛好就是 ①②③ 各自卡住的那一個。<br>
+   <b style="color:#E8685A">B 好看</b>：跟能不能用無關。
+   <b style="color:#E8685A">D 數量多</b>：平均分散反而更難用（島六會再談）。<br>
+   <b style="color:#E8685A">F 合乎法規</b> 最容易被選 —— 但 ① 那部電梯<b>尺寸完全合格</b>，
+   還是要走三分鐘。<b style="color:var(--gold)">法規是最低標準，不是「好用」的保證。</b>`)}
   ${gstamp(3, 0)}</div></div>`,
 
-  () => `<div class="two"><div class="card" style="padding:12px">
-  <div class="board">${hallSVG()}</div></div>
- <div class="card"><div class="eyebrow">無礙坡 / 02 ・ 驗收員上工</div><h2 class="t">八個地方，五個不合格</h2>
-  <p class="lead">八個地方都「有設施」，<b>其中五個不合格</b>。照標準一個一個檢查。</p>
-  ${hallStd()}
-  ${asks(["不合格的是<b>哪五個編號</b>？",
-    "挑一個，說出它<b>違反哪一條標準</b>。"])}
-  ${ansBox("答案", `不合格：<b style="color:#E8685A">① ③ ④ ⑥ ⑧</b>　合格：<b style="color:var(--mint)">② ⑤ ⑦</b>（淨寬都 90 公分）<br>
-   ① 1:4 太陡，輪椅推不上去　③ 導盲磚被腳踏車擋住，視障者會撞上<br>
-   ④ 檯面 120 公分，坐輪椅看不到裡面　⑥ 無障礙廁所門口有 2 階，進不去<br>
-   ⑧ 指標被廣告擋住，找不到月台<br>
-   <b style="color:var(--gold)">八個都「有」，五個「用不到」。</b>`)}
-  ${gstamp(3, 1)}</div></div>`,
+  () => {
+    const p1 = `<div class="card xq">${hallStd()}</div>`;
+    const p2 = `<div class="card xq"><div class="hallw">${hallSVG()}</div>
+   <div class="qline" style="margin-top:14px">八個地方都「有設施」，<b>其中五個不合格</b>。
+    不合格的是<b>哪五個編號</b>？全組一起核對再說。</div>
+   <div class="warn" style="margin-top:10px">標準收在<b>①</b>那一頁。想再看一次，舉手跟老師說。</div></div>`;
+    const p3 = `<div class="card xq"><div class="rev astamp"><div class="lab">答案</div>
+   <div class="v" style="font-size:clamp(15px,1.85vw,24px);line-height:1.7">
+   不合格：<b style="color:#E8685A">① ③ ④ ⑥ ⑧</b>　　合格：<b style="color:var(--mint)">② ⑤ ⑦</b>
+    （淨寬都 90 公分，超過 80 的標準）<br>
+   ① 坡道 1:4 太陡，輪椅推不上去　③ 導盲磚被腳踏車擋住，視障者會撞上<br>
+   ④ 指標被廣告擋住，第一次來的人找不到月台　⑥ 檯面 120 公分，坐輪椅看不到裡面<br>
+   ⑧ 無障礙廁所門口有 2 階，叫無障礙卻進不去<br>
+   <b style="color:var(--gold)">八個都「有」，五個「用不到」。這就是這一站的重點。</b></div></div>
+   ${gstamp(3, 1)}</div>`;
+    return xpage(p1, [p2], p3, "① 驗收標準", ["② 驗收圖 ＋ 題目"]);
+  },
 
   () => `<div class="two"><div class="card">
   <div class="eyebrow">無礙坡 / 03 ・ 看不見的</div><h2 class="t">看得出來，跟看不出來</h2>
@@ -4300,6 +4346,7 @@ function giveStamp(){
 $("#rev").onclick=()=>{rev=!rev; if(rev)giveStamp();
  /* 轉乘灣關三、關四是一題一頁，公布答案時直接跳到答案頁 */
  if(si===2&&(li===2||li===3)) xv=rev?4:1;
+ if(si===3&&li===1) xv=rev?4:1;
  render()};
 $("#stb").onclick=()=>{stampOn=!stampOn; if(stampOn)giveStamp(); render()};
 $("#fs").onclick=async()=>{try{
