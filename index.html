@@ -1462,6 +1462,11 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
 /* ===== 關卡一 線索頁 ===== */
 .cl-card{justify-content:center}
 .cl-g{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.cl-g.cl-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cl-g.cl-2 .cl-r{align-items:flex-start}
+.cl-g.cl-2 .cl-k{flex:0 0 auto;min-width:0}
+.cl-g.cl-2 .cl-v{font-size:clamp(14px,1.55vw,22px)}
+
 .cl-r{display:flex;align-items:baseline;gap:14px;padding:11px 16px;border-radius:11px;
  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
 .cl-k{flex:0 0 46px;text-align:center;white-space:nowrap;font-weight:900;font-size:clamp(20px,2.1vw,34px);line-height:1.1;color:var(--gold)}
@@ -1541,6 +1546,70 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  .shell > .mapbox > svg{flex:1 1 auto;min-height:0;height:auto}
  .shell > .mapbox .mapfoot{flex:0 0 auto}
 }
+
+.bignum{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.bignum span{flex:0 0 auto;min-width:clamp(54px,6vw,96px);text-align:center;padding:14px 6px;
+ border-radius:13px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);
+ font-weight:900;font-size:clamp(34px,4.4vw,74px);color:#E9F4EF;line-height:1}
+
+/* ============ 島三～六 新關卡 ============ */
+/* 兩枚驗收章並排（關三發兩枚） */
+.st2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st2 .stamp{margin-top:0}
+
+/* ---- 島五 關二：優先席座位 ---- */
+.strow{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:15px}
+.stcell{background:#0C2024;border:2px solid #24464A;border-radius:11px;padding:10px 2px;text-align:center}
+.stcell .stno{font-weight:800;color:#688A7E;font-size:clamp(12px,1.35vw,17px)}
+.stcell .stwho{font-weight:900;color:#3E6460;line-height:1.1;font-size:clamp(24px,3vw,46px)}
+.stcell.on{background:#12302B}
+.stcell.on .stwho{color:inherit}
+.stdoor{margin-top:7px;font-weight:800;color:var(--gold);font-size:clamp(12px,1.4vw,17px)}
+.stpg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+.stp{background:#0B1E22;border-radius:9px;padding:9px 12px;display:flex;gap:10px;align-items:baseline}
+.stp b{flex:0 0 auto;font-size:clamp(17px,2vw,26px)}
+.stp span{color:#BCD2CA;line-height:1.5;font-size:clamp(12.5px,1.45vw,17.5px)}
+
+/* ---- 島六 關二：配置表 ---- */
+.cfw{margin-top:15px;overflow:auto}
+table.cft{width:100%;border-collapse:separate;border-spacing:5px}
+table.cft th{font-weight:900;color:#9FBCB1;padding:6px 3px;font-size:clamp(12.5px,1.45vw,18px)}
+table.cft th.cfh{color:var(--gold);font-size:clamp(17px,2.1vw,28px)}
+table.cft td{text-align:center;background:#0C2024;border:2px solid #24464A;border-radius:9px;
+ padding:11px 3px;font-weight:900;color:#3E6460;font-size:clamp(19px,2.5vw,36px)}
+table.cft td.cfg{background:#13343A;border-color:#4E8C94;color:#CFE6DD}
+table.cft td.cfs{background:#12302B;border-color:#5FD6A0;color:#6FDCA0}
+table.cft.cfans{border-spacing:3px;margin:7px 0}
+table.cft.cfans td{padding:4px 3px;background:#12302B;border-color:#3E7A68;color:#9BF0C6;
+ font-size:clamp(13px,1.5vw,18px)}
+table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,18px)}
+
+/* ---- 島四 關二：月台監視器 ---- */
+.camcard{display:flex;flex-direction:column}
+.camhd{display:flex;align-items:center;gap:11px;margin-bottom:11px;font-weight:900;color:#CFE6DD;
+ font-size:clamp(15px,1.85vw,23px)}
+.camrec{width:15px;height:15px;border-radius:50%;background:#E8685A;animation:camblink 1s infinite}
+@keyframes camblink{0%,49%{opacity:1}50%,100%{opacity:.14}}
+.camct{margin-left:auto;color:var(--gold);font-weight:800;white-space:nowrap}
+.camct b{font-size:clamp(26px,3.4vw,54px);line-height:1}
+.camoffhd{color:#E8685A}
+.camoff{background:#04090B;border:2px solid #1C3236;border-radius:11px;min-height:200px;
+ display:flex;align-items:center;justify-content:center}
+.camoffx{color:#2A4A46;font-weight:900;letter-spacing:.14em;font-size:clamp(16px,2vw,27px)}
+.camgo{margin-top:13px;display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.camgo button{min-height:54px;padding:0 26px;font-weight:800;font-size:clamp(15px,1.8vw,22px)}
+.mis.railed .camscr,.mis.railed .camoff{flex:1 1 auto;min-height:0}
+/* 畫面裡的人會晃、列車最後才進站 */
+.camw1{animation:camsw1 3.4s ease-in-out infinite}
+.camw2{animation:camsw2 4.6s ease-in-out infinite}
+.camw3{animation:camsw3 5.2s ease-in-out infinite}
+@keyframes camsw1{0%,100%{transform:translateX(0)}50%{transform:translateX(28px)}}
+@keyframes camsw2{0%,100%{transform:translateX(0)}50%{transform:translateX(-34px)}}
+@keyframes camsw3{0%,100%{transform:translateX(0)}50%{transform:translateX(20px)}}
+.camwc{animation:camwcm 6s ease-in-out infinite}
+@keyframes camwcm{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+.camtrain{animation:camtr 20s linear forwards}
+@keyframes camtr{0%,62%{transform:translateX(1020px)}100%{transform:translateX(0)}}
 </style>
 </head>
 <body>
@@ -1574,7 +1643,7 @@ h2.t .tsub{display:block;font-size:clamp(14px,1.6vw,24px);font-weight:700;
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/07 14:23</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/09 11:30</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2702,6 +2771,13 @@ function gstamp(i, k) {
    <div class="d">${t.digit}</div></div>`
     : `<div class="warn" style="margin-top:14px">核對、給完分之後，老師按「發驗收章」。答案最後一題一題對。</div>`;
 }
+function gstamp2(i, a, b) {
+  const t = tagsOf(i), x = t[a], y = t[b];
+  return stOn() ? `<div class="st2" style="margin-top:14px">
+   <div class="stamp astamp"><div class="n">驗收章 ・ ${esc(x.name)}</div><div class="d">${x.digit}</div></div>
+   <div class="stamp astamp"><div class="n">驗收章 ・ ${esc(y.name)}</div><div class="d">${y.digit}</div></div></div>`
+    : `<div class="warn" style="margin-top:14px">這一關有<b>兩枚</b>驗收章。核對、給完分之後，老師按「發驗收章」。</div>`;
+}
 function ansBox(lab, html) {
   return rev ? `<div class="rev" style="margin-top:13px"><div class="lab">${esc(lab)}</div>
    <div class="v" style="font-size:clamp(14.5px,1.7vw,20px);line-height:1.7">${html}</div></div>` : "";
@@ -2710,7 +2786,109 @@ function asks(list) {
   return `<div class="clues" data-seq="1" style="margin-top:13px">${list.map((t, k) =>
     `<div class="clue"><span class="k">${k + 1}</span><span class="v">${t}</span></div>`).join("")}</div>`;
 }
-/* 通用 FINAL 密碼門 */
+
+/* ===== 每座島一種鎖：共用的鍵盤殼 ===== */
+function lockPad(i, title, body, hint) {
+  return `<div class="two"><div class="card f5l">
+   <div class="qline">${title}</div>
+   ${body}</div>
+  <div class="card"><div class="eyebrow">輸入密碼</div>
+   <div class="lk" id="lk">${mask(4)}</div>
+   <div class="pad">${[1,2,3,4,5,6,7,8,9,"清除",0,"輸入"].map(k =>
+     `<button data-k="${k}" ${k === "輸入" ? 'class="pri"' : ""}>${k}</button>`).join("")}</div>
+   <div id="bm" class="warn" style="margin-top:12px;display:none"></div>
+   ${rev ? `<div class="rev astamp"><div class="lab">答案</div>
+     <div class="codeline"><b>${D.sets[i] ? D.sets[i].boss : ""}</b></div>
+     <div class="whylist">${hint.map(x => `<div class="wl">${x}</div>`).join("")}</div></div>` : ""}
+  </div></div>`;
+}
+function lkCard(list) {
+  return `<div class="cl-g" style="margin-top:13px">${list.map(([k, v]) =>
+    `<div class="cl-r"><span class="cl-k">${k}</span><span class="cl-v">${v}</span></div>`).join("")}</div>`;
+}
+/* 四枚章，數字全部看得見（排序交給各島自己的鎖） */
+function openTags(i) {
+  return `<div class="stamps" style="margin:15px 0 4px">${tagsOf(i).map(t =>
+    `<div class="stamp"><div class="n">${esc(t.name)}</div><div class="d">${t.digit}</div></div>`).join("")}</div>`;
+}
+
+function openTagsShuf(i) {
+  return `<div class="stamps" style="margin:15px 0 4px">${shufBy(tagsOf(i).slice(), "ot" + setI + i).map(t =>
+    `<div class="stamp"><div class="n">${esc(t.name)}</div><div class="d">${t.digit}</div></div>`).join("")}</div>`;
+}
+
+/* ---- 03 無礙坡：邏輯格子，四條線索排出唯一順序 ---- */
+function finalLogic(i, lead) {
+  const T = tagsOf(i), [a, b, c, d] = T.map(t => t.name);
+  const cl = shufBy([
+    ["①", `<b>${esc(a)}</b> 不在最後一個。`],
+    ["②", `<b>${esc(b)}</b> 緊接在 <b>${esc(a)}</b> 的後面。`],
+    ["③", `<b>${esc(d)}</b> 排在 <b>${esc(c)}</b> 的後面。`],
+    ["④", `第一個<b>不是</b> <b>${esc(c)}</b>。`]
+  ], "lg" + setI + i);
+  return lockPad(i, lead + `四條線索只有<b>一種</b>排法排得出來。排好之後，把數字由左到右讀成四位數。`,
+    openTags(i) + lkCard(cl) +
+    `<div class="warn" style="margin-top:11px">先用刪去法決定第一個是誰，剩下的就定了。</div>`,
+    [`順序是 <b>${esc(a)} → ${esc(b)} → ${esc(c)} → ${esc(d)}</b>`,
+     `②把 ${esc(a)}${esc(b)} 綁成一塊；④排掉 ${esc(c)} 開頭；①把 ${esc(a)} 推到前面 —— 只剩這一種。`]);
+}
+
+/* ---- 04 偵查丘：六位數裡有兩位是假的 ---- */
+function finalSpot(i, lead) {
+  const T = tagsOf(i), real = T.map(t => +t.digit);
+  const pool = [1,2,3,4,5,6,7,8,9].filter(x => real.indexOf(x) < 0);
+  const r = rng(991 + setI * 37 + i * 101);
+  const fake = sh(pool.slice(), r).slice(0, 2);
+  const pos = sh([0,1,2,3,4,5], r).slice(0, 2).sort((x, y) => x - y);
+  const out = []; let fi = 0, ri = 0;
+  for (let k = 0; k < 6; k++) out.push(pos.indexOf(k) >= 0 ? fake[fi++] : real[ri++]);
+  return lockPad(i, lead + `下面這組<b>六位數</b>被動過手腳 —— 多塞了<b>兩位</b>假的。`,
+    openTags(i) +
+    `<div class="bignum">${out.map(v => `<span>${v}</span>`).join("")}</div>
+     <div class="warn" style="margin-top:12px">假的那兩位，<b>不在任何一枚驗收章上</b>。
+      把它們劃掉，剩下四位<b>照原本的左右順序</b>讀出來。</div>`,
+    [`假的是 <b>${fake.join(" 和 ")}</b>（四枚章上都沒有）`,
+     `劃掉之後剩 <b>${real.join("")}</b>`]);
+}
+
+/* ---- 05 讓座廣場：四個情境配回四枚章 ---- */
+function finalNeed(i, lead) {
+  const Q = [
+    ["①", "捷運上有位孕婦走進來，肚子很明顯，旁邊的人馬上站起來讓位。"],
+    ["②", "一位大哥看起來好好的，其實剛開完刀。他站了十站，沒有人發現。"],
+    ["③", "你不確定前面那位要不要坐，猶豫了一下，還是開口問了一句。"],
+    ["④", "整排優先席空著，沒有人去坐 —— 因為大家都知道那是留給需要的人。"]
+  ];
+  return lockPad(i, lead + `四個情境，各對應<b>一枚驗收章</b>。
+    照 <b>①②③④</b> 的順序把對應的數字讀成四位數。`,
+    `<div class="cl-g" style="margin-top:12px">${Q.map(([k, v]) =>
+      `<div class="cl-r"><span class="cl-k">${k}</span><span class="cl-v">${v}</span></div>`).join("")}</div>
+     ${openTagsShuf(i)}
+     <div class="warn" style="margin-top:10px">四枚章的順序是<b>打散的</b>，要自己配。</div>`,
+    [`① 看得出來的　② 看不出來的　③ 問一句　④ 不問也可以`,
+     `②最難配，也最重要 —— <b>有一半的人，你看不出來</b>。`,
+     `④不是冷漠，是最成熟的那一步：不用問，空著就是。`]);
+}
+
+/* ---- 06 中央車站：四條回顧，配回四枚章 ---- */
+function finalRecall(i, lead) {
+  const T = tagsOf(i);
+  const Q = [
+    ["①", "指標村：你們發現「廁所」和「無障礙廁所」被換掉了。那是在做什麼？"],
+    ["②", "碼頭的四封信：你們讀完才知道他們為什麼被擋住。那是在做什麼？"],
+    ["③", "轉乘灣：你們查出電梯斷在哪一段。那是在做什麼？"],
+    ["④", "永平站提案：你們寫下「這裡應該要加什麼」。那是在做什麼？"]
+  ];
+  return lockPad(i, lead + `四條回顧，各對應一枚驗收章。<b>照 ①②③④ 的順序</b>把數字讀成四位數。`,
+    `<div class="cl-g" style="margin-top:12px">${Q.map(([k, v]) =>
+      `<div class="cl-r"><span class="cl-k">${k}</span><span class="cl-v">${v}</span></div>`).join("")}</div>
+     ${openTagsShuf(i)}
+     <div class="warn" style="margin-top:10px">這一題不看螢幕也答得出來 —— 六週都在做這四件事。</div>`,
+    [`① 觀察　② 同理　③ 解謎　④ 改造`,
+     `這就是這門課的四個動作，順序也是你們走過來的順序。`]);
+}
+
+/* 通用 FINAL 密碼門（01、02 仍用這個） */
 function finalView(i, lead, order) {
   const sw = tagsOf(i).slice().sort((a, b) => a.level - b.level);
   return `<div class="two"><div class="card"><div class="eyebrow">${esc(S[i].t)} ・ FINAL</div>
@@ -2735,90 +2913,238 @@ function people(list) {
   ).join("")}</div>`;
 }
 
+
+/* ===== 島三 關二：驗收圖（入口 → 大廳，八個檢查點） ===== */
+function hallSVG() {
+  const dot = (n, x, y) => `<g><circle cx="${x}" cy="${y}" r="21" fill="#F2C14E"/>
+   <text x="${x}" y="${y + 9}" text-anchor="middle" font-size="26" font-weight="900" fill="#0A1512">${n}</text></g>`;
+  const tag = (x, y, w, t1, t2) => `<g><rect x="${x}" y="${y}" width="${w}" height="46" rx="7"
+    fill="#0D262A" stroke="#38666D" stroke-width="2"/>
+   <text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="16" font-weight="800" fill="#CFE6DD">${t1}</text>
+   <text x="${x + w / 2}" y="${y + 38}" text-anchor="middle" font-size="16" font-weight="900" fill="#F2C14E">${t2}</text></g>`;
+  return `<svg viewBox="0 0 980 520" role="img" aria-label="車站入口到大廳驗收圖">
+  <rect width="980" height="520" fill="#07161A" rx="10"/>
+  <text x="490" y="30" text-anchor="middle" font-size="21" font-weight="900" fill="#CFE6DD">永平站　入口 → 大廳　驗收圖</text>
+  <text x="490" y="54" text-anchor="middle" font-size="16" fill="#688A7E">八個地方都「有設施」。對照右邊的標準，哪幾個不合格？</text>
+  <!-- 地面與樓板 -->
+  <rect x="24" y="404" width="932" height="12" fill="#2A4A44"/>
+  <rect x="300" y="188" width="656" height="10" fill="#1C3A38"/>
+  <text x="150" y="438" text-anchor="middle" font-size="16" fill="#5E8A86">街上</text>
+  <text x="630" y="438" text-anchor="middle" font-size="16" fill="#5E8A86">大廳層</text>
+  <!-- ① 坡道：很陡 -->
+  <path d="M60 404 L250 300 L250 404 Z" fill="#163034" stroke="#3E7278" stroke-width="2"/>
+  ${dot("1", 96, 386)}
+  ${tag(44, 232, 176, "無障礙坡道", "坡度 1 : 4")}
+  <!-- ② 自動門 -->
+  <rect x="252" y="252" width="46" height="152" fill="#0D262A" stroke="#4E8C94" stroke-width="2.5"/>
+  ${dot("2", 275, 330)}
+  ${tag(228, 190, 150, "自動門", "淨寬 90 公分")}
+  <!-- ③ 導盲磚＋腳踏車 -->
+  <g>${[0, 1, 2, 3, 4, 5, 6, 7].map(k => `<rect x="${326 + k * 26}" y="392" width="19" height="10" rx="2" fill="#C9A227"/>`).join("")}</g>
+  <g stroke="#E8685A" stroke-width="3" fill="none">
+   <circle cx="372" cy="366" r="17"/><circle cx="416" cy="366" r="17"/>
+   <path d="M372 366 394 338 416 366M394 338h22"/>
+   <circle cx="452" cy="366" r="17"/><circle cx="496" cy="366" r="17"/>
+   <path d="M452 366 474 338 496 366M474 338h22"/></g>
+  ${dot("3", 340, 356)}
+  ${tag(356, 452, 240, "導盲磚上停了腳踏車", "整排擋住")}
+  <!-- ④ 詢問處櫃台 -->
+  <rect x="560" y="300" width="120" height="104" rx="5" fill="#123032" stroke="#4E8C94" stroke-width="2"/>
+  <rect x="548" y="292" width="144" height="13" rx="4" fill="#5FD6A0"/>
+  ${dot("4", 620, 352)}
+  ${tag(556, 222, 176, "詢問處　檯面", "高 120 公分")}
+  <!-- ⑤ 無障礙電梯 -->
+  <rect x="724" y="236" width="94" height="168" rx="6" fill="#0D262A" stroke="#5FA8E8" stroke-width="2.5"/>
+  <path d="M771 262v116M757 276l14-14 14 14M757 364l14 14 14-14" stroke="#5FA8E8" stroke-width="3" fill="none"/>
+  ${dot("5", 736, 254)}
+  ${tag(700, 452, 170, "無障礙電梯　門", "淨寬 90 公分")}
+  <!-- ⑥ 無障礙廁所：門口兩階 -->
+  <rect x="862" y="300" width="88" height="104" rx="5" fill="#123032" stroke="#4E8C94" stroke-width="2"/>
+  <path d="M848 404h14v-14h14v-14h-28z" fill="#E8685A"/>
+  ${dot("6", 906, 352)}
+  ${tag(788, 222, 184, "無障礙廁所　門口", "有 2 階")}
+  <!-- ⑦ 寬閘門 -->
+  <rect x="470" y="300" width="32" height="104" rx="4" fill="#0D262A" stroke="#4E8C94" stroke-width="2"/>
+  <rect x="534" y="300" width="32" height="104" rx="4" fill="#0D262A" stroke="#4E8C94" stroke-width="2"/>
+  ${dot("7", 518, 330)}
+  ${tag(430, 150, 176, "寬閘門　淨寬", "90 公分")}
+  <!-- ⑧ 樓層指標被廣告擋住 -->
+  <rect x="616" y="86" width="150" height="40" rx="5" fill="#0D262A" stroke="#5FD6A0" stroke-width="2"/>
+  <text x="628" y="112" font-size="16" fill="#5FD6A0">月台 ↓　出口 ↑</text>
+  <rect x="694" y="74" width="150" height="64" rx="5" fill="#8A3A33" stroke="#E8685A" stroke-width="2.5"/>
+  <text x="769" y="112" text-anchor="middle" font-size="17" font-weight="900" fill="#FFD9D4">廣告燈箱</text>
+  ${dot("8", 626, 150)}
+  </svg>`;
+}
+function hallStd() {
+  const r = (k, v) => `<div class="cl-r"><span class="cl-k">${k}</span><span class="cl-v">${v}</span></div>`;
+  return `<div class="card xq cl-card"><div class="qline">驗收標準（照這六條檢查）</div>
+   <div class="cl-g cl-2">
+    ${r("坡道", "坡度不可以比 <b>1:12</b> 陡（升高 1 公尺，要有 12 公尺長）")}
+    ${r("門・閘門", "淨寬至少 <b>80 公分</b>")}
+    ${r("櫃台", "坐輪椅的人能用的高度是 <b>75 ～ 85 公分</b>")}
+    ${r("導盲磚", "上面<b>不可以有任何東西</b>")}
+    ${r("無障礙路線", "從街上到大廳<b>全程不能有階梯</b>")}
+    ${r("指標", "<b>不可以被遮住</b>")}
+   </div></div>`;
+}
+
+/* ===== 島四 關二：月台監視器（播 20 秒，畫面自動關掉） ===== */
+let camS = 0, camTick = null;
+function camStop() { if (camTick) { clearInterval(camTick); camTick = null } }
+function camRun() {
+  camStop(); let t = 20;
+  camTick = setInterval(() => {
+    t--; const n = $("#camc");
+    if (!n) { camStop(); return }
+    n.textContent = t < 0 ? 0 : t;
+    if (t <= 0) { camStop(); camS = 2; render() }
+  }, 1000);
+}
+function camSVG() {
+  const man = (x, cls, col) => `<g class="${cls}"><circle cx="${x}" cy="248" r="13" fill="${col}"/>
+   <rect x="${x - 11}" y="264" width="22" height="40" rx="8" fill="${col}"/>
+   <path d="M${x - 7} 304 ${x - 11} 338M${x + 7} 304 ${x + 11} 338" stroke="${col}" stroke-width="7" stroke-linecap="round"/></g>`;
+  return `<svg viewBox="0 0 980 520" role="img" aria-label="月台監視器畫面">
+  <rect width="980" height="520" fill="#050E11" rx="10"/>
+  <!-- 牆面與設備 -->
+  <rect x="24" y="60" width="932" height="130" fill="#0B1F24"/>
+  <g><rect x="48" y="86" width="104" height="80" rx="7" fill="#17343A" stroke="#5FA8E8" stroke-width="3"/>
+   <text x="100" y="118" text-anchor="middle" font-size="15" fill="#9CD2F2">緊急</text>
+   <text x="100" y="140" text-anchor="middle" font-size="15" fill="#9CD2F2">對講機</text>
+   <circle cx="100" cy="156" r="5" fill="#5FA8E8"/></g>
+  <g><rect x="836" y="94" width="92" height="66" rx="7" fill="#2E1512" stroke="#E8685A" stroke-width="3"/>
+   <circle cx="882" cy="118" r="13" fill="#E8685A"/>
+   <text x="882" y="150" text-anchor="middle" font-size="14" fill="#FFC9C2">停車按鈕</text></g>
+  <!-- 月台地板與黃線 -->
+  <rect x="24" y="344" width="932" height="96" fill="#12282C"/>
+  <rect x="24" y="344" width="932" height="9" fill="#F2C14E"/>
+  <rect x="24" y="440" width="932" height="34" fill="#070F12"/>
+  <text x="490" y="464" text-anchor="middle" font-size="15" fill="#4E7470">軌道</text>
+  <!-- 候車位置 1-4 -->
+  ${[1, 2, 3, 4].map((n, k) => `<g><rect x="${150 + k * 200}" y="296" width="92" height="44" rx="6"
+    fill="none" stroke="#4E8C94" stroke-width="2" stroke-dasharray="7 5"/>
+   <text x="${196 + k * 200}" y="326" text-anchor="middle" font-size="22" font-weight="900" fill="#7FB8B2">${n}</text></g>`).join("")}
+  <!-- 輪椅停在 3 號 -->
+  <g class="camwc"><circle cx="596" cy="306" r="19" fill="none" stroke="#5FD6A0" stroke-width="4"/>
+   <circle cx="596" cy="258" r="12" fill="#5FD6A0"/>
+   <rect x="585" y="272" width="22" height="26" rx="6" fill="#5FD6A0"/>
+   <path d="M607 290h16" stroke="#5FD6A0" stroke-width="5" stroke-linecap="round"/></g>
+  <!-- 六個站著的人：兩個越過黃線 -->
+  ${man(230, "camw1", "#CFE6DD")}
+  ${man(330, "camw2", "#CFE6DD")}
+  ${man(760, "camw3", "#CFE6DD")}
+  ${man(870, "camw1", "#CFE6DD")}
+  <g transform="translate(0,74)">${man(440, "camw2", "#F0A450")}</g>
+  <g transform="translate(0,74)">${man(680, "camw3", "#F0A450")}</g>
+  <!-- 進站列車 -->
+  <g class="camtrain"><rect x="0" y="448" width="980" height="64" rx="8" fill="#15323A" stroke="#F0A450" stroke-width="3"/>
+   ${[0, 1, 2, 3, 4].map(k => `<rect x="${60 + k * 190}" y="462" width="110" height="36" rx="4" fill="#0A1E24" stroke="#4E8C94" stroke-width="2"/>`).join("")}
+   <rect x="0" y="448" width="980" height="7" fill="#F0A450"/></g>
+  </svg>`;
+}
+
+/* ===== 島五 關二：優先席座位推理 ===== */
+const SEATP = [["甲", "七十五歲的阿嬤", "#F2C14E"], ["乙", "二十歲，剛動完膝蓋手術", "#5FA8E8"],
+["丙", "懷孕兩個月，看不出來", "#E8685A"], ["丁", "四十歲，提著很重的行李", "#C08A5E"],
+["戊", "十五歲，昨天打球扭到腳", "#5FD6A0"], ["己", "三十歲，心臟病發作過", "#B48AE8"]];
+const SEATA = ["甲", "己", "丙", "乙", "丁", "戊"];
+function seatRow(show) {
+  return `<div class="strow">${[0, 1, 2, 3, 4, 5].map(k => {
+    const who = show ? SEATA[k] : "";
+    const c = show ? (SEATP.find(p => p[0] === who) || [, , "#6FDCA0"])[2] : "#2E4F4A";
+    return `<div class="stcell${show ? " on" : ""}" style="${show ? "border-color:" + c + ";color:" + c : ""}">
+     <div class="stno">${k + 1}</div><div class="stwho">${who || "？"}</div></div>`;
+  }).join("")}</div>
+  <div class="stdoor">← 車門在這一邊</div>`;
+}
+function seatPeople() {
+  return `<div class="stpg">${SEATP.map(([k, t, c]) =>
+    `<div class="stp" style="border-left:4px solid ${c}">
+     <b style="color:${c}">${k}</b><span>${esc(t)}</span></div>`).join("")}</div>`;
+}
+
+/* ===== 島六 關二：永平站配置表（4×4，每行每列都不重複） ===== */
+const CFD = ["北", "東", "南", "西"];
+const CFC = ["無障礙電梯", "無障礙坡道", "詢問處", "無障礙廁所"];
+const CFV = ["1F", "B1", "B2", "B3"];
+const CFA = [[2, 0, 3, 1], [3, 1, 2, 0], [0, 3, 1, 2], [1, 2, 0, 3]];
+const CFG = [[0, 0], [1, 1], [2, 1], [2, 2], [3, 3], [0, 3]];
+function cfTable(show) {
+  const given = (i, j) => CFG.some(g => g[0] === i && g[1] === j);
+  return `<div class="cfw"><table class="cft"><thead><tr><th class="cfh">出口</th>
+   ${CFC.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>
+   ${CFD.map((d, i) => `<tr><th class="cfh">${d}</th>
+    ${CFC.map((_, j) => {
+    const g = given(i, j), v = CFV[CFA[i][j]];
+    return `<td class="${g ? "cfg" : show ? "cfs" : ""}">${g || show ? v : "？"}</td>`;
+  }).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
 /* ===================== 03 無礙坡 ===================== */
 const SG3 = [
   () => `<div class="two"><div class="card">
-  <div class="eyebrow">無礙坡 / 01 ・ 回頭看</div><h2 class="t">四封信，現在看得懂了</h2>
-  ${prop("打開信封","四封信卡　甲乙丙丁","碼頭那四張，再拿出來一次。")}
-  <p class="lead">碼頭那四封信，你們那時候只知道「他們被擋住」。走過指標村和轉乘灣之後，再看一次。</p>
-  ${people([["甲　懷孕七個月的媽媽", "", "#E8685A"],
-  ["乙　坐輪椅的大哥哥", "", "#5FA8E8"],
-  ["丙　七十八歲的阿公", "", "#F0A450"],
-  ["丁　推嬰兒車的爸爸", "", "#5FD6A0"]])}
-  <div class="warn" style="margin-top:12px">細節在卡片上。這一輪要配的是<b>設施的名稱</b>，設施卡也拿出來。</div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["四個人<b>各需要哪一項設施</b>？用指標村學過的名稱寫。",
-    "這四項設施，景安站<b>有沒有</b>？",
-    "既然都有，為什麼他們還是被擋住？<b>問題出在哪裡</b>？"])}
-  <div class="warn" style="margin-top:13px">提示：不是「有沒有」的問題。</div>
-  ${ansBox("答案", `碼頭那一輪只能各配一張，答案是
-   <b style="color:var(--mint)">甲乙丁 → 無障礙電梯，丙 → 詢問處</b>。<br>
-   這一輪可以寫得更細：大哥哥上車還需要<b style="color:var(--mint)">輪椅候車位置</b>，
-   阿公除了詢問處，還需要<b style="color:var(--mint)">看得懂的指標</b>。<br>
-   這些東西景安站<b>全都有</b>。<br>
-   <b style="color:var(--gold)">問題是：數量不夠、位置太遠、或是看不懂。有，不等於用得到。</b>`)}
-  ${gstamp(3, 0)}</div></div>`,
-
-  () => `<div class="two"><div class="card">
-  <div class="eyebrow">無礙坡 / 02 ・ 判斷</div><h2 class="t">這樣算無障礙嗎？</h2>
-  <p class="lead">三個狀況。每一個都「有設施」。全組討論，每一題回答<b>算</b>或<b>不算</b>，並寫理由。</p>
+  <div class="eyebrow">無礙坡 / 01 ・ 判斷</div><h2 class="t">這樣算無障礙嗎？</h2>
+  <p class="lead">三個狀況。每一個都「有設施」。全組討論，每一題回答<b>算</b>或<b>不算</b>，並說出理由。</p>
   <div class="clues" style="margin-top:15px">
    <div class="clue"><span class="k">①</span><span class="v">車站有無障礙電梯，但在月台<b>最尾端</b>，從車廂走過去要三分鐘。</span></div>
    <div class="clue"><span class="k">②</span><span class="v">車站有無障礙電梯，<b>只有一部</b>，尖峰時間每次都滿。</span></div>
    <div class="clue"><span class="k">③</span><span class="v">車站有無障礙電梯，今天<b>維修中</b>，公告貼在電梯門上。</span></div></div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["①②③ 各<b>算不算</b>無障礙？為什麼？",
-    "③ 的公告貼在電梯門上 —— 什麼人<b>看不到</b>這張公告？",
-    "你們覺得「真正的無障礙」要滿足<b>哪三個條件</b>？"])}
-  ${ansBox("討論方向（沒有標準答案）", `這三題都可以說「有設施」，但都讓人到不了。<br>
-   ③ 最狠：貼在電梯門上的維修公告，<b style="color:#E8685A">只有走到電梯前面的人看得到</b> ——
+ <div class="card"><div class="eyebrow">題目 ・ 全組討論，派一位說答案</div>
+  ${asks(["①②③ 各<b>算不算</b>無障礙？三個都要回答。",
+    "三個裡面，有一個連「<b>事先知道</b>」都做不到。是<b>哪一個</b>？",
+    "所以「真正的無障礙」要同時滿足<b>哪三個條件</b>？"])}
+  ${ansBox("答案", `三個都<b style="color:#E8685A">不算</b>，但卡住的地方不一樣：<br>
+   ① 到得了，但太遠　② 到得了，但輪不到你　③ 連能不能用都事先不知道。<br>
+   第二題答案是 <b style="color:var(--gold)">③</b> ——
+   貼在電梯門上的維修公告，<b style="color:#E8685A">只有走到電梯前面的人看得到</b>，
    而那個人已經下不去了。<br>
-   常見的三個條件：<b style="color:var(--mint)">到得了、用得到、事先知道</b>。`)}
+   三個條件：<b style="color:var(--mint)">到得了、用得到、事先知道</b>。`)}
+  ${gstamp(3, 0)}</div></div>`,
+
+  () => `<div class="two"><div class="card" style="padding:12px">
+  <div class="board">${hallSVG()}</div></div>
+ <div class="card"><div class="eyebrow">無礙坡 / 02 ・ 驗收員上工</div><h2 class="t">八個地方，五個不合格</h2>
+  <p class="lead">八個地方都「有設施」，<b>其中五個不合格</b>。照標準一個一個檢查。</p>
+  ${hallStd()}
+  ${asks(["不合格的是<b>哪五個編號</b>？",
+    "挑一個，說出它<b>違反哪一條標準</b>。"])}
+  ${ansBox("答案", `不合格：<b style="color:#E8685A">① ③ ④ ⑥ ⑧</b>　合格：<b style="color:var(--mint)">② ⑤ ⑦</b>（淨寬都 90 公分）<br>
+   ① 1:4 太陡，輪椅推不上去　③ 導盲磚被腳踏車擋住，視障者會撞上<br>
+   ④ 檯面 120 公分，坐輪椅看不到裡面　⑥ 無障礙廁所門口有 2 階，進不去<br>
+   ⑧ 指標被廣告擋住，找不到月台<br>
+   <b style="color:var(--gold)">八個都「有」，五個「用不到」。</b>`)}
   ${gstamp(3, 1)}</div></div>`,
 
   () => `<div class="two"><div class="card">
   <div class="eyebrow">無礙坡 / 03 ・ 看不見的</div><h2 class="t">看得出來，跟看不出來</h2>
-  ${prop("打開信封","人物卡　A 到 J　共十張","卡上沒寫他是誰，只有他說的話。")}
-  <p class="lead">十張卡，上面<b>只有他說的話</b>，沒有寫他是誰。先推出這個人是誰，再分成三堆。</p>
-  <div class="clues" style="margin-top:14px">
+  <p class="lead">十個人在捷運上，每個人只說了<b>一句話</b>，沒說自己是誰。
+   先推出他是誰，再分成三堆。</p>
+  <div class="clues" style="margin-top:12px">
+   ${[["A", "我這樣站久了，腳會痛，要靠東西撐。"], ["B", "我肚子已經很大了。"],
+   ["C", "我要一直扶著車子，不然它會滑走。"], ["D", "我本來就坐著，但我需要地方停。"],
+   ["E", "我前天開完刀，傷口不能用力。"], ["F", "我站久一點就會喘。"],
+   ["G", "我才兩個月，還看不出來。"], ["H", "我一站起來就天旋地轉。"],
+   ["I", "我剛跑完一千六百公尺。"], ["J", "我手上兩杯飲料，沒有手扶。"]]
+    .map(([k, t]) => `<div class="clue"><span class="k">${k}</span><span class="v">${esc(t)}</span></div>`).join("")}
+  </div></div>
+ <div class="card"><div class="eyebrow">題目 ・ 全組討論，派一位說答案</div>
+  <div class="clues" style="margin-top:2px">
    <div class="clue"><span class="k">1</span><span class="v">看一眼就知道他需要座位的</span></div>
    <div class="clue"><span class="k">2</span><span class="v">需要座位，但<b style="color:var(--gold)">看不出來</b>的</span></div>
    <div class="clue"><span class="k">3</span><span class="v">其實<b style="color:#E8685A">不需要</b>座位的</span></div></div>
-  <div class="ask" style="margin-top:13px">第三堆有幾張，先不告訴你們。</div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["每一張卡<b>這個人是誰</b>？十張都要寫。",
-    "分成三堆，寫下<b>各堆有哪幾個字母</b>。",
-    "第三堆為什麼不需要？跟前面兩堆<b>差在哪裡</b>？",
-    "看不出來的那一堆，他們想坐下的時候會遇到什麼？"])}
-  ${ansBox("答案", `看得出來：<b style="color:var(--mint)">A 拄拐杖、B 懷孕七個月、C 推嬰兒車、D 坐輪椅</b><br>
-   看不出來：<b style="color:var(--gold)">E 剛開完刀、F 心臟不好、G 懷孕兩個月、H 長期暈眩</b><br>
-   不需要：<b style="color:#E8685A">I 剛跑完步、J 提飲料</b> —— 會累、不方便，但身體沒有狀況。<br>
+  ${asks(["三堆<b>各有哪幾個字母</b>？十個都要分完。",
+    "「需要，但看不出來」那一堆<b>有幾個人</b>？",
+    "第三堆為什麼不需要？跟前面兩堆<b>差在哪裡</b>？"])}
+  ${ansBox("答案", `看得出來：<b style="color:var(--mint)">A 拄拐杖　B 懷孕七個月　C 推嬰兒車　D 坐輪椅</b><br>
+   看不出來：<b style="color:var(--gold)">E 剛開完刀　F 心臟不好　G 懷孕兩個月　H 長期暈眩</b> ──
+   第二題答案是 <b style="color:var(--gold)">4 個</b>。<br>
+   不需要：<b style="color:#E8685A">I 剛跑完步　J 提飲料</b> —— 會累、不方便，但身體沒有狀況。<br>
    <b style="color:#E8685A">八個真的需要的人裡面，有一半你看不出來。</b>下一站會接著講這件事。`)}
-  ${gstamp(3, 2)}</div></div>`,
+  ${gstamp2(3, 2, 3)}</div></div>`,
 
-  () => `<div class="two"><div class="card">
-  <div class="eyebrow">無礙坡 / 04 ・ 完整的一條路</div><h2 class="t">一個環節斷掉，整條路就斷了</h2>
-  <p class="lead">坐輪椅的大哥哥，要從家門口搭捷運到醫院。<br>
-   請把他<b>從街上到坐上車</b>會用到的設施，照順序全部列出來。</p>
-  <div class="warn" style="margin-top:14px">少寫一個，他就到不了。至少要寫出五個環節。</div>
-  <div class="ask" style="margin-top:12px">寫完之後，在其中一個環節上畫 ✕ ——
-   假設那一個今天壞了，他會卡在哪裡？</div></div>
- <div class="card"><div class="eyebrow">可以參考的名稱</div>
-  <p class="lead" style="margin-top:6px;font-size:clamp(13.5px,1.6vw,18px)">
-   無障礙坡道　・　出入口　・　無障礙電梯　・　詢問處　・　驗票閘門（寬閘門）<br>
-   ・　月台　・　輪椅候車位置　・　列車與月台的間隙</p>
-  ${ansBox("一種走法", `<b style="color:var(--mint)">無障礙坡道 → 出入口 → 無障礙電梯（到大廳）→ 寬閘門 →
-   無障礙電梯（到月台）→ 輪椅候車位置 → 上車</b><br>
-   七個環節，<b style="color:#E8685A">任何一個斷掉，他都上不了車</b>。
-   我們平常走的路，壞一個只是繞路。`)}
-  ${gstamp(3, 3)}</div></div>`,
-
-  () => finalView(3,
-    `四枚驗收章，依<b>那位坐輪椅的大哥哥從街上到月台</b>實際會經過的順序排列。`,
-    ["出入口 ── 從街上進到站裡",
-      "無障礙電梯 ── 跨樓層，沒有階梯",
-      "驗票閘門 ── 寬閘門才過得去",
-      "輪椅候車位置 ── 月台上等車的格子"])
+  () => finalLogic(3,
+    `四枚驗收章要排出<b>那位坐輪椅的大哥哥從街上到月台</b>實際經過的順序。`)
 ];
 
 /* ===================== 04 偵查丘 ===================== */
@@ -2867,82 +3193,76 @@ function platSVG() {
 const SG4 = [
   () => `<div class="two"><div class="card" style="padding:12px">
   <div class="board">${platSVG()}</div></div>
- <div class="card">${prop("打開信封","月台問題圖　A5","跟螢幕同一張。桌上那張可以直接指。")}
+ <div class="card">
   <div class="eyebrow">偵查丘 / 01 ・ 月台邊緣</div><h2 class="t">黃線、月台門、間隙</h2>
   <p class="lead">月台最危險的地方是邊緣。捷運用三樣東西在擋：<b>黃色警戒線</b>、<b>月台門</b>、
    以及上下車時那道<b>間隙</b>的警示。</p>
   ${asks(["黃色警戒線為什麼要畫在<b>離邊緣有一段距離</b>的地方？",
     "列車和月台之間的<b>間隙</b>，對哪三種人最危險？",
-    "有月台門的車站比較安全，但<b>不是每一站都有</b>。你想得到為什麼嗎？"])}
-  ${ansBox("討論方向", `黃線退後是因為<b style="color:var(--mint)">列車進站會帶風、而且人會被擠</b>，
+    `手機掉到軌道上，三分鐘後列車進站。<b>甲</b>跳下去撿／<b>乙</b>拿傘勾／<b>丙</b>按緊急對講機／<b>丁</b>先拍照再找站務員 ── <b>哪一個才對</b>？`])}
+  ${ansBox("答案", `黃線退後是因為<b style="color:var(--mint)">列車進站會帶風、而且人會被擠</b>，
    站在邊緣很容易被推下去。<br>
-   間隙最危險的是：<b style="color:var(--gold)">輪椅的前輪、嬰兒車的輪子、細跟鞋、導盲杖</b> ——
+   間隙最危險的是：<b style="color:var(--gold)">輪椅的前輪、嬰兒車的輪子、導盲杖</b> ──
    全都是「會卡進去」的東西。<br>
-   月台門要花錢、要停機施工，舊站加裝很難。`)}
+   第三題答案是 <b style="color:var(--mint)">丙</b>。甲<b style="color:#E8685A">絕對不可以</b> ──
+   軌道有電，列車也可能提早進站。乙把身體探出黃線一樣危險。
+   丁拍照不算錯，但先去講比較重要。<br>
+   <b style="color:var(--gold)">不管掉的是什麼，答案都一樣。東西可以再拿，人不行。</b>`)}
   ${gstamp(4, 0)}</div></div>`,
 
-  () => `<div class="two"><div class="card">
-  <div class="eyebrow">偵查丘 / 02 ・ 緊急設備</div><h2 class="t">出事的時候，你找得到嗎</h2>
-  <p class="lead">月台上有這些東西。平常沒人注意，出事的時候要在三秒內找到。</p>
-  ${people([["緊急停車按鈕", "有人掉到軌道上、或是車門夾到人的時候按。按下去列車會停。", "#E8685A"],
-  ["車站對講機", "按了直接跟站務人員講話。不是廣播，是對話。", "#5FA8E8"],
-  ["自動電擊器 AED", "有人倒下沒有呼吸的時候用。捷運站通常放在大廳層的詢問處附近。", "#F0A450"],
-  ["緊急出口", "綠色的那個跑步小人。平常是關著的。", "#5FD6A0"]])}</div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["這四樣，你在真的捷運站裡<b>看過幾樣</b>？在哪裡看到的？",
-    "如果你是設計師，緊急停車按鈕你會裝在<b>離地多高</b>？",
-    "裝太高、裝太低，<b>各會有什麼問題</b>？"])}
-  ${ansBox("討論方向", `裝太高，<b style="color:var(--gold)">坐輪椅的人、小孩、身高較矮的大人</b>就按不到。<br>
-   但也不能太低 —— 太低<b style="color:#E8685A">小孩會去亂按</b>，而且掃地時容易誤觸。<br>
-   <b style="color:var(--mint)">安全設計常常是在兩種風險之間找平衡，不是越低越好。</b>`)}
-  ${gstamp(4, 1)}</div></div>`,
+  () => {
+    if (camS === 0) return `<div class="card camcard">
+   <div class="eyebrow">偵查丘 / 02 ・ 監視器</div><h2 class="t">看二十秒，然後畫面會關掉</h2>
+   <p class="lead">等一下大屏會播出永平站月台的<b>監視器畫面</b>，只有<b>二十秒</b>。
+    二十秒後畫面自動關掉，才會出題。</p>
+   <div class="warn" style="margin-top:14px">各組<b>不要寫</b>，用眼睛看、用嘴巴記。
+    畫面關掉以後不能再看，<b>除非老師按重播</b>。</div>
+   <div class="camgo"><button class="pri" id="camgo">▶ 開始播放</button></div></div>`;
+    if (camS === 1) return `<div class="card camcard">
+   <div class="camhd"><span class="camrec"></span>永平站　月台　監視器
+    <span class="camct">畫面還有 <b id="camc">20</b> 秒</span></div>
+   <div class="board camscr">${camSVG()}</div>
+   <div class="camgo"><button id="camq">跳過，直接看題目 →</button></div></div>`;
+    return `<div class="two"><div class="card camcard" style="padding:12px">
+   <div class="camhd camoffhd">● 畫面已關閉</div>
+   <div class="board camoff"><div class="camoffx">監視器畫面已關閉</div></div>
+   <div class="camgo"><button id="camre">↻ 重播一次（老師決定）</button></div></div>
+  <div class="card"><div class="eyebrow">偵查丘 / 02 ・ 二十秒之後</div><h2 class="t">剛剛那二十秒，你們看到什麼</h2>
+   ${asks(["有幾個人站到<b>黃線外側</b>（靠軌道那一邊）？",
+      "輪椅停在<b>幾號</b>輪椅候車位置？",
+      "<b>緊急對講機</b>在畫面的哪一邊？左邊還是右邊？",
+      "月台上<b>一共有幾個人</b>？坐輪椅的那一位也要算。"])}
+   ${ansBox("答案", `① <b style="color:var(--gold)">2 個</b>（橘色的那兩個，站到黃線外面了）<br>
+    ② <b style="color:var(--gold)">3 號</b><br>
+    ③ <b style="color:var(--gold)">左邊</b>（右邊那個是緊急停車按鈕，不一樣）<br>
+    ④ <b style="color:var(--gold)">7 個</b>（6 個站著 ＋ 1 位坐輪椅）<br>
+    <b style="color:var(--mint)">出事的時候，站務人員能依靠的就是這種畫面。
+    看得出「有兩個人越線」「輪椅在 3 號」，廣播才叫得出來。</b>`)}
+   ${gstamp(4, 1)}</div></div>`;
+  },
 
   () => `<div class="two"><div class="card" style="padding:12px">
   <div class="board">${platSVG()}</div></div>
  <div class="card"><div class="eyebrow">偵查丘 / 03 ・ 設計偵探</div><h2 class="t">三張投訴單</h2>
-  <p class="lead">站長收到三張投訴單，每一張只有一句話，<b>都沒說問題在哪裡</b>。</p>
-  <div class="clues" style="margin-top:13px">
+  <p class="lead">站長收到三張投訴單，每一張只有一句話，<b>都沒說問題在哪裡</b>。
+   圖上也沒寫，但三個問題都畫在上面了。</p>
+  <div class="clues" style="margin-top:12px">
    <div class="clue"><span class="k">甲</span><span class="v">「我按不到。」</span></div>
    <div class="clue"><span class="k">乙</span><span class="v">「我根本停不進去。」</span></div>
    <div class="clue"><span class="k">丙</span><span class="v">「我走到一半就不知道要往哪走了。」</span></div></div>
-  <div class="warn" style="margin-top:12px">圖上<b>沒有寫問題</b>，但三個問題都畫在上面了。看圖，不要用猜的。</div>
   ${asks(["甲乙丙各對應圖上的 <b>①②③</b> 哪一個？",
-    "每一張投訴單是<b>什麼人</b>寫的？為什麼別人沒事、他有事？",
-    "三個裡面，你覺得<b>哪一個最嚴重</b>？說出理由。"])}
+    "每一張是<b>什麼人</b>寫的？為什麼別人沒事、他有事？",
+    "三個裡面<b>哪一個最嚴重</b>？說出理由。"])}
   ${ansBox("答案", `甲 → ①　乙 → ②　丙 → ③<br>
-   ① 緊急按鈕裝在 150 公分 → <b style="color:var(--mint)">坐輪椅的人、小孩按不到</b><br>
-   ② 輪椅候車位置前面有柱子 → <b style="color:var(--mint)">輪椅根本停不進去</b><br>
-   ③ 指標被廣告擋住 → <b style="color:var(--mint)">第一次來的人、視力不好的人找不到出口</b><br>
-   最嚴重通常會選 ① ——
+   ① 緊急按鈕 150 公分 → <b style="color:var(--mint)">坐輪椅的人、小孩按不到</b><br>
+   ② 輪椅候車位置前面有柱子 → <b style="color:var(--mint)">輪椅停不進去</b><br>
+   ③ 指標被廣告擋住 → <b style="color:var(--mint)">第一次來的人找不到出口</b><br>
+   最嚴重通常選 ① ──
    <b style="color:#E8685A">另外兩個是不方便，①是出事的時候救不了人。</b>`)}
-  ${gstamp(4, 2)}</div></div>`,
+  ${gstamp2(4, 2, 3)}</div></div>`,
 
-  () => `<div class="two"><div class="card">
-  <div class="eyebrow">偵查丘 / 04 ・ 真實情境</div><h2 class="t">手機掉到軌道上了</h2>
-  <div class="warn" style="margin-top:12px">你在月台等車，手機從口袋滑出去，<b style="color:var(--gold)">掉到軌道上</b>。
-   還有三分鐘下一班車就要進站。</div>
-  <div class="clues" style="margin-top:14px">
-   <div class="clue"><span class="k">甲</span><span class="v">趕快跳下去撿，三分鐘夠了。</span></div>
-   <div class="clue"><span class="k">乙</span><span class="v">找根傘或棍子伸下去勾。</span></div>
-   <div class="clue"><span class="k">丙</span><span class="v">按月台的緊急對講機，告訴站務人員。</span></div>
-   <div class="clue"><span class="k">丁</span><span class="v">先拍照記錄位置，再去找站務人員。</span></div></div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["甲乙丙丁，<b>哪一個才對</b>？",
-    "其他三個<b>各錯在哪裡</b>？一個一個寫。",
-    "如果掉下去的不是手機，是<b>你弟弟的書包</b>，答案會變嗎？"])}
-  ${ansBox("答案", `<b style="color:var(--mint)">丙。</b>按緊急對講機或找站務人員，由他們處理。<br>
-   甲 ── <b style="color:#E8685A">絕對不可以。</b>軌道有電，而且列車可能提早進站，你來不及爬上來。<br>
-   乙 ── 伸東西下去一樣危險，身體會探出黃線，也可能碰到供電的軌道。<br>
-   丁 ── 拍照不算錯，但<b>先去講</b>比較重要，時間不能浪費。<br>
-   <b style="color:var(--gold)">不管掉的是什麼，答案都一樣。東西可以再拿，人不行。</b>`)}
-  ${gstamp(4, 3)}</div></div>`,
-
-  () => finalView(4,
-    `四枚驗收章，依<b>「從預防到求助」</b>的順序排列 —— 哪一個先發揮作用，就排前面。`,
-    ["黃色警戒線 ── 還沒出事，先把人擋在安全的地方",
-      "月台間隙 ── 上下車的那一瞬間，風險最高",
-      "緊急停車按鈕 ── 真的出事了，第一個動作",
-      "車站對講機 ── 讓會處理的人知道"])
+  () => finalSpot(4,
+    `這一站你們一直在找被改掉的東西。最後一題也一樣。`)
 ];
 
 /* ===================== 05 讓座廣場 ===================== */
@@ -2961,39 +3281,40 @@ const SG5 = [
     <p style="margin:0;font-size:clamp(13.5px,1.55vw,18px);line-height:1.7;color:#DCEDE5">
      給「身心障礙者及其他<b>有實際需要</b>者」<br>
      <span style="color:#A9C7BB">── 用需要決定誰可以坐</span></p></div></div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
+ <div class="card"><div class="eyebrow">題目 ・ 全組討論，派一位說答案</div>
   ${asks(["「老弱婦孺」和「有實際需要」，差在哪裡？",
-    "為什麼要改？想出<b>兩個理由</b>。",
-    "新的標示上畫了<b>五個人形</b>。你猜是哪五種人？"])}
+    "新的標示上畫了<b>五個人形</b>。前四個是長者、孕婦、受傷的人、帶小孩的人 ── <b>第五個</b>是什麼人？",
+    "為什麼要多加第五個？"])}
   ${ansBox("答案", `差別在：舊的看<b style="color:var(--gold)">你是誰</b>，新的看<b style="color:var(--mint)">你現在需不需要</b>。<br>
-   改的理由常見兩個：一是<b>年輕人也可能真的需要</b>（剛開完刀、生病），
-   二是<b>避免用年紀去逼人讓座</b>。<br>
-   標示上的人形<b>從四個變成五個</b>：<b style="color:var(--mint)">長者、孕婦、受傷的人、帶小孩的人</b>，
-   再加上第五個 ── <b style="color:var(--gold)">其他同樣需要座位的人</b>。
-   多出來的那一個，就是這次改名真正的重點。`)}
+   第五個人形是 <b style="color:var(--gold)">其他同樣有需要、但看不出來的人</b>。<br>
+   多加它的理由：<b>年輕人也可能真的需要</b>（剛開完刀、生病），
+   而且<b>可以不用再用年紀去逼人讓座</b>。<br>
+   <b style="color:var(--mint)">多出來的那一個人形，就是這次改名真正的重點。</b>`)}
   ${gstamp(5, 0)}</div></div>`,
 
   () => `<div class="two"><div class="card">
-  <div class="eyebrow">讓座廣場 / 02 ・ 判斷</div><h2 class="t">六個人站在優先席前面</h2>
-  ${prop("打開信封","人物卡　甲 到 己　共六張","卡上寫著「優先席」的那六張。排成一排再討論。")}
-  <p class="lead">車廂裡只剩一個優先席。這六個人同時上車。</p>
-  <div class="sg" style="margin-top:10px">${[
-    ["甲", "七十五歲的阿嬤，走路很穩"], ["乙", "二十歲，剛動完膝蓋手術"],
-    ["丙", "懷孕兩個月，還看不出來"], ["丁", "四十歲，提著很重的行李"],
-    ["戊", "十五歲，昨天打球扭到腳"], ["己", "三十歲，心臟病發作過"]
-  ].map(([k, t]) => `<div class="sy" style="padding:13px 9px">
-   <div style="font-size:clamp(17px,2vw,24px);font-weight:900;color:var(--gold)">${k}</div>
-   <div style="font-size:clamp(12.5px,1.45vw,16px);color:#C3DAD0;line-height:1.5;margin-top:3px">${esc(t)}</div>
-  </div>`).join("")}</div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["哪些人<b>看得出來</b>需要？哪些<b>看不出來</b>？",
-    "如果只能給一個人，你們這一組會給誰？<b>全組要有共識</b>。",
-    "你們怎麼知道自己選對了？<b>有辦法知道嗎</b>？"])}
-  <div class="warn" style="margin-top:13px">這一題沒有標準答案。重點是你們的理由。</div>
-  ${ansBox("老師收尾", `看得出來的只有<b style="color:var(--mint)">甲（年紀）和丁（行李）</b>，
-   而這兩個剛好<b style="color:#E8685A">不一定最需要</b>。<br>
-   乙丙戊己都看不出來，但都有真實的身體理由。<br>
-   <b style="color:var(--gold)">第三題的答案是：沒辦法知道。這就是為什麼「用看的判斷」會出錯。</b>`)}
+  <div class="eyebrow">讓座廣場 / 02 ・ 監視器紀錄</div><h2 class="t">誰坐哪一個位子</h2>
+  <p class="lead">一節車廂的優先席有<b>六個位子</b>，從車門那一邊算 1 到 6。
+   這六個人都坐下了，但站務員的紀錄只剩五條線索。</p>
+  ${seatRow(rev)}
+  ${seatPeople()}</div>
+ <div class="card"><div class="eyebrow">線索 ・ 五條，剛好夠推出唯一答案</div>
+  <div class="cl-g" style="margin-top:4px">
+   <div class="cl-r"><span class="cl-k">①</span><span class="cl-v"><b>甲</b>坐在最靠車門的位子。</span></div>
+   <div class="cl-r"><span class="cl-k">②</span><span class="cl-v"><b>丙</b>和<b>甲</b>中間剛好隔一個位子。</span></div>
+   <div class="cl-r"><span class="cl-k">③</span><span class="cl-v"><b>乙</b>緊鄰在<b>丙</b>的右邊。</span></div>
+   <div class="cl-r"><span class="cl-k">④</span><span class="cl-v"><b>戊</b>坐在最右邊那一個位子。</span></div>
+   <div class="cl-r"><span class="cl-k">⑤</span><span class="cl-v"><b>丁</b>不坐 2 號。</span></div></div>
+  ${asks(["1 到 6 號<b>各是誰</b>？六個都要填。",
+    "這六個人裡面，<b>光看外表就看得出來</b>需要座位的有<b>幾個</b>？",
+    "如果其中有一個人其實<b>不需要</b>優先席，你們覺得是誰？"])}
+  ${ansBox("答案", `<b style="color:var(--mint)">1 甲　2 己　3 丙　4 乙　5 丁　6 戊</b><br>
+   推法：①甲在 1 → ②丙在 3 → ③乙在 4 → ④戊在 6 →
+   剩下 2 和 5 給丁、己，⑤說丁不在 2，所以<b>丁 5、己 2</b>。<br>
+   第二題：<b style="color:var(--gold)">2 個</b>（甲看年紀、丁看行李）──
+   六個人裡只有兩個看得出來。<br>
+   第三題：<b style="color:#E8685A">丁</b>。提重行李是「不方便」，不是身體狀況，
+   放下行李就好了。<b style="color:var(--mint)">其他五個都放不下。</b>`)}
   ${gstamp(5, 1)}</div></div>`,
 
   () => `<div class="two"><div class="card">
@@ -3009,127 +3330,106 @@ const SG5 = [
    <div class="card" style="border-left:4px solid #E8685A;padding:13px 15px">
     <div style="color:#E8685A;font-weight:900;margin-bottom:6px">反方　年輕人應該起來</div>
     <p style="margin:0;font-size:clamp(13px,1.5vw,17px);line-height:1.7;color:#BCD2CA">
-     阿公站著會跌倒的風險比較高。而且旁邊的人只看得到「年輕人坐著、老人站著」，
+     阿公站著跌倒的風險比較高。而且旁邊的人只看得到「年輕人坐著、老人站著」，
      這種畫面會讓大家更不願意讓座。</p></div></div></div>
- <div class="card">${prop("老師現在發","立場籤　一組一張","抽到什麼講什麼，跟你們真正的想法無關。")}
-  <div class="eyebrow">怎麼進行</div>
-  ${asks(["抽到的那張就是你們這一組的<b>立場</b>。",
-    "三分鐘內，想出<b>三個支持你方的理由</b>。",
-    "再想一個 ── 對方<b>最可能拿來反駁你</b>的點是什麼？"])}
+ <div class="card"><div class="eyebrow">怎麼進行</div>
+  <div class="warn" style="margin-top:4px"><b>單號組是正方，雙號組是反方。</b>
+   抽到什麼講什麼，跟你們真正的想法無關。</div>
+  ${asks(["三分鐘內，想出<b>三個支持你方的理由</b>。",
+    "再想一個 ── 對方<b>最可能拿來反駁你</b>的點是什麼？",
+    "聽完兩邊，你們這一組<b>原本的立場有沒有鬆動</b>？哪一句話讓你動搖？"])}
   <div class="ask" style="margin-top:14px">時間到，正方先講，反方再講，然後互相反駁一輪。</div>
   ${ansBox("老師收尾", `這題沒有對錯。但有一個事實：<b style="color:var(--gold)">兩個人都真的需要那個位子。</b><br>
    真正的問題不是「誰該讓」，是<b style="color:var(--mint)">為什麼車廂裡只有那麼少的座位能給需要的人</b>。<br>
-   這就是下一題。`)}
-  ${gstamp(5, 2)}</div></div>`,
+   有些地方的做法是：<b style="color:var(--mint)">發「我需要座位」的小吊牌，
+   讓看不出來的人也能被看見</b> —— 不用開口，也不用被盯著看。`)}
+  ${gstamp2(5, 2, 3)}</div></div>`,
 
-  () => `<div class="two"><div class="card">
-  <div class="eyebrow">讓座廣場 / 04 ・ 如果你來設計</div><h2 class="t">優先席該留，還是該改</h2>
-  <p class="lead">有人主張乾脆取消優先席，有人主張全部的座位都該是優先席。三種方案，各有好壞。</p>
-  ${people([["Ａ　維持現在", "固定幾個優先席，位置明顯、顏色不同。好認，但也最容易被盯著看。", "#5FD6A0"],
-  ["Ｂ　全部取消", "沒有特別的位子，需要的人自己開口。沒有道德壓力，但開不了口的人就沒位子。", "#F0A450"],
-  ["Ｃ　全部都是優先席", "每個位子都貼提醒，誰需要誰坐。觀念要大家都接受才有用。", "#5FA8E8"]])}</div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["你們這一組選<b>哪一個方案</b>？全組要有共識。",
-    "說出這個方案的<b>一個缺點</b> ── 而且你們願意接受它。",
-    "如果你是捷運公司，你會怎麼讓大家<b>願意開口說「我需要」</b>？"])}
-  ${ansBox("老師收尾", `第二題才是重點：<b style="color:var(--gold)">任何設計都有缺點，選擇就是接受其中一種缺點。</b><br>
-   第三題沒有標準答案，但有些地方的做法是：<b style="color:var(--mint)">發「我需要座位」的小吊牌，
-   讓看不出來的人也能被看見</b>。`)}
-  ${gstamp(5, 3)}</div></div>`,
-
-  () => finalView(5,
-    `四枚驗收章，依<b>這一站想通的順序</b>排列 ── 從「用眼睛看」一路到「不必看也知道」。`,
-    ["看得出來的 ── 一開始我們只認得這些人",
-      "看不出來的 ── 後來發現有一半看不出來",
-      "問一句 ── 看不出來的話，可以問",
-      "不問也可以 ── 空著，就是留給需要的人"])
+  () => finalNeed(5,
+    ``)
 ];
 
 /* ===================== 06 中央車站 ===================== */
 const SG6 = [
   () => `<div class="two"><div class="card">
-  <div class="eyebrow">中央車站 / 01 ・ 驗收回顧</div><h2 class="t">五站走完了</h2>
-  <p class="lead">最後一站不解謎，要交東西。先把前面五站想起來。</p>
-  ${people([["01 指標村", "車站用圖不用字。詢問處、無障礙電梯、驗票閘門、出口。", "#E8685A"],
-  ["02 轉乘灣", "景安站轉乘要跨 9 層樓。最快的路，不是每個人都走得了。", "#F0A450"],
-  ["03 無礙坡", "有設施不等於用得到。到得了、用得到、事先知道。", "#5FD6A0"],
-  ["04 偵查丘", "緊急按鈕 150 公分，坐輪椅的人按不到。", "#5FA8E8"],
-  ["05 讓座廣場", "一半的需要看不出來。優先席看的是需要，不是身分。", "#C08A5E"]])}</div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["五站裡面，<b>哪一件事最讓你意外</b>？為什麼？",
-    "這五站有一個共同的重點，用<b>一句話</b>寫出來。",
-    "如果只能跟學弟妹講一件事，你會講哪一件？"])}
-  ${ansBox("可以接受的共同重點", `「車站不是為所有人設計的」、「有設施不等於用得到」、
-   「看不出來的需要也是需要」、「設計會決定誰進得去」—— <b style="color:var(--mint)">意思對就算對。</b>`)}
-  ${gstamp(6, 0)}</div></div>`,
-
-  () => `<div class="two"><div class="card">
-  <div class="eyebrow">中央車站 / 02 ・ 基地</div><h2 class="t">永平站要蓋在這裡</h2>
+  <div class="eyebrow">中央車站 / 01 ・ 基地</div><h2 class="t">永平站要蓋在這裡</h2>
   <p class="lead">假設捷運要在<b>永平國小旁邊</b>開一站，叫做<b style="color:var(--gold)">永平站</b>。
    這是基地周邊的狀況：</p>
-  ${prop("打開信封","永平站基地圖　A5","四個方向都在圖上。桌上那張一起看。")}
-  <div class="clues" style="margin-top:10px">
+  <div class="clues" style="margin-top:14px">
    <div class="clue"><span class="k">北</span><span class="v">永平國小。上下學時間一次湧出幾百個學生。</span></div>
    <div class="clue"><span class="k">東</span><span class="v">傳統市場。早上很多推菜籃車的長輩。</span></div>
    <div class="clue"><span class="k">南</span><span class="v">一間診所和一間藥局。</span></div>
    <div class="clue"><span class="k">西</span><span class="v">四五層樓的舊公寓，沒有電梯。</span></div>
    <div class="clue"><span class="k">—</span><span class="v">車站主體要蓋在地下，馬路兩側都有住戶。</span></div></div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
+ <div class="card"><div class="eyebrow">題目 ・ 全組討論，派一位說答案</div>
   ${asks(["這四個方向，<b>各會帶來什麼樣的乘客</b>？",
-    "哪一個方向的人<b>最需要電梯</b>？為什麼？",
+    "四個方向裡面，有<b>三個</b>的人特別需要電梯。是<b>哪三個</b>？",
     "如果出口只能蓋<b>兩個</b>，你們會放哪兩邊？說出理由。"])}
-  ${ansBox("討論方向", `東邊市場的長輩推菜籃車、西邊舊公寓沒電梯的住戶、南邊看病的人 ——
-   <b style="color:var(--mint)">三邊都是「需要電梯」的人</b>，北邊學生反而最不需要。<br>
-   出口只有兩個的話，就是在<b style="color:var(--gold)">人最多</b>和<b style="color:var(--gold)">最需要</b>之間選。
+  ${ansBox("答案", `第二題：<b style="color:var(--mint)">東、南、西</b> ──
+   東邊市場的長輩推菜籃車、西邊舊公寓沒電梯的住戶（腳力已經被樓梯磨掉了）、
+   南邊看病的人。<b style="color:#E8685A">北邊的學生反而最不需要電梯。</b><br>
+   第三題沒有標準答案。出口只有兩個的話，就是在
+   <b style="color:var(--gold)">人最多</b>和<b style="color:var(--gold)">最需要</b>之間選一個。
    景安站只有一個出口，就是這樣來的。`)}
+  ${gstamp(6, 0)}</div></div>`,
+
+  () => `<div class="two"><div class="card">
+  <div class="eyebrow">中央車站 / 02 ・ 配置表</div><h2 class="t">四個出口，四項設施</h2>
+  <p class="lead">永平站有<b>四個出口</b>（北東南西），每個出口都要配上這<b>四項設施</b>，
+   而且每一項要放在<b>不同的樓層</b>。表上已經填好六格。</p>
+  ${cfTable(rev)}
+  <div class="warn" style="margin-top:13px">樓層只有這四個：<b>1F、B1、B2、B3</b>。
+   每一格填一個，整張表只有<b>一種</b>填法。</div></div>
+ <div class="card"><div class="eyebrow">規則 ・ 只有兩條</div>
+  <div class="cl-g" style="margin-top:4px">
+   <div class="cl-r"><span class="cl-k">①</span><span class="cl-v">同一個<b>出口</b>的四項設施，樓層<b>不能重複</b>。</span></div>
+   <div class="cl-r"><span class="cl-k">②</span><span class="cl-v">同一項<b>設施</b>在四個出口，樓層也<b>不能重複</b>。</span></div></div>
+  ${asks(["把空格<b>全部填完</b>。先找只剩一種可能的那一行或那一列。",
+    "<b>無障礙電梯</b>這一欄，四個出口分別在<b>哪一層</b>？",
+    "真的蓋站的時候，這兩條規則<b>合理嗎</b>？說出一個你覺得不合理的地方。"])}
+  ${ansBox("答案", `<table class="cft cfans"><tbody>
+   <tr><th>北</th><td>B2</td><td>1F</td><td>B3</td><td>B1</td></tr>
+   <tr><th>東</th><td>B3</td><td>B1</td><td>B2</td><td>1F</td></tr>
+   <tr><th>南</th><td>1F</td><td>B3</td><td>B1</td><td>B2</td></tr>
+   <tr><th>西</th><td>B1</td><td>B2</td><td>1F</td><td>B3</td></tr></tbody></table>
+   （欄位順序：無障礙電梯／無障礙坡道／詢問處／無障礙廁所）<br>
+   第二題：電梯那一欄 <b style="color:var(--mint)">北 B2、東 B3、南 1F、西 B1</b>。<br>
+   第三題正是重點：<b style="color:var(--gold)">規則②其實很不合理</b> ──
+   把四個無障礙廁所分散在四層，等於每一層只有一間，
+   <b style="color:#E8685A">在 B3 的人要上三層樓才有廁所</b>。
+   真實的車站是<b>把無障礙設施集中在同一條動線上</b>，不是平均分配。
+   <b style="color:var(--mint)">數字上公平，用起來不一定公平。</b>`)}
   ${gstamp(6, 1)}</div></div>`,
 
   () => `<div class="two"><div class="card">
-  <div class="eyebrow">中央車站 / 03 ・ 為誰設計</div><h2 class="t">挑三個人</h2>
-  <p class="lead">沒有一座車站能讓所有人都滿意。所以要先決定<b>為誰設計</b>。</p>
-  <div class="warn" style="margin-top:14px">從碼頭那四封信、還有這五站遇過的人裡面，
-   <b>挑三位</b>當你們永平站的主要使用者。</div>
-  <div class="ask" style="margin-top:13px">每一位要寫：他是誰、他會從哪個方向來、
-   他最需要的<b>一項設施</b>。</div></div>
- <div class="card"><div class="eyebrow">題目 ・ 寫在自己的筆記本</div>
-  ${asks(["三位使用者，各寫三行（是誰／從哪來／需要什麼）。",
-    "這三位的需求<b>有沒有衝突</b>？哪裡衝突？",
-    "衝突的話，你們<b>優先滿足誰</b>？為什麼？"])}
-  ${ansBox("老師收尾", `第三題是整個課程最重要的一題。<br>
-   <b style="color:var(--gold)">設計不是「全都要」，是「決定先給誰」。</b>
-   願意說出理由，就是好答案。`)}
-  ${gstamp(6, 2)}</div></div>`,
-
-  () => `<div class="two"><div class="card">
-  <div class="eyebrow">中央車站 / 04 ・ 畫出來</div><h2 class="t">永平站設計圖</h2>
+  <div class="eyebrow">中央車站 / 03 ・ 畫出來</div><h2 class="t">永平站設計圖</h2>
   ${prop("自己的筆記本","畫在筆記本上","整組討論，由工程師畫。畫完老師會拍照存成果。")}
-  <p class="lead">畫出永平站的<b>剖面圖</b> —— 就像你們在轉乘灣看過的景安站那張。</p>
+  <p class="lead"><b>先挑三位使用者</b>（從碼頭那四封信、還有這五站遇過的人裡面挑），
+   再畫出永平站的<b>剖面圖</b> —— 就像你們在轉乘灣看過的景安站那張。</p>
   <div class="warn" style="margin-top:13px"><b>三個限制，不能違反：</b><br>
    ① 電梯<b>最多兩部</b>　② 出口<b>最多兩個</b>，而且不能同時開在北邊和南邊<br>
    ③ 你們挑的三位使用者，<b>每一位都要能從街上一路到月台</b>，中間不能有階梯</div>
   <div class="clues" style="margin-top:14px">
-   <div class="clue"><span class="k">1</span><span class="v">至少畫<b>三層</b>（地面、大廳層、月台層）。</span></div>
-   <div class="clue"><span class="k">2</span><span class="v">標出<b>出口</b>在哪一邊、有幾個。</span></div>
-   <div class="clue"><span class="k">3</span><span class="v">標出<b>無障礙電梯</b>，從地面一路到月台都要連得起來。</span></div>
-   <div class="clue"><span class="k">4</span><span class="v">標出<b>詢問處、廁所、輪椅候車位置</b>。</span></div>
-   <div class="clue"><span class="k">5</span><span class="v">在圖上寫出你們<b>三位使用者</b>各會怎麼走。</span></div></div></div>
+   <div class="clue"><span class="k">1</span><span class="v">先寫三位使用者：<b>是誰／從哪個方向來／最需要哪一項設施</b>。</span></div>
+   <div class="clue"><span class="k">2</span><span class="v">至少畫<b>三層</b>，標出<b>出口</b>在哪一邊、有幾個。</span></div>
+   <div class="clue"><span class="k">3</span><span class="v">標出<b>無障礙電梯</b>，從地面一路到月台要連得起來；再標<b>詢問處、無障礙廁所、輪椅候車位置</b>。</span></div>
+   <div class="clue"><span class="k">4</span><span class="v">在圖上畫出三位使用者<b>各會怎麼走</b>。</span></div></div></div>
  <div class="card"><div class="eyebrow">驗收標準</div>
   <p class="lead" style="margin-top:6px">畫得漂不漂亮不算分。<b>會看這三件事：</b></p>
   ${asks(["電梯<b>連得起來</b>嗎？從地面到月台中間有沒有斷掉？",
     "三位使用者<b>都走得到月台</b>嗎？",
-    "有沒有一個地方，是你們<b>特地為某個人</b>加上去的？"])}
+    "三位的需求<b>有沒有衝突</b>？衝突的話你們<b>優先滿足誰</b>？為什麼？"])}
   <div class="ask" style="margin-top:14px">畫完請老師拍照，會放進成果牆。</div>
-  ${ansBox("老師講評重點", `最常見的錯是<b style="color:#E8685A">電梯畫了，但只畫一段</b> ——
-   地面到大廳有，大廳到月台沒有。<br>
-   這正好就是 03 無礙坡那一關的重點：<b style="color:var(--mint)">一個環節斷掉，整條路就斷了。</b>`)}
-  ${gstamp(6, 3)}</div></div>`,
+  ${ansBox("老師講評重點", `最常見的錯是<b style="color:#E8685A">電梯畫了，但只畫一段</b> ──
+   地面到大廳有，大廳到月台沒有。
+   這正好就是 03 無礙坡那一關的重點：<b style="color:var(--mint)">一個環節斷掉，整條路就斷了。</b><br>
+   第三題是整個課程最重要的一題。
+   <b style="color:var(--gold)">設計不是「全都要」，是「決定先給誰」。</b>
+   願意說出理由，就是好答案。`)}
+  ${gstamp2(6, 2, 3)}</div></div>`,
 
-  () => finalView(6,
-    `最後一道密碼。四枚驗收章就是這六週做的四件事 ── 依<b>你們實際經歷的順序</b>排列。`,
-    ["觀察 ── 先看見問題（指標村、偵查丘）",
-      "同理 ── 站到對方的位置（碼頭的四封信、讓座廣場）",
-      "解謎 ── 找出原因在哪一層（轉乘灣、無礙坡）",
-      "改造 ── 提出可以做的事（永平站設計提案）"])
+  () => finalRecall(6,
+    `最後一道密碼。`)
 ];
 /* ===================== 雲端同步 ＋ 成果照片 ===================== */
 const AKEY = "mrtisland_api", KKEY = "mrtisland_key";
@@ -3387,18 +3687,18 @@ function invite(){
 let use3d=true;
 function psave(){save();cloudSave()}
 function goStation(i){if(i>=unlockedN())return;
- view="stn";si=i;li=0;rev=false;code="";shown=false;qn=0;setT();render();window.scrollTo(0,0)}
+ view="stn";si=i;li=0;rev=false;code="";shown=false;qn=0;camS=0;camStop();setT();render();window.scrollTo(0,0)}
 window.goStation=goStation;
 window.on3DReady=()=>{if(view==="map"&&use3d)render()};
-const LN={3:["四封信回來了","這樣算無障礙嗎","看得出來跟看不出來","完整的一條路"],
- 4:["月台邊緣","緊急設備在哪","三個問題各害到誰","東西掉到軌道上"],
- 5:["博愛座改名了","六個人站在優先席前","誰該讓","優先席該留還是該改"],
- 6:["五站走完了","永平站的基地","為誰設計","畫出永平站"]};
-const LT2={3:["回頭看四封信，對照設施","判斷三個狀況算不算無障礙","八個人分成兩堆","列出完整的環節，缺一不可"],
- 4:["黃線、月台門、間隙","四樣緊急設備，誰構得到","圖上 ①②③ 三個設計問題","手機掉軌道，甲乙丙丁哪個對"],
- 5:["2025 年修法，從身分改成需要","只剩一個位子，給誰","指定正反方，三分鐘準備","三種方案各有缺點"],
- 6:["把五站的重點想起來","四個方向、四種乘客","挑三位使用者，處理衝突","剖面圖，電梯要連得起來"]};
-function lvl(i){return [0,1,2,3].map(k=>({n:"關卡"+"一二三四"[k]+"　"+LN[i][k],tip:LT2[i][k],m:[4,5,6,6][k]}))
+const LN={3:["這樣算無障礙嗎","八個地方五個不合格","看得出來跟看不出來"],
+ 4:["月台邊緣","監視器二十秒","三個問題各害到誰"],
+ 5:["博愛座改名了","誰坐哪一個位子","誰該讓"],
+ 6:["永平站的基地","四個出口四項設施","畫出永平站"]};
+const LT2={3:["判斷三個狀況算不算無障礙","看圖找出不合格的五個編號","十句話分成三堆，答案是數字"],
+ 4:["黃線、間隙、手機掉軌道","畫面播二十秒就關掉，考記憶","圖上 ①②③ 三個設計問題"],
+ 5:["2025 年修法，從身分改成需要","五條線索推出六個位子，唯一解","指定正反方，三分鐘準備"],
+ 6:["四個方向、四種乘客","4×4 配置表，只有一種填法","剖面圖，電梯要連得起來"]};
+function lvl(i){return [0,1,2].map(k=>({n:"關卡"+"一二三"[k]+"　"+LN[i][k],tip:LT2[i][k],m:[5,6,8][k]}))
  .concat([{n:"FINAL　點亮"+S[i].t,tip:"依說明的順序輸入四位數",m:6}])}
 function pages(){return si===0?PRE:si===1?L1:si===2?L2:si<=6?lvl(si):[{n:S[si].t,tip:S[si].sub,m:0}]}
 /* 登島的分數照常顯示；一踏進 01 指標村，班級積分歸零、改從 100 起跑 */
@@ -3467,6 +3767,11 @@ function render(){
    :""}${chkBar()}</div></div>`;
   {const t=$("#chkt"); if(t)t.onclick=()=>{chk=!chk;render()}}
   {const hb=$("#hintb"); if(hb)hb.onclick=()=>{hint=hint?0:1;render()}}
+  /* 監視器：離開這一關就把計時器停掉，免得在別的畫面亂跳 */
+  if(!(si===4&&li===1&&camS===1))camStop();
+  {const cg=$("#camgo"); if(cg)cg.onclick=()=>{camS=1;render();camRun()}}
+  {const cr=$("#camre"); if(cr)cr.onclick=()=>{camS=1;render();camRun()}}
+  {const cq=$("#camq"); if(cq)cq.onclick=()=>{camStop();camS=2;render()}}
   {const z=$("#zup"); if(z){z.textContent=ZUP?"縮小":"放大"; z.classList.toggle("on",!!ZUP);
     z.onclick=()=>{ZUP=ZUP?0:1; document.body.classList.toggle("zoomup",!!ZUP);
       try{localStorage.setItem("mrtzup",ZUP?"1":"")}catch(e){} render()};}}
@@ -3573,7 +3878,7 @@ function fitQ(){
 let _fqt=0;
 addEventListener("resize",()=>{clearTimeout(_fqt);_fqt=setTimeout(()=>{if(view==="st")fitQ()},140)});
 function setT(){const P=pages();const m=(li<P.length)?(P[li].m||0):0;stop();T.set=Math.round(m*60);T.left=T.set;if(m)start()}
-function page(n){const P=pages();li=Math.max(0,Math.min(P.length,n));rev=false;stampOn=false;code="";shown=false;qn=0;w3v=0;w1v=0;hint=0;xv=0;setT();render();window.scrollTo(0,0)}
+function page(n){const P=pages();li=Math.max(0,Math.min(P.length,n));rev=false;stampOn=false;code="";shown=false;qn=0;w3v=0;w1v=0;hint=0;xv=0;camS=0;camStop();setT();render();window.scrollTo(0,0)}
 function key(k){
  const H=si===0, TGT=H?D.hcode:si===1?D.boss:si===2?D.boss2:D.sets[si].boss, LEN=H?2:4;
  if(k==="清除")code="";
@@ -3613,11 +3918,15 @@ function sync(prevB){   // 依 h/p 重算驗收章，闖關獎勵只補差額（
 }
 function stageDone(i,k){
  if(i===0)return k===1?me().st>=1:k===2?me().st>=2:k===4?me().h>0:false;
+ /* 島三～六：三關＋FINAL，關三發兩枚章 */
+ if(i>=3&&i<=6)return k===0?me().st>=stBase(i)+1:k===1?me().st>=stBase(i)+2
+  :k===2?me().st>=stBase(i)+4:me().p>=i;
  return k<=3 ? me().st>=stBase(i)+k+1 : me().p>=i;
 }
 function strip(){
  const P=pages();
  const nm=si===0?["登島","試玩一","試玩二","加分題","組隊","密碼門"]
+                :P.length===4?["關一","關二","關三","FINAL"]
                 :["關一","關二","關三","關四","FINAL"];
  return `<div class="strip">${P.map((_,k)=>{
   const d=stageDone(si,k), now=k===li;
