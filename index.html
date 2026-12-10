@@ -1610,6 +1610,16 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
 @keyframes camwcm{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
 .camtrain{animation:camtr 20s linear forwards}
 @keyframes camtr{0%,62%{transform:translateX(1020px)}100%{transform:translateX(0)}}
+
+/* 線索排兩欄（島三關三的十句話） */
+.clues.c2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.clues.c2 .clue{align-items:flex-start}
+/* 三堆分類條 */
+.pile{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.pl{background:rgba(255,255,255,.05);border:2px solid #3E6460;border-radius:12px;
+ padding:13px 10px;text-align:center}
+.pl b{display:block;font-size:clamp(17px,2vw,30px);color:#CFE6DD;margin-bottom:6px}
+.pl span{display:block;color:#BCD2CA;line-height:1.5;font-size:clamp(13px,1.5vw,21px)}
 </style>
 </head>
 <body>
@@ -1643,7 +1653,7 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/09 11:30</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/10 08:50</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2813,7 +2823,11 @@ function openTags(i) {
 }
 
 function openTagsShuf(i) {
-  return `<div class="stamps" style="margin:15px 0 4px">${shufBy(tagsOf(i).slice(), "ot" + setI + i).map(t =>
+  const T = tagsOf(i);
+  let u = shufBy(T.slice(), "ot" + setI + i);
+  /* 萬一打散完剛好等於答案順序，就轉一格 —— 不能讓學生由左讀到右就過關 */
+  if (u.every((t, k) => t.digit === T[k].digit)) u = u.slice(1).concat(u.slice(0, 1));
+  return `<div class="stamps" style="margin:15px 0 4px">${u.map(t =>
     `<div class="stamp"><div class="n">${esc(t.name)}</div><div class="d">${t.digit}</div></div>`).join("")}</div>`;
 }
 
@@ -2827,8 +2841,9 @@ function finalLogic(i, lead) {
     ["④", `第一個<b>不是</b> <b>${esc(c)}</b>。`]
   ], "lg" + setI + i);
   return lockPad(i, lead + `四條線索只有<b>一種</b>排法排得出來。排好之後，把數字由左到右讀成四位數。`,
-    openTags(i) + lkCard(cl) +
-    `<div class="warn" style="margin-top:11px">先用刪去法決定第一個是誰，剩下的就定了。</div>`,
+    openTagsShuf(i) + lkCard(cl) +
+    `<div class="warn" style="margin-top:11px">四枚章<b>是打散的</b>，上面的順序不是答案。
+     先用刪去法決定第一個是誰，剩下的就定了。</div>`,
     [`順序是 <b>${esc(a)} → ${esc(b)} → ${esc(c)} → ${esc(d)}</b>`,
      `②把 ${esc(a)}${esc(b)} 綁成一塊；④排掉 ${esc(c)} 開頭；①把 ${esc(a)} 推到前面 —— 只剩這一種。`]);
 }
@@ -2843,7 +2858,7 @@ function finalSpot(i, lead) {
   const out = []; let fi = 0, ri = 0;
   for (let k = 0; k < 6; k++) out.push(pos.indexOf(k) >= 0 ? fake[fi++] : real[ri++]);
   return lockPad(i, lead + `下面這組<b>六位數</b>被動過手腳 —— 多塞了<b>兩位</b>假的。`,
-    openTags(i) +
+    openTagsShuf(i) +
     `<div class="bignum">${out.map(v => `<span>${v}</span>`).join("")}</div>
      <div class="warn" style="margin-top:12px">假的那兩位，<b>不在任何一枚驗收章上</b>。
       把它們劃掉，剩下四位<b>照原本的左右順序</b>讀出來。</div>`,
@@ -3118,9 +3133,8 @@ const SG3 = [
 
   () => `<div class="two"><div class="card">
   <div class="eyebrow">無礙坡 / 03 ・ 看不見的</div><h2 class="t">看得出來，跟看不出來</h2>
-  <p class="lead">十個人在捷運上，每個人只說了<b>一句話</b>，沒說自己是誰。
-   先推出他是誰，再分成三堆。</p>
-  <div class="clues" style="margin-top:12px">
+  <p class="lead">十個人在捷運上，每個人只說了<b>一句話</b>。<b>不用猜他是誰</b>，直接分成三堆。</p>
+  <div class="clues c2" style="margin-top:12px">
    ${[["A", "我這樣站久了，腳會痛，要靠東西撐。"], ["B", "我肚子已經很大了。"],
    ["C", "我要一直扶著車子，不然它會滑走。"], ["D", "我本來就坐著，但我需要地方停。"],
    ["E", "我前天開完刀，傷口不能用力。"], ["F", "我站久一點就會喘。"],
@@ -3129,13 +3143,14 @@ const SG3 = [
     .map(([k, t]) => `<div class="clue"><span class="k">${k}</span><span class="v">${esc(t)}</span></div>`).join("")}
   </div></div>
  <div class="card"><div class="eyebrow">題目 ・ 全組討論，派一位說答案</div>
-  <div class="clues" style="margin-top:2px">
-   <div class="clue"><span class="k">1</span><span class="v">看一眼就知道他需要座位的</span></div>
-   <div class="clue"><span class="k">2</span><span class="v">需要座位，但<b style="color:var(--gold)">看不出來</b>的</span></div>
-   <div class="clue"><span class="k">3</span><span class="v">其實<b style="color:#E8685A">不需要</b>座位的</span></div></div>
+  <div class="pile">
+   <div class="pl"><b>第一堆</b><span>看一眼就知道<br>他需要座位</span></div>
+   <div class="pl" style="border-color:#F2C14E"><b style="color:var(--gold)">第二堆</b>
+    <span>需要座位，<br>但<b>看不出來</b></span></div>
+   <div class="pl" style="border-color:#E8685A"><b style="color:#E8685A">第三堆</b>
+    <span>其實<br><b>不需要</b>座位</span></div></div>
   ${asks(["三堆<b>各有哪幾個字母</b>？十個都要分完。",
-    "「需要，但看不出來」那一堆<b>有幾個人</b>？",
-    "第三堆為什麼不需要？跟前面兩堆<b>差在哪裡</b>？"])}
+    "<b>第二堆</b>有幾個人？"])}
   ${ansBox("答案", `看得出來：<b style="color:var(--mint)">A 拄拐杖　B 懷孕七個月　C 推嬰兒車　D 坐輪椅</b><br>
    看不出來：<b style="color:var(--gold)">E 剛開完刀　F 心臟不好　G 懷孕兩個月　H 長期暈眩</b> ──
    第二題答案是 <b style="color:var(--gold)">4 個</b>。<br>
@@ -3998,7 +4013,7 @@ function tp(){
   <span class="bset">班級積分直接設定 <input id="snum" type="number" inputmode="numeric" min="0" max="9999" value="${score()}"></span>
  </div>
  <p style="margin-top:12px"><b style="color:#E9F4EF">${cur} ・ 重置關卡進度</b>
-  <span style="color:var(--dim);font-weight:400">（只把「點亮／驗收章」退回那一站之前，分數完全不動）</span></p>
+  <span style="color:var(--dim);font-weight:400">（點亮／驗收章退回那一站之前，<b>過關積分每站扣 100</b>；各組分數不動）</span></p>
  <div class="gset rsg">${S.map((x,i)=>
    `<button data-rs="${i}">${i===0?"00":String(i).padStart(2,"0")} ${esc(x.t)}</button>`).join("")}</div>
  <div style="color:var(--dim);font-size:12px;margin:-2px 0 2px">
@@ -4056,12 +4071,19 @@ function tp(){
   const k=+b.dataset.gm; CL[cur].g[k]=Math.max(0,(+CL[cur].g[k]||0)-1); save(); render()});
  $("#tpb").querySelectorAll("[data-g5]").forEach(b=>b.onclick=()=>{
   const k=+b.dataset.g5; CL[cur].g[k]+=5; save(); render()});
- {const rs=i=>{const o=CL[cur];
-   if(i===0){o.h=0;o.p=0;o.st=0}
-   else{o.p=Math.min(o.p,i-1); o.st=Math.min(o.st,stBase(i))}};
+ {const rs=i=>{const o=CL[cur]; const pb=autoB(o);
+   if(i===0){o.h=0;o.p=0;o.st=0;o.b=0}   /* 退到登島之前：起跑分也收回，下次登島會重新給 */
+   else{o.p=Math.min(o.p,i-1); o.st=Math.min(o.st,stBase(i));
+    /* 退掉的那幾站，過關積分（每站 100）跟著收回；起跑的 100 保留 */
+    o.b=Math.max(0,(o.b||0)+(autoB(o)-pb))}};
   $("#tpb").querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{
    const i=+b.dataset.rs, nm=(i===0?"00 ":String(i).padStart(2,"0")+" ")+S[i].t;
-   if(!confirm(cur+" 班：把進度退回「"+nm+"」開始之前。\n點亮和驗收章會收回，分數不動。確定？"))return;
+   const o=CL[cur], back=i===0?(o.p||0):Math.max(0,(o.p||0)-(i-1));
+   const msg=i===0
+    ? cur+" 班：全部退回登島之前。\n點亮、驗收章、起跑分、過關積分都收回（各組分數不動）。確定？"
+    : cur+" 班：把進度退回「"+nm+"」開始之前。\n點亮和驗收章收回，過關積分扣 "
+      +(back*100)+" 分（起跑的 100 和各組分數都保留）。確定？";
+   if(!confirm(msg))return;
    rs(i); save(); render()});}
  {const b0=$("#b0"); if(b0)b0.onclick=()=>{
    CL[cur].nb=CL[cur].nb?0:1; save(); render()};
