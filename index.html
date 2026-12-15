@@ -1705,6 +1705,10 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
 .rk .stg{font-weight:800;white-space:nowrap;text-align:right;
  font-size:clamp(11.5px,1.25vw,16px);letter-spacing:.02em}
 @media(max-width:560px){.rk .stg{display:none}}
+
+/* 被拆開的警語牌：淺色板子，筆畫加粗 */
+.tearb{background:#EEF3EF;border-radius:16px;padding:10px}
+.tearb svg{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -1738,7 +1742,7 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/14 11:30</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/15 15:50</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -3379,6 +3383,36 @@ function platSVG() {
    <text x="605" y="212" text-anchor="middle" font-size="15" fill="#8FB0AE" font-weight="700">廣告看板</text></g>
  </svg>`;
 }
+/* ====== 島四 關三：被拆開的警語牌（緊握扶手） ====== */
+const TEARP=[
+ {c:"臣",of:"緊"},{c:"又",of:"緊"},{c:"幺",of:"緊"},{c:"小",of:"緊"},
+ {c:"扌",of:"握"},{c:"尸",of:"握"},{c:"至",of:"握"},
+ {c:"扌",of:"扶"},{c:"夫",of:"扶"},
+ {c:"手",of:"手"}];
+function tearSVG(){
+ const W=1040,H=780, cols=4, rows=3, cw=W/cols, ch=H/rows;
+ const cells=[]; for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([c,r]);
+ const pick=shufBy(cells,"tear"+setI).slice(0,TEARP.length);
+ const jx=shufBy([-46,-30,-14,0,15,31,46,-38,22,-6,38,-22],"tjx"+setI);
+ const jy=shufBy([-34,-20,-7,6,20,34,-27,13,-13,27,0,-40],"tjy"+setI);
+ const rot=shufBy([-11,7,-5,10,-8,4,12,-7,6,-3,9,-10],"tr"+setI);
+ const g=TEARP.map((p,i)=>{
+  const [cx,cy]=pick[i];
+  const x=Math.round(cw*cx+cw/2+jx[i%jx.length]);
+  const y=Math.round(ch*cy+ch/2+jy[i%jy.length]);
+  return `<g transform="translate(${x},${y}) rotate(${rot[i%rot.length]})">
+   <text text-anchor="middle" dominant-baseline="central" font-size="118" font-weight="900"
+    fill="#23302E" stroke="#23302E" stroke-width="6" stroke-linejoin="round"
+    paint-order="stroke" style="font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"
+    >${p.c}</text></g>`;
+ }).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" aria-label="被拆開的警語牌">
+  <defs><pattern id="tdot" width="44" height="44" patternUnits="userSpaceOnUse">
+   <circle cx="22" cy="22" r="2.2" fill="#D4DED7"/></pattern></defs>
+  <rect width="${W}" height="${H}" rx="18" fill="#EEF3EF"/>
+  <rect width="${W}" height="${H}" rx="18" fill="url(#tdot)"/>
+  ${g}</svg>`;
+}
 const SG4 = [
   () => `<div class="two"><div class="card" style="padding:12px">
   <div class="board">${platSVG()}</div></div>
@@ -3428,23 +3462,19 @@ const SG4 = [
   },
 
   () => `<div class="two"><div class="card" style="padding:12px">
-  <div class="board">${platSVG()}</div></div>
- <div class="card"><div class="eyebrow">偵查丘 / 03 ・ 設計偵探</div><h2 class="t">三張投訴單</h2>
-  <p class="lead">站長收到三張投訴單，每一張只有一句話，<b>都沒說問題在哪裡</b>。
-   圖上也沒寫，但三個問題都畫在上面了。</p>
-  <div class="clues" style="margin-top:12px">
-   <div class="clue"><span class="k">甲</span><span class="v">「我按不到。」</span></div>
-   <div class="clue"><span class="k">乙</span><span class="v">「我根本停不進去。」</span></div>
-   <div class="clue"><span class="k">丙</span><span class="v">「我走到一半就不知道要往哪走了。」</span></div></div>
-  ${asks(["甲乙丙各對應圖上的 <b>①②③</b> 哪一個？",
-    "每一張是<b>什麼人</b>寫的？為什麼別人沒事、他有事？",
-    "三個裡面<b>哪一個最嚴重</b>？說出理由。"])}
-  ${ansBox("答案", `甲 → ①　乙 → ②　丙 → ③<br>
-   ① 緊急按鈕 150 公分 → <b style="color:var(--mint)">坐輪椅的人、小孩按不到</b><br>
-   ② 輪椅候車位置前面有柱子 → <b style="color:var(--mint)">輪椅停不進去</b><br>
-   ③ 指標被廣告擋住 → <b style="color:var(--mint)">第一次來的人找不到出口</b><br>
-   最嚴重通常選 ① ──
-   <b style="color:#E8685A">另外兩個是不方便，①是出事的時候救不了人。</b>`)}
+  <div class="board tearb">${tearSVG()}</div></div>
+ <div class="card"><div class="eyebrow">偵查丘 / 03 ・ 設計偵探</div><h2 class="t">散了一地的警語牌</h2>
+  <p class="lead">月台上有一塊警語牌昨天被拆下來送修，<b>零件散了一地</b>。
+   沒有人記得上面寫什麼，只知道是<b>四個字</b>。</p>
+  ${asks(["左邊 <b>10 個零件</b>全部用完，拼回<b>四個字</b>。寫在筆記本上。",
+    "這塊牌子為什麼要掛在月台上？它在提醒誰？",
+    "車上的<b>拉環和扶手</b>，站裡誰會抓不到？"])}
+  ${ansBox("答案", `<b style="color:var(--gold);font-size:1.25em">緊　握　扶　手</b><br>
+   緊 ＝ 臣＋又＋幺＋小　　握 ＝ 扌＋尸＋至<br>
+   扶 ＝ 扌＋夫　　手 ＝ 手<br>
+   <span style="color:#8FB0AE">兩個「扌」是關鍵 ── 握和扶都要用手。</span><br>
+   抓不到的人：<b style="color:var(--mint)">身高矮的人、小孩、坐輪椅的人</b>。
+   <b style="color:#E8685A">牌子寫「緊握扶手」，前提是你搆得到。</b>`)}
   ${gotBar(4, 2)}${gstamp2(4, 2, 3)}</div></div>`,
 
   () => finalSpot(4,
@@ -3945,11 +3975,11 @@ function goStation(i){if(i>=unlockedN())return;
 window.goStation=goStation;
 window.on3DReady=()=>{if(view==="map"&&use3d)render()};
 const LN={3:["這樣算無障礙嗎","八個地方五個不合格","看得出來跟看不出來"],
- 4:["月台邊緣","監視器二十秒","三個問題各害到誰"],
+ 4:["月台邊緣","監視器二十秒","拼回被拆掉的四個字"],
  5:["博愛座改名了","誰坐哪一個位子","誰該讓"],
  6:["永平站的基地","四個出口四項設施","畫出永平站"]};
 const LT2={3:["判斷三個狀況算不算無障礙","看圖找出不合格的五個編號","十句話分成三堆，答案是數字"],
- 4:["黃線、間隙、手機掉軌道","畫面播二十秒就關掉，考記憶","圖上 ①②③ 三個設計問題"],
+ 4:["黃線、間隙、手機掉軌道","畫面播二十秒就關掉，考記憶","10 個零件，拼成四個字"],
  5:["2025 年修法，從身分改成需要","五條線索推出六個位子，唯一解","指定正反方，三分鐘準備"],
  6:["四個方向、四種乘客","4×4 配置表，只有一種填法","剖面圖，電梯要連得起來"]};
 function lvl(i){return [0,1,2].map(k=>({n:"關卡"+"一二三"[k]+"　"+LN[i][k],tip:LT2[i][k],m:[5,6,8][k]}))
