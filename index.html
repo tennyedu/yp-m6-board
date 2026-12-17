@@ -1709,6 +1709,16 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
 /* 被拆開的警語牌：淺色板子，筆畫加粗 */
 .tearb{background:#EEF3EF;border-radius:16px;padding:10px}
 .tearb svg{width:100%;height:auto;display:block}
+
+/* 一關發兩枚驗收章：同一塊、有標題，不要被拆成兩個地方 */
+.st2{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#15100A;border:2px solid #6B5A1E;border-radius:14px;padding:10px 11px 11px}
+.st2h{grid-column:1/-1;text-align:center;color:#E3C568;font-weight:800;
+ font-size:clamp(12.5px,1.3vw,18px);margin-bottom:8px;letter-spacing:.02em}
+.st2 .stamp{margin-top:0}
+.mis.railed .qwrap > .st2.hoist{margin:0 0 10px}
+.mis.railed .qwrap > .st2.hoist .stamp{padding:7px 14px}
+.mis.railed .qwrap > .st2.hoist .d{font-size:clamp(26px,2.9vw,46px);line-height:1.05}
+.qnote{margin-top:9px;color:#8FB0AE;font-size:clamp(12.5px,1.35vw,18px);line-height:1.5}
 </style>
 </head>
 <body>
@@ -1742,7 +1752,7 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/16 09:00</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/17 12:45</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -2945,9 +2955,10 @@ function gstamp(i, k) {
 function gstamp2(i, a, b) {
   const t = tagsOf(i), x = t[a], y = t[b];
   return stOn() ? `<div class="st2" style="margin-top:14px">
-   <div class="stamp astamp"><div class="n">驗收章 ・ ${esc(x.name)}</div><div class="d">${x.digit}</div>
+   <div class="st2h">這一關一次發 <b>兩枚</b> 驗收章 ── <b>兩枚都要抄</b></div>
+   <div class="stamp"><div class="n">驗收章 ・ ${esc(x.name)}</div><div class="d">${x.digit}</div>
     ${x.why ? `<div class="wy">${esc(x.why)}</div>` : ""}</div>
-   <div class="stamp astamp"><div class="n">驗收章 ・ ${esc(y.name)}</div><div class="d">${y.digit}</div>
+   <div class="stamp"><div class="n">驗收章 ・ ${esc(y.name)}</div><div class="d">${y.digit}</div>
     ${y.why ? `<div class="wy">${esc(y.why)}</div>` : ""}</div></div>
    <div class="rm">✎ 把名字和數字<b>抄在筆記本上</b> ── FINAL 一定會用到</div>`
     : `<div class="warn" style="margin-top:14px">這一關有<b>兩枚</b>驗收章。核對、給完分之後，老師按「發驗收章」。</div>`;
@@ -3310,27 +3321,31 @@ const SG3 = [
   <div class="eyebrow">無礙坡 / 03 ・ 看不見的</div><h2 class="t">看得出來，跟看不出來</h2>
   <p class="lead">十個人在捷運上，每個人只說了<b>一句話</b>。<b>不用猜他是誰</b>，直接分成三堆。</p>
   <div class="clues c2" style="margin-top:12px">
-   ${[["A", "我這樣站久了，腳會痛，要靠東西撐。"], ["B", "我肚子已經很大了。"],
+   ${[["A", "我沒有拐杖就站不住。"], ["B", "我肚子已經很大了。"],
    ["C", "我要一直扶著車子，不然它會滑走。"], ["D", "我本來就坐著，但我需要地方停。"],
-   ["E", "我前天開完刀，傷口不能用力。"], ["F", "我站久一點就會喘。"],
-   ["G", "我才兩個月，還看不出來。"], ["H", "我一站起來就天旋地轉。"],
+   ["E", "我前天開完刀，傷口不能用力。"], ["F", "我心臟不好，站久一點就會喘。"],
+   ["G", "我肚子裡的寶寶才兩個月。"], ["H", "我一站起來就天旋地轉。"],
    ["I", "我剛跑完一千六百公尺。"], ["J", "我手上兩杯飲料，沒有手扶。"]]
     .map(([k, t]) => `<div class="clue"><span class="k">${k}</span><span class="v">${esc(t)}</span></div>`).join("")}
   </div></div>
  <div class="card"><div class="eyebrow">題目 ・ 全組討論，派一位說答案</div>
   <div class="pile">
-   <div class="pl"><b>第一堆</b><span>看一眼就知道<br>他需要座位</span></div>
+   <div class="pl"><b>第一堆</b><span><b>需要被讓</b><br>看一眼就知道</span></div>
    <div class="pl" style="border-color:#F2C14E"><b style="color:var(--gold)">第二堆</b>
-    <span>需要座位，<br>但<b>看不出來</b></span></div>
+    <span><b>需要被讓</b><br>但<b>看不出來</b></span></div>
    <div class="pl" style="border-color:#E8685A"><b style="color:#E8685A">第三堆</b>
-    <span>其實<br><b>不需要</b>座位</span></div></div>
+    <span><b>身體沒有狀況</b><br>會累、不方便<br>但撐得住</span></div></div>
+  <div class="qnote">「被讓」不一定是椅子 —— 輪椅和嬰兒車要的是<b>空間</b>。</div>
   ${asks(["三堆<b>各有哪幾個字母</b>？十個都要分完。",
     "<b>第二堆</b>有幾個人？"])}
-  ${ansBox("答案", `看得出來：<b style="color:var(--mint)">A 拄拐杖　B 懷孕七個月　C 推嬰兒車　D 坐輪椅</b><br>
-   看不出來：<b style="color:var(--gold)">E 剛開完刀　F 心臟不好　G 懷孕兩個月　H 長期暈眩</b> ──
+  ${ansBox("答案", `第一堆（看得出來）：<b style="color:var(--mint)">A 拄拐杖　B 懷孕七個月　C 推嬰兒車　D 坐輪椅</b><br>
+   <span style="color:#8FB0AE">C 和 D 要的是<b>空間</b>不是椅子 —— 坐輪椅的人自己帶著椅子。
+   這題分的是「需不需要被讓」。</span><br>
+   第二堆（看不出來）：<b style="color:var(--gold)">E 剛開完刀　F 心臟不好　G 懷孕兩個月　H 長期暈眩</b> ──
    第二題答案是 <b style="color:var(--gold)">4 個</b>。<br>
-   不需要：<b style="color:#E8685A">I 剛跑完步　J 提飲料</b> —— 會累、不方便，但身體沒有狀況。<br>
-   <b style="color:#E8685A">八個真的需要的人裡面，有一半你看不出來。</b>下一站會接著講這件事。`)}
+   第三堆（身體沒狀況）：<b style="color:#E8685A">I 剛跑完步　J 提飲料</b> ——
+   <b style="color:#E8685A">不是不能坐，是別人需要的時候要先讓。</b>累會恢復，E F G H 不會。<br>
+   <b style="color:var(--gold)">八個真的需要的人裡面，有一半你看不出來。</b>下一站會接著講這件事。`)}
   ${gotBar(3, 2)}${gstamp2(3, 2, 3)}</div></div>`,
 
   () => finalLogic(3,
@@ -4128,7 +4143,8 @@ function render(){
 /* 公布的答案與驗收章一律提到最上面，不會被右下角的按鍵蓋住 */
 function hoistAns(){
  const q=document.querySelector(".mis.railed .qwrap"); if(!q)return;
- const picks=[q.querySelector(".rev"), q.querySelector(".astamp")].filter(Boolean);
+ const picks=[q.querySelector(".rev"),
+   q.querySelector(".st2") || q.querySelector(".astamp")].filter(Boolean);
  picks.reverse().forEach(e=>{
   e.classList.add("hoist");
   if(e.parentElement!==q||q.firstChild!==e) q.insertBefore(e,q.firstChild);
