@@ -1719,6 +1719,14 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
 .mis.railed .qwrap > .st2.hoist .stamp{padding:7px 14px}
 .mis.railed .qwrap > .st2.hoist .d{font-size:clamp(26px,2.9vw,46px);line-height:1.05}
 .qnote{margin-top:9px;color:#8FB0AE;font-size:clamp(12.5px,1.35vw,18px);line-height:1.5}
+
+/* 教師版橫幅 */
+#tbar{position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:10px;
+ flex-wrap:wrap;padding:8px 16px;background:#3A2A06;border-bottom:2px solid #F2C14E;
+ color:#FFE6AE;font-size:clamp(13px,1.4vw,19px);font-weight:700}
+#tbar b{color:#F2C14E}
+#tbar button{background:#F2C14E;color:#241B04;border:0;border-radius:8px;
+ padding:5px 13px;font-weight:800;cursor:pointer;font-size:inherit}
 </style>
 </head>
 <body>
@@ -1752,7 +1760,8 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
  新北市永平國民小學 ・ 六年級彈性學習課程（校訂）　・　課程設計 Tenny<br>
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/17 12:45</div><div id="tpb"></div></details>
+<div id="tbar" hidden><b>教師版</b>　全部關卡已解鎖　・　這個模式<b>不會存分數、不會上傳</b>　<button id="tbx">離開教師版</button></div>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/18 09:10</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -1794,7 +1803,8 @@ const BLANK=()=>({h:0,p:0,st:0,b:0,nb:0,ng:5,g:zg()});
 // h=碼頭完成 p=已點亮站數(0-6) st=驗收章(0-26) b=闖關獎勵分 g=各組分數 nb=不要起跑分
 // 班級積分 = 起跑分數 + 各組分數總和 + 闖關獎勵
 CLASSES.forEach(c=>CL[c]=BLANK());
-function save(){try{localStorage.setItem("mrtisland",JSON.stringify({CL,cur,NG}))}catch(e){}
+function save(){if(typeof teach!=="undefined"&&teach)return;   // 教師版不寫任何東西
+ try{localStorage.setItem("mrtisland",JSON.stringify({CL,cur,NG}))}catch(e){}
  if(typeof cloudSave==="function")cloudSave()}
 function load(){try{const r=JSON.parse(localStorage.getItem("mrtisland")||"null");
  if(r&&r.CL){CLASSES.forEach(c=>{if(r.CL[c]){const o=r.CL[c];
@@ -1828,7 +1838,8 @@ const setScore=(o,t)=>{o=o||me(); o.b=Math.round(t)-gavg(o)}; // 直接把班級
 const stBase=i=>i===0?0:2+(i-1)*4;               // 該站第一枚章的編號-1
 function nextOf(o){return o.h?Math.min(o.p+1,6):0}      // 下一站
 function nextN(){return nextOf(me())}
-function unlockedN(){return Math.min(7,nextN()+1)}      // 只開放到目前這一站
+let teach=false;   // 教師版：全部解鎖、不存檔
+function unlockedN(){return teach?7:Math.min(7,nextN()+1)}      // 只開放到目前這一站
 function spotOf(o){return nextOf(o)}                    // 班級小人站在哪一站
 let view="map", si=0, li=0, rev=false, code="", setI=0;
 const SETS="ABCDEF";
@@ -4076,7 +4087,9 @@ function render(){
   document.querySelectorAll("[data-w3]").forEach(b=>b.onclick=()=>{
    w3v=+b.dataset.w3; render()});
   document.querySelectorAll("[data-xv]").forEach(b=>b.onclick=()=>{
-   xv=+b.dataset.xv; render()});
+   xv=+b.dataset.xv;
+   if(xv===4){rev=true;shown=true}   // 點到「✓ 答案」那一格＝按了公布答案
+   render()});
   document.querySelectorAll("[data-w1]").forEach(b=>b.onclick=()=>{
    w1v=+b.dataset.w1; render()});
   document.querySelectorAll(".strip [data-li]").forEach(b=>b.onclick=()=>{
@@ -4184,9 +4197,11 @@ function key(k){
  if(k==="清除")code="";
  else if(k==="輸入"){
   if(code===TGT){
-   if(H){if(!me().h){CL[cur].h=1;CL[cur].b+=50;CL[cur].st=Math.max(me().st,2);save()}}
-   else if(me().p<si){CL[cur].p=si;CL[cur].b+=100;CL[cur].st=Math.max(me().st,stBase(si)+4);save()}
-   page(pages().length);return}
+   if(H){if(!me().h){CL[cur].h=1;CL[cur].b+=50;CL[cur].st=Math.max(me().st,2);save()}
+    page(pages().length);return}
+   if(me().p<si){CL[cur].p=si;CL[cur].b+=100;CL[cur].st=Math.max(me().st,stBase(si)+4);save()}
+   /* 密碼對了＝這一關已經過，答案直接攤開，不用再按一次公布答案 */
+   rev=true;stampOn=true;shown=true;code="";render();return}
   const b=$("#bm");if(b){b.style.display="";
    b.textContent=H?"密碼不對。兩枚驗收章的數字，照拿到的順序。"
     :si===2?"密碼不對。再看一次那位乘客經過的樓層順序。":"密碼不對。再看一次旅客動線的順序。"}code=""}
@@ -4257,8 +4272,20 @@ function gscore(){
   <div class="rlbl">各組加分在下面的「教師控制臺」</div>
   <div class="rtot"><span>各組平均 ${gavg()} ＋ 起跑與獎勵 ${me().b||0}</span><b>${score()} 分</b></div>
   <div class="rsp"></div></div>`}
+function teachSet(v){
+ teach=!!v;
+ const b=document.getElementById("tbar"); if(b)b.hidden=!teach;
+ render();
+}
 function tp(){
- $("#tpb").innerHTML=`<div class="tpg"><div class="tpglb">各組加分　・　全對 ＋5　・　對一半 ＋3　・　有寫但大多錯 ＋1　・　按錯用 −1　・　也可以直接點數字改</div>
+ $("#tpb").innerHTML=`<div class="tpg"><div class="tpglb" style="color:#F2C14E">教師版
+   ── 打開之後六座島全部可以點，想看哪一關就看哪一關。<b>這個模式不會存分數、不會上傳雲端</b>，
+   試玩完直接關掉就好。</div>
+  <div style="margin:8px 0 16px"><button id="tgon" style="background:${teach?"#F2C14E":"#17302E"};
+   color:${teach?"#241B04":"#CFE6DD"};border:2px solid #F2C14E;border-radius:9px;
+   padding:8px 18px;font-weight:800;cursor:pointer">
+   ${teach?"教師版：開　（按一下關掉）":"打開教師版"}</button></div></div>
+  <div class="tpg"><div class="tpglb">各組加分　・　全對 ＋5　・　對一半 ＋3　・　有寫但大多錯 ＋1　・　按錯用 −1　・　也可以直接點數字改</div>
  <div class="tpgrid">${Array.from({length:NG},(_,k)=>{
   const g=k+1, busy=PHbusy[si+"-"+g], done=shotDone(g);
   return `<div class="tpgb"><div class="tpgn">第 ${g} 組
@@ -4349,6 +4376,8 @@ function tp(){
   <button id="bkapply">貼上後按這裡還原</button></div>
  <p>換班上課時按「換題組」，指標村的數字會重算，上一班傳出去的答案就失效。<br>
  資料存在這臺電腦的瀏覽器裡。換電腦前先按「備份」把文字複製起來。</p>`;
+ {const tg=$("#tgon"); if(tg)tg.onclick=()=>teachSet(!teach);
+  const tx=document.getElementById("tbx"); if(tx)tx.onclick=()=>teachSet(false);}
  $("#ansT").onclick=()=>{showAns=!showAns;render()};
  $("#tpb").querySelectorAll("[data-gp]").forEach(b=>b.onclick=()=>{
   const k=+b.dataset.gp; CL[cur].g[k]+=1; save(); render()});
