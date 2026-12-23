@@ -1760,6 +1760,25 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
 /* FINAL：四枚章只給數字 */
 .stamps.nonm .n{color:#3E6460}
 .nmwarn{margin-top:6px;color:#F2C14E;font-size:clamp(12.5px,1.35vw,18px);line-height:1.55}
+
+/* 鈴聲選曲 */
+.tunerow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.tnb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+ background:#10272B;border:2px solid #2E5852;border-radius:10px;
+ padding:8px 13px;cursor:pointer;color:#CFE6DD;text-align:left;font:inherit}
+.tnb b{font-size:clamp(13px,1.4vw,17px);color:#E9F4EF}
+.tnb span{font-size:clamp(11px,1.1vw,14px);color:#7FA096;font-weight:400}
+.tnb.on{border-color:#F2C14E;background:#1B2A18}
+.tnb.on b{color:#F2C14E}
+
+/* 自訂鈴聲 */
+.bfrow{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:2px 0 10px}
+.bfup{background:#17302E;border:2px solid #4E8E72;border-radius:10px;padding:8px 14px;
+ color:#A9E8C6;font-weight:800;cursor:pointer;font-size:clamp(13px,1.35vw,17px)}
+.bfclr{background:#2A1614;border:2px solid #7A3A33;border-radius:10px;padding:8px 13px;
+ color:#F0A89E;font-weight:700;cursor:pointer;font-size:clamp(12.5px,1.3vw,16px)}
+.bfhint{color:#7FA096;font-size:clamp(11.5px,1.2vw,15px);line-height:1.5}
+.bfhint b{color:#CFE6DD}
 </style>
 </head>
 <body>
@@ -1794,7 +1813,7 @@ table.cft.cfans th{color:var(--gold);padding:2px 7px;font-size:clamp(13px,1.5vw,
  各組坐在座位上用紙筆解題，派一位信使到前面看題目。學生不需要操作這臺電腦。
 </div></div>
 <div id="tbar" hidden><b>教師版</b>　全部關卡已解鎖　・　<b>不會存分數、不會上傳雲端</b>　・　畫面上的驗收章和積分<b>都是暫時的</b>，離開就還原　<button id="tbx">離開教師版</button></div>
-<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/20 21:55</div><div id="tpb"></div></details>
+<details class="tp"><summary>教師控制臺</summary><div class="vtag">版本 12/23 11:55</div><div id="tpb"></div></details>
 <script>
 /* ===== 站點資料 ===== */
 const S=[
@@ -4495,6 +4514,17 @@ function tp(){
 </div>
  <p style="margin-top:12px"><b style="color:#E9F4EF">鈴聲</b>
   <span style="color:var(--dim);font-weight:400">上課前先試一次，順便把大屏幕音量調好。預設已經是「大」</span></p>
+ <div class="tunerow">${hasCustom()?`<button class="tnb${TUNE==="custom"?" on":""}" data-tune="custom">
+     <b>${esc(CNAME||"自己的音檔")}</b><span>這台電腦專用</span></button>`:""}
+   ${Object.keys(TUNES).map(k=>
+   `<button class="tnb${k===TUNE?" on":""}" data-tune="${k}">
+     <b>${TUNES[k].n}</b><span>${TUNES[k].d}</span></button>`).join("")}</div>
+ <div class="bfrow">
+  <button class="bfup" id="bpick">⬆ 換成自己的音檔</button>
+  <input type="file" id="bfile" accept="audio/*" style="position:absolute;width:1px;height:1px;opacity:0">
+  ${hasCustom()?`<button id="bclr" class="bfclr">清除</button>`:""}
+  <span class="bfhint">音檔只留在<b>這台電腦</b>，不會放進網站，也不會上傳。限 2 MB 以內。</span>
+ </div>
  <div class="volrow"><button id="btest">試聽鈴聲</button>
   <span class="vollbl">音量</span>
   <button class="volb" data-vol="1">小</button>
@@ -4587,6 +4617,28 @@ function tp(){
   d.onclick=e=>{if(e.target===d)d.remove()};
  };
  const bt=$("#btest"); if(bt)bt.onclick=()=>{ if(BELL){stopBell()} else beep(false) };
+ {const bp=$("#bpick"); const fi=$("#bfile");
+  if(bp&&fi)bp.onclick=()=>fi.click();
+  if(fi)fi.onchange=()=>{
+   const f=fi.files&&fi.files[0]; if(!f)return;
+   if(f.size>2*1024*1024){alert("音檔太大（"+(f.size/1048576).toFixed(1)+" MB）。請用 2 MB 以內，大約 10 秒的片段就夠了。");return}
+   const r=new FileReader();
+   r.onload=()=>{
+    try{ localStorage.setItem("mrtisland_bell", r.result);
+         localStorage.setItem("mrtisland_bellname", f.name.replace(/\.[^.]+$/,"").slice(0,20)); }
+    catch(e){ alert("存不下來，請換一個更小的音檔。"); return }
+    CBUF=null; CNAME=f.name.replace(/\.[^.]+$/,"").slice(0,20);
+    setTune("custom"); tp();
+    loadCustom().then(b=>{ if(b){stopBell();beep(false)} else alert("這個音檔讀不出來，請改用 mp3 或 m4a。")});
+   };
+   r.readAsDataURL(f);
+  };
+  const bc=$("#bclr"); if(bc)bc.onclick=()=>{clearCustom();tp()};}
+ document.querySelectorAll("[data-tune]").forEach(b=>{
+  b.onclick=()=>{ setTune(b.dataset.tune);
+   document.querySelectorAll("[data-tune]").forEach(x=>x.classList.toggle("on",x===b));
+   stopBell(); beep(false); };
+ });
  document.querySelectorAll("[data-vol]").forEach(b=>{
   b.classList.toggle("on", +b.dataset.vol===VOL);
   b.onclick=()=>{setVol(+b.dataset.vol); beep(false); tp()}});
@@ -4656,20 +4708,92 @@ function stopBell(){
   B.src.forEach(o=>{try{o.stop(n+.09)}catch(e){}});
  }catch(e){}
 }
+/* ===== 鈴聲曲庫 ===== 音高表 */
+const NT={C4:261.63,E4:329.63,Gs4:415.30,G4:392.00,A4:440.00,B4:493.88,
+          C5:523.25,D5:587.33,Ds5:622.25,E5:659.25,
+          F5:698.46,G5:783.99,A5:880.00,B5:987.77,C6:1046.50,D6:1174.66,E6:1318.51};
+const TUNES={
+ /* 給愛麗絲（貝多芬 1810，公共財）＝ 台灣垃圾車 */
+ trash:{n:"給愛麗絲",d:"垃圾車！全班都認得",U:.205,rep:1,lofi:1,
+  M:[["E5",1],["Ds5",1],["E5",1],["Ds5",1],["E5",1],["B4",1],["D5",1],["C5",1],
+     ["A4",2],["C4",1],["E4",1],["A4",1],
+     ["B4",2],["E4",1],["Gs4",1],["B4",1],
+     ["C5",2],["E4",1],["E5",1],["Ds5",1],
+     ["E5",1],["Ds5",1],["E5",1],["Ds5",1],["E5",1],["B4",1],["D5",1],["C5",1],
+     ["A4",2],["C4",1],["E4",1],["A4",1],
+     ["B4",2],["E4",1],["C5",1],["B4",1],
+     ["A4",5]]},
+ mrt:{n:"捷運到站",d:"輕快・一年四季都能用",U:.165,rep:2,
+  M:[["G4",1],["C5",1],["E5",1],["G5",2],
+     ["A5",1],["G5",1],["E5",1],["C5",2],
+     ["D5",1],["E5",1],["G5",1],["E5",2],["C5",3]]},
+ pop:{n:"輕快流行",d:"跳一點、有切分音",U:.15,rep:2,clap:1,
+  M:[["C5",1],["E5",.5],["G5",.5],["E5",1],["A5",1],
+     ["G5",.5],["E5",.5],["D5",1],["E5",2],
+     ["F5",1],["A5",.5],["C6",.5],["A5",1],["G5",1],
+     ["E5",1],["D5",1],["C5",3]]},
+ cny:{n:"新春",d:"過年味・五聲音階＋鑼",U:.195,rep:2,gong:1,
+  M:[["G5",1],["E5",1],["G5",1],["A5",2],
+     ["G5",1],["E5",1],["D5",1],["C5",2],
+     ["E5",1],["G5",1],["A5",1],["C6",2],
+     ["A5",1],["G5",1],["E5",1],["G5",3]]},
+ xmas:{n:"鈴兒響叮噹",d:"聖誕・1857 年公共財",U:.19,rep:2,
+  M:[["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],
+     ["E5",1],["G5",1],["C5",1.5],["D5",.5],["E5",4],
+     ["F5",1],["F5",1],["F5",1],["F5",1],["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],
+     ["D5",1],["D5",1],["E5",1],["D5",2],["G5",2]]}
+};
+let TUNE="trash"; try{TUNE=localStorage.getItem("mrtisland_tune")||"trash"}catch(e){}
+/* 自訂鈴聲：音檔只存在這台電腦的瀏覽器裡，不會放進網站、不會上傳雲端 */
+let CBUF=null, CBUSY=false, CNAME="";
+try{CNAME=localStorage.getItem("mrtisland_bellname")||""}catch(e){}
+function hasCustom(){try{return !!localStorage.getItem("mrtisland_bell")}catch(e){return false}}
+if(TUNE==="custom"){if(!hasCustom())TUNE="trash"}else if(!TUNES[TUNE])TUNE="trash";
+function loadCustom(){
+ if(CBUF||CBUSY)return Promise.resolve(CBUF);
+ let b64=null; try{b64=localStorage.getItem("mrtisland_bell")}catch(e){}
+ if(!b64)return Promise.resolve(null);
+ CBUSY=true;
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){CBUSY=false;return Promise.resolve(null)}
+ const bin=atob(b64.split(",").pop()), u=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ return AC.decodeAudioData(u.buffer).then(b=>{CBUF=b;CBUSY=false;return b})
+   .catch(()=>{CBUSY=false;return null});
+}
+function clearCustom(){
+ CBUF=null; CNAME="";
+ try{localStorage.removeItem("mrtisland_bell");localStorage.removeItem("mrtisland_bellname")}catch(e){}
+ if(TUNE==="custom")setTune("trash");
+}
+/* custom 的音檔在下面才檢查 */
+function setTune(k){TUNE=k;try{localStorage.setItem("mrtisland_tune",k)}catch(e){}}
+/* 鑼：低頻共鳴＋金屬噪音，過年味 */
+function gong(t, bus, SRC){
+ [96,143,214,319].forEach((f,i)=>{
+  const o=AC.createOscillator(); o.type="sine"; o.frequency.setValueAtTime(f,t);
+  const g=AC.createGain(); const a=[.55,.34,.20,.12][i];
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(a,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+  o.connect(g); g.connect(bus); o.start(t); o.stop(t+1.6); SRC.push(o);
+ });
+ const nb=AC.createBuffer(1,Math.ceil(AC.sampleRate*.9),AC.sampleRate);
+ const nd=nb.getChannelData(0);
+ for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,2.6);
+ const ns=AC.createBufferSource(); ns.buffer=nb;
+ const bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=1700; bp.Q.value=.8;
+ const ng=AC.createGain(); ng.gain.value=.34;
+ ns.connect(bp); bp.connect(ng); ng.connect(bus); ns.start(t); SRC.push(ns);
+}
 function beep(flash){
  stopBell();
  try{
   AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-  if(AC.state==="suspended")AC.resume();
+  if(AC.state==="suspended"){try{AC.resume()}catch(e){}}
   const vol=({1:.40,2:.80,3:1.25})[VOL]||1.25;
-  // 鈴兒響叮噹（Jingle Bells，1857，公共財）
-  const E=659.25,G=783.99,C=523.25,D=587.33,F=698.46;
-  // A 段：叮叮噹…＋ 噢！駕雪橇多快樂（兩段）
-  const M=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],
-           [E,1],[G,1],[C,1.5],[D,.5],[E,4],
-           [F,1],[F,1],[F,1],[F,1],[F,1],[E,1],[E,1],[E,.5],[E,.5],
-           [D,1],[D,1],[E,1],[D,2],[G,2]];
-  const U=.19, t0=AC.currentTime+.03;
+  const TU=TUNES[TUNE]||TUNES.trash;
+  const M=TU.M.map(([k,len])=>[NT[k],len]);
+  const U=TU.U, t0=AC.currentTime+.03;
   const lim=AC.createDynamicsCompressor();
   lim.threshold.setValueAtTime(-20,AC.currentTime); lim.knee.setValueAtTime(2,AC.currentTime);
   lim.ratio.setValueAtTime(20,AC.currentTime); lim.attack.setValueAtTime(.001,AC.currentTime);
@@ -4682,12 +4806,24 @@ function beep(flash){
   mk.connect(sat); sat.connect(AC.destination);
   const bus=AC.createGain(); bus.gain.value=vol; bus.connect(lim);
   const SRC=[];
+  if(TUNE==="custom"){
+   if(!CBUF){ loadCustom().then(b=>{ if(b)beep(flash); }); return }
+   const src=AC.createBufferSource(); src.buffer=CBUF; src.connect(bus);
+   src.start(t0); SRC.push(src);
+   const ms2=Math.max(500, CBUF.duration*1000+400);
+   BELL={bus,src:SRC,tm:setTimeout(()=>{BELL=null;bellBtn(false)},ms2)};
+   bellBtn(true);
+   if(flash!==false) timeUp();
+   return;
+  }
   let t=t0;
-  for(let rep=0; rep<2; rep++){
+  for(let rep=0; rep<(TU.rep||2); rep++){
+   const repT=t;
    for(const [f,len] of M){
     const dur=len*U;
-    [[1,1],[2,.34],[3,.12]].forEach(([mul,amp])=>{      // 泛音做出鈴鐺音色
-     const o=AC.createOscillator(); o.type=mul===1?"triangle":"sine";
+    (TU.lofi?[[1,.52],[2,.16],[3,.07]]:[[1,1],[2,.34],[3,.12]]).forEach(([mul,amp])=>{      // 泛音做出鈴鐺音色
+     const o=AC.createOscillator();
+     o.type=mul===1?(TU.lofi?"square":"triangle"):"sine";
      o.frequency.setValueAtTime(f*mul,t);
      const g=AC.createGain(); g.gain.setValueAtTime(.0001,t);
      g.gain.exponentialRampToValueAtTime(amp,t+.022);
@@ -4700,13 +4836,17 @@ function beep(flash){
     const nd=nb.getChannelData(0);
     for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*(1-i/nd.length);
     const ns=AC.createBufferSource(); ns.buffer=nb;
-    const hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=3200;
-    const ng=AC.createGain(); ng.gain.value=.30;
+    const hp=AC.createBiquadFilter(); hp.type="highpass";
+    hp.frequency.value=TU.clap?1800:(TU.gong?5200:3200);
+    const ng=AC.createGain(); ng.gain.value=TU.lofi?.07:(TU.clap?.22:(TU.gong?.16:.30));
     ns.connect(hp); hp.connect(ng); ng.connect(bus); ns.start(t); SRC.push(ns);
     t+=dur;
    }
+   if(TU.gong) gong(repT, bus, SRC);   // 每段開頭敲一聲
    t+=U*1.2;
   }
+  if(TU.gong) gong(t, bus, SRC);                  // 收尾一聲
+  
   const ms=Math.max(500,(t-AC.currentTime)*1000+300);
   BELL={bus,src:SRC,tm:setTimeout(()=>{BELL=null;bellBtn(false)},ms)};
   bellBtn(true);
